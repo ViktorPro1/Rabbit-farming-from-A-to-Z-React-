@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import { logError } from "../../lib/logError";
 import type { Session } from "@supabase/supabase-js";
@@ -30,6 +30,10 @@ import {
   MessagesSquare,
   Settings,
   Workflow,
+  // Зміна 2026-11-29: іконки для нового пункту і груп-акордеонів у drawer
+  Link2,
+  CircleUser,
+  Info,
 } from "lucide-react";
 import "./Header.css";
 
@@ -45,6 +49,22 @@ const Header = ({ session }: Props) => {
   const [showMore, setShowMore] = useState(false); // дропдаун "Ще"
   const [showUserMenu, setShowUserMenu] = useState(false); // дропдаун аватара
   const [menuOpen, setMenuOpen] = useState(false); // мобільний drawer
+  // Зміна 2026-11-29: у drawer пункти зібрано в дві групи-акордеони, щоб меню
+  // вміщалось на екрані без прокрутки. Відкрита група — одна, або жодної.
+  const { pathname } = useLocation();
+  const groupOfPath = (p: string): "profile" | "about" | null => {
+    if (["/registry", "/admin", "/chat"].includes(p)) return "profile";
+    if (
+      ["/reviews", "/vizytka", "/how-accounting-works", "/nps-survey"].includes(
+        p,
+      )
+    )
+      return "about";
+    return null;
+  };
+  const [openGroup, setOpenGroup] = useState<"profile" | "about" | null>(null);
+  const toggleGroup = (g: "profile" | "about") =>
+    setOpenGroup((prev) => (prev === g ? null : g));
   // Додано: вікно налаштувань (фото, ім'я, push)
   const [showSettings, setShowSettings] = useState(false);
   const [unreadCount, setUnreadCount] = useState(() => {
@@ -223,6 +243,11 @@ const Header = ({ session }: Props) => {
                   <Users size={16} />
                   Спільноти
                 </NavLink>
+                {/* Зміна 2026-11-29: пункт «Дружні платформи» під «Спільнотами» */}
+                <NavLink to="/platforms" onClick={() => setShowMore(false)}>
+                  <Link2 size={16} />
+                  Дружні платформи
+                </NavLink>
                 <NavLink to="/reviews" onClick={() => setShowMore(false)}>
                   <Star size={16} />
                   Відгуки
@@ -387,7 +412,12 @@ const Header = ({ session }: Props) => {
           <FontSizeToggle />
           <button
             className="burger-btn"
-            onClick={() => setMenuOpen((prev) => !prev)}
+            onClick={() => {
+              // Зміна 2026-11-29: при відкритті меню розкриваємо групу, в якій
+              // знаходиться поточна сторінка
+              if (!menuOpen) setOpenGroup(groupOfPath(pathname));
+              setMenuOpen((prev) => !prev);
+            }}
             aria-label="Меню"
             aria-expanded={menuOpen}
           >
@@ -452,24 +482,107 @@ const Header = ({ session }: Props) => {
         )}
 
         <div className="drawer-links">
-          {/* Додано: налаштування кабінету в мобільному меню.
-              Змінено: кнопку обгорнуто в session && — кабінет є лише у
-              зареєстрованого користувача, гість її не бачить. */}
-          {session && (
+          {/* Зміна 2026-11-29: «Відгуки», «Візитка», «Як працює облік» і
+              «Оцінка» зібрано в акордеон «Про платформу» (доступний і гостю).
+              Стоїть першою в меню, вище за «Мій профіль». */}
+          <div className="drawer-group">
             <button
-              className="drawer-settings"
-              onClick={() => {
-                closeMenu();
-                setShowSettings(true);
-              }}
+              className="drawer-group-trigger"
+              onClick={() => toggleGroup("about")}
+              aria-expanded={openGroup === "about"}
+              aria-controls="drawer-group-about"
             >
-              <Settings size={18} />
-              {/* Змінено: було "Налаштування" */}
-              Кабінет
+              <Info size={18} />
+              Про платформу
+              <ChevronDown
+                size={16}
+                className={`drawer-group-chevron ${openGroup === "about" ? "drawer-group-chevron--open" : ""}`}
+              />
             </button>
+            <div
+              id="drawer-group-about"
+              className={`drawer-group-panel ${openGroup === "about" ? "drawer-group-panel--open" : ""}`}
+              inert={openGroup !== "about"}
+            >
+              <div className="drawer-group-inner">
+                <NavLink to="/reviews" onClick={closeMenu}>
+                  <Star size={18} />
+                  Відгуки
+                </NavLink>
+                <NavLink to="/vizytka" onClick={closeMenu}>
+                  <Image size={18} />
+                  Візитка
+                </NavLink>
+                <NavLink to="/how-accounting-works" onClick={closeMenu}>
+                  <Workflow size={18} />
+                  Як працює облік
+                </NavLink>
+                <NavLink to="/nps-survey" onClick={closeMenu}>
+                  <MessageSquareHeart size={18} />
+                  Оцінка
+                </NavLink>
+              </div>
+            </div>
+          </div>
+
+          {/* Зміна 2026-11-29: пункти «Кабінет», «Мої кролики», «Чат» і «Адмін»
+              зібрано в акордеон «Мій профіль» (тільки для залогінених). Раніше
+              вони йшли окремими рядками, у цьому ж файлі й з тими самими
+              умовами показу (session, isAdmin). Нічого не видалено. */}
+          {session && (
+            <div className="drawer-group">
+              <button
+                className="drawer-group-trigger"
+                onClick={() => toggleGroup("profile")}
+                aria-expanded={openGroup === "profile"}
+                aria-controls="drawer-group-profile"
+              >
+                <CircleUser size={18} />
+                Мій профіль
+                {openGroup !== "profile" && (
+                  <ChatUnreadBadge count={chatUnread} variant="dot" />
+                )}
+                <ChevronDown
+                  size={16}
+                  className={`drawer-group-chevron ${openGroup === "profile" ? "drawer-group-chevron--open" : ""}`}
+                />
+              </button>
+              <div
+                id="drawer-group-profile"
+                className={`drawer-group-panel ${openGroup === "profile" ? "drawer-group-panel--open" : ""}`}
+                inert={openGroup !== "profile"}
+              >
+                <div className="drawer-group-inner">
+                  <button
+                    className="drawer-settings"
+                    onClick={() => {
+                      closeMenu();
+                      setShowSettings(true);
+                    }}
+                  >
+                    <Settings size={18} />
+                    Кабінет
+                  </button>
+                  <NavLink to="/registry" onClick={closeMenu}>
+                    <Rabbit size={18} />
+                    Мої кролики
+                  </NavLink>
+                  <NavLink to="/chat" onClick={closeMenu}>
+                    <MessagesSquare size={18} />
+                    Чат
+                    <ChatUnreadBadge count={chatUnread} />
+                  </NavLink>
+                  {isAdmin && (
+                    <NavLink to="/admin" onClick={closeMenu}>
+                      <ShieldCheck size={18} />
+                      Адмін
+                    </NavLink>
+                  )}
+                </div>
+              </div>
+            </div>
           )}
-          {/* Змінено: «Мої кролики» і «Адмін» перенесено нижче, у гілку
-              session (як у версії на GitHub) — гість їх не бачить. */}
+
           <NavLink to="/community" onClick={closeMenu}>
             <Users size={18} />
             Спільноти
@@ -478,24 +591,12 @@ const Header = ({ session }: Props) => {
             <Handshake size={18} />
             Партнерство
           </NavLink>
-          <NavLink to="/reviews" onClick={closeMenu}>
-            <Star size={18} />
-            Відгуки
+          {/* Зміна 2026-11-29: додано «Дружні платформи» під «Партнерством» */}
+          <NavLink to="/platforms" onClick={closeMenu}>
+            <Link2 size={18} />
+            Дружні платформи
           </NavLink>
-          {/* Додано: пункт "Візитка" в мобільний drawer */}
-          <NavLink to="/vizytka" onClick={closeMenu}>
-            <Image size={18} />
-            Візитка
-          </NavLink>
-          {/* Додано: пункт "Як працює облік" в мобільний drawer (доступний гостю) */}
-          <NavLink to="/how-accounting-works" onClick={closeMenu}>
-            <Workflow size={18} />
-            Як працює облік
-          </NavLink>
-          <NavLink to="/nps-survey" onClick={closeMenu}>
-            <MessageSquareHeart size={18} />
-            Оцінка
-          </NavLink>
+
           <NavLink
             to="/changelog"
             onClick={() => {
@@ -514,31 +615,10 @@ const Header = ({ session }: Props) => {
             Підписка
           </NavLink>
           {session ? (
-            <>
-              {/* Додано: пункт "Чат" у мобільному меню (тільки для залогінених,
-                  бо знаходиться всередині гілки session) */}
-              <NavLink to="/chat" onClick={closeMenu}>
-                <MessagesSquare size={18} />
-                Чат
-                <ChatUnreadBadge count={chatUnread} />
-              </NavLink>
-              {/* Повернено в гілку session: тільки для залогінених */}
-              <NavLink to="/registry" onClick={closeMenu}>
-                <Rabbit size={18} />
-                Мої кролики
-              </NavLink>
-              {isAdmin && (
-                <NavLink to="/admin" onClick={closeMenu}>
-                  <ShieldCheck size={18} />
-                  Адмін
-                </NavLink>
-              )}
-
-              <button className="drawer-logout" onClick={handleLogout}>
-                <LogOut size={18} />
-                Вийти
-              </button>
-            </>
+            <button className="drawer-logout" onClick={handleLogout}>
+              <LogOut size={18} />
+              Вийти
+            </button>
           ) : (
             <NavLink to="/auth" onClick={closeMenu}>
               <LogIn size={18} />

@@ -1,0 +1,194 @@
+/* Зміна 2026-11-29: стилі нової сторінки «Дружні платформи».
+   Лише змінні теми (--green-*, --cream, --gray*), без жорстких кольорів,
+   щоб темна тема працювала. Нічого не видалено. */
+/* Зміна 2026-11-29: сторінка стала колонкою на всю висоту, щоб кнопка
+   «На головну» була притиснута донизу, навіть коли контенту мало.
+   Нічого не видалено. */
+.platforms-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.platforms-header {
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid), #639922);
+    color: white;
+    padding: 2.5rem 2rem;
+    text-align: center;
+}
+
+.platforms-header h1 {
+    font-size: clamp(22px, 3.6vw, 36px);
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.platforms-header p {
+    opacity: 0.9;
+    font-size: 15px;
+}
+
+.platforms-wrap {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+    /* Зміна 2026-11-29: займає весь залишок висоти й теж колонка */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.platforms-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.platforms-card {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    background: var(--cream);
+    border: 1px solid var(--green-accent);
+    border-left: 8px solid var(--green-mid);
+    border-radius: 20px;
+    padding: 2rem;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.platforms-card:hover {
+    border-color: var(--green-mid);
+    transform: translateY(-2px);
+}
+
+.platforms-card:focus-visible {
+    outline: 3px solid var(--green-accent);
+    outline-offset: 3px;
+}
+
+.platforms-card-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.platforms-card h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--green-dark);
+    margin: 0;
+}
+
+.platforms-card p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.7;
+    margin: 0;
+    max-width: 52ch;
+}
+
+.platforms-card-link {
+    margin-top: 6px;
+    background: var(--green-dark);
+    color: var(--cream);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 11px 22px;
+    border-radius: 999px;
+    transition: background 0.2s;
+}
+
+.platforms-card-link::after {
+    content: "\2197";
+    margin-left: 8px;
+}
+
+.platforms-card:hover .platforms-card-link {
+    background: var(--green-mid);
+}
+
+/* Журнал можливостей: рядки з пунктирною лінією, як у записнику ферми */
+.platforms-ledger {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 1.25rem;
+    background: var(--green-light);
+    border: 1px dashed var(--green-accent);
+    border-radius: 14px;
+}
+
+.platforms-ledger li {
+    position: relative;
+    padding: 11px 0 11px 22px;
+    font-size: 14px;
+    color: var(--green-dark);
+    border-bottom: 1px dashed var(--green-accent);
+}
+
+.platforms-ledger li:last-child {
+    border-bottom: none;
+}
+
+.platforms-ledger li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    margin-top: -4.5px;
+    border-radius: 50%;
+    background: var(--green-accent);
+}
+
+.platforms-note {
+    margin: 1.5rem 0 0;
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.6;
+}
+
+.platforms-back {
+    display: flex;
+    justify-content: center;
+    /* Зміна 2026-11-29: було margin-top: 2rem. auto притискає кнопку до низу,
+       padding-top лишає відступ, коли контенту багато. */
+    margin-top: auto;
+    padding-top: 2rem;
+}
+
+.platforms-back-btn {
+    background: var(--green-dark);
+    color: var(--cream);
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.platforms-back-btn:hover {
+    background: var(--green-mid);
+}
+
+@media (max-width: 768px) {
+    .platforms-card {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        padding: 1.25rem;
+        border-left-width: 6px;
+    }
+}
+
+@media (max-width: 420px) {
+    .platforms-header {
+        padding: 1.5rem 1rem;
+    }
+}

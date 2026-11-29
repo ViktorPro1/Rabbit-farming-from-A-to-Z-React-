@@ -2875,6 +2875,16 @@
         "інтеграція зі штучним інтелектом",
         "наша мета"
       ]
+    },
+    {
+      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:platforms",
+      "displayName": "Дружні платформи",
+      "type": "text/html",
+      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/platforms",
+      "description": "Інші платформи про кролівництво, з якими ми обмінялися посиланнями: застосунки для обліку ферми та корисні сервіси для кролівників.",
+      "representativeQueries": [
+        "дружні платформи"
+      ]
     }
   ]
 }

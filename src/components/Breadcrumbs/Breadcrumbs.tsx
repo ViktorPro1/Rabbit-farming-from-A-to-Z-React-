@@ -23,6 +23,7 @@ const ROUTE_LABELS: Record<string, string> = {
   "/community": "Спільнота",
   "/auth": "Вхід",
   "/partnership": "Партнерство",
+  "/platforms": "Дружні платформи",
   "/reviews": "Відгуки",
   "/nps-survey": "Опитування",
   "/vizytka": "Візитка",
