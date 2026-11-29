@@ -24,6 +24,8 @@ const PrivacyPolicy = lazy(
   () => import("../../pages/Info/PrivacyPolicy/PrivacyPolicy"),
 );
 const TermsOfUse = lazy(() => import("../../pages/Info/TermsOfUse/TermsOfUse"));
+// Додано: сторінка «Безпека та ШІ».
+const SecurityAi = lazy(() => import("../../pages/Info/SecurityAi/SecurityAi"));
 const BehindTheScenes = lazy(
   () => import("../../pages/BehindTheScenes/BehindTheScenes"),
 );
@@ -48,6 +50,8 @@ export const petAndInfoRoutes = (
     <Route path="/about" element={<AboutProject />} />
     <Route path="/privacy-policy" element={<PrivacyPolicy />} />
     <Route path="/terms-of-use" element={<TermsOfUse />} />
+    {/* Додано: сторінка «Безпека та ШІ» */}
+    <Route path="/security-ai" element={<SecurityAi />} />
     <Route path="/behind-the-scenes" element={<BehindTheScenes />} />
     <Route path="/android-app" element={<AndroidApp />} />
     {/* — ОНОВЛЕННЯ — */}

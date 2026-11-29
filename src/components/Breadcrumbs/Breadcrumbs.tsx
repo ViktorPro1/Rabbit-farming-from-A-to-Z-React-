@@ -297,6 +297,7 @@ const ROUTE_LABELS: Record<string, string> = {
   "/terms-of-use": "Умови використання",
   "/behind-the-scenes": "За лаштунками",
   "/android-app": "Застосунок для Android",
+  "/security-ai": "Безпека та ШІ",
 };
 
 // ── Separator ────────────────────────────────────────────────────

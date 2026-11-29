@@ -2862,6 +2862,19 @@
       "representativeQueries": [
         "як працює облік"
       ]
+    },
+    {
+      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:security-ai",
+      "displayName": "Безпека та ШІ",
+      "type": "text/html",
+      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/security-ai",
+      "description": "Як самостійно перевірити платформу «Кролівництво від А до Я» на сервісах безпеки та як матеріали сайту підготовлені для систем штучного інтелекту.",
+      "representativeQueries": [
+        "безпека та ші",
+        "безпека платформи",
+        "інтеграція зі штучним інтелектом",
+        "наша мета"
+      ]
     }
   ]
 }

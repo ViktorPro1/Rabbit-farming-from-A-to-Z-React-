@@ -1,0 +1,49 @@
+/* Додано: стилі сторінки «Безпека та ШІ». Повторюють стилі сторінок
+   «Про проєкт», «Конфіденційність» та «Умови» (about-/privacy-/terms-container). */
+.security-ai-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 24px;
+    line-height: 1.6;
+    font-family: Arial, sans-serif;
+}
+
+.security-ai-container h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.security-ai-container h2 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 10px;
+}
+
+.security-ai-container p {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.security-ai-container ul {
+    margin-left: 20px;
+    margin-bottom: 12px;
+}
+
+.security-ai-container li {
+    margin-bottom: 6px;
+}
+
+.security-ai-container section {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.security-ai-container footer {
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+}

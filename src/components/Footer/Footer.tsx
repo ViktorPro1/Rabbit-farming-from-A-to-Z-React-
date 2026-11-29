@@ -38,23 +38,36 @@ const Footer = () => {
             </div>
           </div>
 
-          <div className="footer-links">
-            <NavLink to="/about">Про проєкт</NavLink>
-            <NavLink to="/privacy-policy">Конфіденційність</NavLink>
-            <NavLink to="/terms-of-use">Умови</NavLink>
-            <button
-              className="footer-feedback-btn"
-              onClick={() => setFeedbackOpen(true)}
-            >
-              ✉ Зворотний зв'язок
-            </button>
-            <NavLink to="/behind-the-scenes" className="footer-dev-link">
-              <span className="footer-dev-pulse" aria-hidden="true" />
-              <span className="footer-dev-label">&lt;/&gt; за лаштунками</span>
-            </NavLink>
-            <NavLink to="/android-app" className="footer-apk-btn">
-              📱 Android
-            </NavLink>
+          {/* Додано: обгортка footer-right — два ряди: текстові посилання
+              зверху, кнопки під ними. Блок зсунуто ліворуч до бренду. */}
+          <div className="footer-right">
+            <div className="footer-links">
+              <NavLink to="/about">Про проєкт</NavLink>
+              <NavLink to="/privacy-policy">Конфіденційність</NavLink>
+              <NavLink to="/terms-of-use">Умови</NavLink>
+              {/* Додано: посилання на сторінку «Безпека та ШІ» */}
+              <NavLink to="/security-ai">Безпека та ШІ</NavLink>
+            </div>
+
+            {/* Змінено: кнопки винесено у другий ряд під текстові посилання.
+                Клас footer-links збережено, щоб вигляд кнопок не змінився. */}
+            <div className="footer-links footer-actions">
+              <button
+                className="footer-feedback-btn"
+                onClick={() => setFeedbackOpen(true)}
+              >
+                ✉ Зворотний зв'язок
+              </button>
+              <NavLink to="/behind-the-scenes" className="footer-dev-link">
+                <span className="footer-dev-pulse" aria-hidden="true" />
+                <span className="footer-dev-label">
+                  &lt;/&gt; за лаштунками
+                </span>
+              </NavLink>
+              <NavLink to="/android-app" className="footer-apk-btn">
+                📱 Android
+              </NavLink>
+            </div>
           </div>
         </div>
 

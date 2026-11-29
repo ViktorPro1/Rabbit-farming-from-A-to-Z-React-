@@ -73,6 +73,25 @@
     color: var(--green-pale);
 }
 
+/* Додано: права частина футера — два ряди (посилання зверху, кнопки під ними),
+   вирівняні по правому краю блока */
+.footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+/* Додано: на широких екранах блок із двох рядів зсунуто ліворуч — стоїть
+   поруч із брендом на відстані 293px (було 180px, посунуто на 3 см до правого
+   краю), а не притиснутий до правого краю. Менше 1201px — старий вигляд. */
+@media (min-width: 1201px) {
+    .footer-top {
+        justify-content: flex-start;
+        gap: 293px;
+    }
+}
+
 /* КОПІРАЙТ */
 .footer-bottom {
     display: flex;
@@ -125,6 +144,11 @@
     .footer-links {
         justify-content: center;
         padding-right: 0;
+    }
+
+    /* Додано: на мобільному обидва ряди по центру */
+    .footer-right {
+        align-items: center;
     }
 
 
