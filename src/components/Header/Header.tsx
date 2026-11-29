@@ -26,9 +26,10 @@ import {
   Star,
   MessageSquareHeart,
   ChevronDown,
-  Image, // Додано: іконка для пункту "Візитка"
-  MessagesSquare, // Додано: іконка для пункту "Чат"
-  Settings, // Додано: іконка для пункту "Налаштування"
+  Image,
+  MessagesSquare,
+  Settings,
+  Workflow,
 } from "lucide-react";
 import "./Header.css";
 
@@ -230,6 +231,14 @@ const Header = ({ session }: Props) => {
                 <NavLink to="/vizytka" onClick={() => setShowMore(false)}>
                   <Image size={16} />
                   Візитка
+                </NavLink>
+                {/* Додано: пункт "Як працює облік" в дропдаун "Ще" (доступний гостю) */}
+                <NavLink
+                  to="/how-accounting-works"
+                  onClick={() => setShowMore(false)}
+                >
+                  <Workflow size={16} />
+                  Як працює облік
                 </NavLink>
                 {/* Додано: пункт "Чат" у дропдауні "Ще", тільки для залогінених */}
                 {session && (
@@ -477,6 +486,11 @@ const Header = ({ session }: Props) => {
           <NavLink to="/vizytka" onClick={closeMenu}>
             <Image size={18} />
             Візитка
+          </NavLink>
+          {/* Додано: пункт "Як працює облік" в мобільний drawer (доступний гостю) */}
+          <NavLink to="/how-accounting-works" onClick={closeMenu}>
+            <Workflow size={18} />
+            Як працює облік
           </NavLink>
           <NavLink to="/nps-survey" onClick={closeMenu}>
             <MessageSquareHeart size={18} />

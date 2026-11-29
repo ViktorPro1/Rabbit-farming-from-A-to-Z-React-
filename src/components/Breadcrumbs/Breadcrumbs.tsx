@@ -26,6 +26,7 @@ const ROUTE_LABELS: Record<string, string> = {
   "/reviews": "Відгуки",
   "/nps-survey": "Опитування",
   "/vizytka": "Візитка",
+  "/how-accounting-works": "Як працює облік",
 
   // ПОЧАТОК — знайомство з твариною
   "/biology": "Біологія та анатомія",

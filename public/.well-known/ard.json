@@ -2852,6 +2852,16 @@
         "кроличка (самка)",
         "кролик (самець)"
       ]
+    },
+    {
+      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:how-accounting-works",
+      "displayName": "Як працює облік",
+      "type": "text/html",
+      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/how-accounting-works",
+      "description": "Наочна схема того, як у кабінеті кролівника дані рухаються між розділами: підбір пар, парування, відлучення, відгодівля, продаж, фінанси, історія клітки та статистика.",
+      "representativeQueries": [
+        "як працює облік"
+      ]
     }
   ]
 }

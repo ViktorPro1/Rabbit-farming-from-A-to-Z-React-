@@ -1,0 +1,393 @@
+.flow {
+    --flow-card: #ffffff;
+    --flow-card-text: #1f2a14;
+    --flow-row-text: #5b6650;
+    --flow-hint: #5b6650;
+    width: 100%;
+}
+
+[data-theme="dark"] .flow {
+    --flow-card: #1c2a10;
+    --flow-card-text: #f1f5e9;
+    --flow-row-text: #b9c4ab;
+    --flow-hint: #b9c4ab;
+}
+
+/* Панель з кнопкою «Зупинити рух» */
+.flow-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+
+.flow-motion-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--flow-card-text);
+    background: var(--flow-card);
+    border: 2px solid var(--green-light, #6a9a3a);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.flow-motion-btn:hover {
+    background: var(--green-pale, #eef5e2);
+    transform: translateY(-1px);
+}
+
+.flow-motion-btn:focus-visible {
+    outline: 3px solid var(--green-light, #6a9a3a);
+    outline-offset: 2px;
+}
+
+[data-theme="dark"] .flow-motion-btn:hover {
+    background: #2a3d18;
+}
+
+/* Крапка трохи світиться кольором своєї стрілки */
+.flow-dot {
+    pointer-events: none;
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.55));
+}
+
+/* На вузьких екранах схему можна гортати вбік, а не стискати до нечитабельного */
+.flow-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.flow-svg {
+    display: block;
+    width: 100%;
+    min-width: 1000px;
+    height: auto;
+}
+
+.flow-edge {
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    opacity: 0.9;
+}
+
+/* Стрілки до підсумкових розділів трохи тонші, їх багато */
+.flow-edge--summary {
+    stroke-width: 1.8;
+    opacity: 0.8;
+}
+
+.flow-node-box {
+    fill: var(--flow-card);
+    stroke-width: 2.2;
+}
+
+.flow-node-title {
+    font-size: 19px;
+    font-weight: 600;
+    fill: var(--flow-card-text);
+    font-family: inherit;
+}
+
+.flow-node-row {
+    font-size: 14px;
+    fill: var(--flow-row-text);
+    font-family: inherit;
+}
+
+/* Умовні позначення */
+.flow-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin: 20px 0 8px;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+    color: var(--flow-card-text);
+}
+
+.flow-legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.flow-legend-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+    border: 2.5px solid;
+    background: var(--flow-card);
+}
+
+.flow-legend-hint {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--flow-hint);
+}
+
+/* ---------- Крок 4: розділи «живі» ---------- */
+
+/* Плавні переходи між станами. Центр масштабування це центр самої картки */
+.flow-edge,
+.flow-dot,
+.flow-node {
+    transition: opacity 0.25s ease;
+}
+
+.flow-node {
+    cursor: pointer;
+    outline: none;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.flow-node-box {
+    transition: stroke-width 0.2s ease, filter 0.2s ease;
+}
+
+/* Розділ під курсором трохи збільшується і світиться кольором групи */
+.flow-node:hover .flow-node-box,
+.flow-node.is-active .flow-node-box {
+    stroke-width: 4;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.22));
+}
+
+.flow-node.is-active {
+    transform: scale(1.04);
+}
+
+/* Фокус з клавіатури: товстіша рамка */
+.flow-node:focus-visible .flow-node-box {
+    stroke-width: 5;
+    filter: drop-shadow(0 0 6px rgba(106, 154, 58, 0.9));
+}
+
+/* Усе, що не стосується вибраного розділу, тьмяніє */
+.flow-node.is-dim {
+    opacity: 0.3;
+}
+
+.flow-edge.is-dim,
+.flow-dot.is-dim {
+    opacity: 0.08;
+}
+
+/* Пов'язані стрілки яскравіші і товстіші */
+.flow-edge.is-lit {
+    opacity: 1;
+    stroke-width: 3.4;
+}
+
+/* Панель опису під схемою */
+.flow-info {
+    margin: 18px 0 0;
+    padding: 16px 20px;
+    min-height: 96px;
+    background: var(--flow-card);
+    border: 2px solid var(--green-light, #6a9a3a);
+    border-radius: 14px;
+    color: var(--flow-card-text);
+}
+
+.flow-info-title {
+    margin: 0 0 8px;
+    font-size: 20px;
+    color: var(--flow-card-text);
+}
+
+.flow-info-sub {
+    margin: 12px 0 4px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--flow-row-text);
+}
+
+.flow-info-group ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.flow-info-group li,
+.flow-info-line {
+    margin: 3px 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.flow-info-line {
+    margin-top: 12px;
+}
+
+.flow-info-empty {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--flow-hint);
+}
+
+/* Користувач просив менше руху: без плавних переходів і збільшення */
+@media (prefers-reduced-motion: reduce) {
+
+    .flow-edge,
+    .flow-dot,
+    .flow-node,
+    .flow-node-box {
+        transition: none;
+    }
+
+    .flow-node.is-active {
+        transform: none;
+    }
+}
+
+/* ---------- Крок 5: мобільний список і перемикач вигляду ---------- */
+
+/* Панель зверху: перемикач зліва, кнопка руху справа */
+.flow-toolbar {
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Перемикач «Список / Схема» потрібен лише на вузьких екранах */
+.flow-view-switch {
+    display: none;
+    padding: 3px;
+    border: 2px solid var(--green-light, #6a9a3a);
+    border-radius: 999px;
+    background: var(--flow-card);
+}
+
+@media (max-width: 900px) {
+    .flow-view-switch {
+        display: inline-flex;
+    }
+}
+
+.flow-view-btn {
+    padding: 6px 16px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--flow-card-text);
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.flow-view-btn[aria-pressed="true"] {
+    background: var(--green-light, #6a9a3a);
+    color: #fff;
+}
+
+.flow-view-btn:focus-visible,
+.flow-list-item:focus-visible,
+.flow-chip:focus-visible {
+    outline: 3px solid var(--green-light, #6a9a3a);
+    outline-offset: 2px;
+}
+
+/* Мобільний список: групи з кнопками-розділами */
+.flow-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.flow-list-title {
+    margin: 0 0 10px;
+    padding-left: 10px;
+    border-left: 5px solid;
+    font-size: 17px;
+    color: var(--flow-card-text);
+}
+
+.flow-list-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.flow-list-item,
+.flow-chip {
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--flow-card-text);
+    background: var(--flow-card);
+    border: 2px solid;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.flow-list-item.is-active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+/* Кнопки пов'язаних розділів в описі */
+.flow-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.flow-chip {
+    padding: 6px 12px;
+    font-size: 14px;
+    border-color: var(--green-light, #6a9a3a);
+}
+
+/* Опис усередині групи: трохи відступу від кнопок */
+.flow-list-group .flow-info {
+    margin-top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .flow-list-item,
+    .flow-chip {
+        transition: none;
+    }
+
+    .flow-list-item.is-active {
+        transform: none;
+    }
+}
+
+/* ---------- Крок 6: на комп'ютері схема на всю ширину вікна, без повзунка ---------- */
+@media (min-width: 901px) {
+
+    /* Сторінка має вузьку колонку (860px), тому блок схеми виходить за неї
+       і центрується відносно вікна. 48px запасу лишаємо по боках. */
+    .flow {
+        position: relative;
+        left: 50%;
+        width: min(calc(100vw - 48px), 2000px);
+        transform: translateX(-50%);
+    }
+
+    /* Повзунок не потрібен: схема масштабується під ширину блоку */
+    .flow-scroll {
+        overflow-x: visible;
+    }
+
+    .flow-svg {
+        min-width: 0;
+    }
+}

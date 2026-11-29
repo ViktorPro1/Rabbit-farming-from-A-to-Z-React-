@@ -1,0 +1,37 @@
+.how-accounting-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 16px 0;
+}
+
+/* Примітка «краще на комп'ютері». Показується на екранах до 900px */
+.how-accounting-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--gray-light);
+    background: var(--green-light);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--green-dark);
+}
+
+[data-theme="dark"] .how-accounting-note {
+    color: #f1f5e9;
+}
+
+.how-accounting-note svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* На комп'ютері примітка не потрібна */
+@media (min-width: 901px) {
+    .how-accounting-note {
+        display: none;
+    }
+}

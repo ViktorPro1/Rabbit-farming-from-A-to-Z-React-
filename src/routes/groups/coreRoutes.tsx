@@ -41,6 +41,10 @@ const Partnership = lazy(() => import("../../pages/Partnership/Partnership"));
 const Reviews = lazy(() => import("../../pages/Reviews/Reviews"));
 const NpsSurvey = lazy(() => import("../../pages/NpsSurvey/NpsSurvey"));
 const Vizytka = lazy(() => import("../../pages/Vizytka/Vizytka"));
+// Додано: публічна сторінка «Як працює облік»
+const HowAccountingWorks = lazy(
+  () => import("../../pages/HowAccountingWorks/HowAccountingWorks"),
+);
 
 /**
  * Адмінка, розділ "З чого почати" та головні сторінки.
@@ -88,6 +92,8 @@ export function getCoreRoutes(session: Session | null) {
       <Route path="/reviews" element={<Reviews />} />
       <Route path="/nps-survey" element={<NpsSurvey />} />
       <Route path="/vizytka" element={<Vizytka />} />
+      {/* Додано: публічна сторінка «Як працює облік» (без входу) */}
+      <Route path="/how-accounting-works" element={<HowAccountingWorks />} />
     </>
   );
 }
