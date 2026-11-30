@@ -147,6 +147,63 @@
     background: var(--green-accent);
 }
 
+/* Зміна 2026-11-29: блок-запрошення до обміну посиланнями. Лише змінні теми.
+   Нічого не видалено. */
+.platforms-invite {
+    background: var(--green-light);
+    border: 1px dashed var(--green-accent);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 20px;
+}
+
+.platforms-invite h2 {
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 600;
+    color: var(--green-dark);
+    margin: 0 0 12px;
+}
+
+.platforms-invite p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--green-dark);
+    margin: 0 0 10px;
+    max-width: 70ch;
+}
+
+.platforms-invite-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.platforms-invite-btn {
+    background: var(--green-dark);
+    color: var(--cream);
+    border: 1px solid var(--green-dark);
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.platforms-invite-btn:hover {
+    background: var(--green-mid);
+}
+
+.platforms-invite-btn--ghost {
+    background: transparent;
+    color: var(--green-dark);
+}
+
+.platforms-invite-btn--ghost:hover {
+    background: var(--green-pale);
+}
+
 .platforms-note {
     margin: 1.5rem 0 0;
     font-size: 13px;
@@ -179,6 +236,10 @@
 }
 
 @media (max-width: 768px) {
+    .platforms-invite {
+        padding: 1.25rem;
+    }
+
     .platforms-card {
         grid-template-columns: 1fr;
         gap: 1.25rem;

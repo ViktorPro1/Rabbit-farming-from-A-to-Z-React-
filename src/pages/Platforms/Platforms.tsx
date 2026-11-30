@@ -37,20 +37,45 @@ const Platforms = () => {
     <main className="platforms-page">
       <div className="platforms-header">
         <h1>Дружні платформи</h1>
-        <p>
-          Інші платформи про кролівництво, з якими ми обмінялися посиланнями
-        </p>
+        <p>Обмін посиланнями з іншими платформами про кролівництво</p>
       </div>
 
       <div className="platforms-wrap">
-        {/* порожній стан, поки в масиві platforms немає
-            жодного запису (до отримання опису від RabbitFarm) */}
-        {platforms.length === 0 && (
-          <p className="platforms-note">
-            Незабаром тут з'являться посилання на інші платформи про
-            кролівництво.
+        {/* Зміна 2026-11-29: замість повідомлення «Незабаром…» — запрошення до
+            обміну посиланнями. Показується завжди, і коли список порожній, і
+            коли платформи вже є. Контакти ті самі, що на сторінці «Партнерство». */}
+        <section className="platforms-invite">
+          <h2>Відкриті до обміну посиланнями</h2>
+          <p>
+            Наша платформа розвивається: ми додаємо нові розділи й можливості,
+            щоб кролівникам було простіше вести господарство. Тому будемо раді
+            обміну посиланнями з іншими платформами про кролівництво.
           </p>
-        )}
+          <p>
+            Умова одна: дружня і взаємоввічлива співпраця. Ми розміщуємо
+            посилання лише за попереднім погодженням: узгоджуємо з автором
+            назву, опис і зображення, показуємо, як це виглядатиме, і
+            публікуємо після підтвердження. Очікуємо такого ж ставлення у
+            відповідь.
+          </p>
+          <p>Якщо вам цікаво, напишіть нам.</p>
+          <div className="platforms-invite-actions">
+            <a
+              href="https://t.me/Dima_freelancer_recruiting_pit"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="platforms-invite-btn"
+            >
+              Написати в Telegram
+            </a>
+            <a
+              href="mailto:rabbit.farming.ua@gmail.com"
+              className="platforms-invite-btn platforms-invite-btn--ghost"
+            >
+              Написати на пошту
+            </a>
+          </div>
+        </section>
 
         <div className="platforms-list">
           {platforms.map((p) => (
@@ -75,10 +100,12 @@ const Platforms = () => {
           ))}
         </div>
 
-        <p className="platforms-note">
-          Це незалежні проекти. Ми додаємо посилання на них за взаємною
-          домовленістю й не відповідаємо за їхній вміст.
-        </p>
+        {platforms.length > 0 && (
+          <p className="platforms-note">
+            Це незалежні проєкти. Ми додаємо посилання на них за взаємною
+            домовленістю й не відповідаємо за їхній вміст.
+          </p>
+        )}
 
         <div className="platforms-back">
           <Link to="/" className="platforms-back-btn">
