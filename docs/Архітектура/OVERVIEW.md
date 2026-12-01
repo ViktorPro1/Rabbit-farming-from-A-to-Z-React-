@@ -7,18 +7,26 @@
 | Показник                 |                           Значення |
 | ------------------------ | ---------------------------------: |
 | Маршрутна логіка         | 14 груп (16 файлів у `src/routes`) |
-| Публічних сторінок       |                                202 |
-| React-компонентів        |                                 54 |
-| Data-модулів             |                                 30 |
-| Unit-тестів              |                                598 |
-| Test Suites              |                                 48 |
-| E2E сценаріїв            |                                 10 |
+| Публічних сторінок       |                                205 |
+| React-компонентів        |                                 38 |
+| Data-модулів             |                                 31 |
+| Unit-тестів              |                                981 |
+| Test Suites              |                                 59 |
+| E2E сценаріїв            |                                 15 |
 | TypeScript               |                                Так |
 | PWA                      |                                Так |
 | Push-сповіщення          |                                Так |
 | Android-застосунок (TWA) |                                Так |
 | SEO                      |                                Так |
 | Supabase                 |                                Так |
+
+Як рахувалося (станом на 2026-12-01):
+
+- **Публічні сторінки:** кількість URL у `public/sitemap.xml` (він генерується з `src/prerender-routes.ts`).
+- **React-компоненти:** файли `.tsx` у `src/components` без тестів (38 файлів у 32 папках). Сторінки в `src/pages` і `src/features` сюди не входять.
+- **Data-модулі:** усі `.ts` у `src/data` (31), з них 24 файли груп карток у `src/data/sectionCards/groups`.
+- **Unit-тести та Test Suites:** результат `npm test` (`vitest run`): 981 тест у 59 файлах.
+- **E2E сценарії:** кількість викликів `test()` у `e2e/*.spec.ts` (15).
 
 ## Технології
 
@@ -72,12 +80,15 @@ src/
 ├── assets/
 ├── components/
 ├── data/
+├── features/
 ├── hooks/
 ├── lib/
 ├── pages/
 ├── routes/
 ├── seo/
+├── services/
 ├── test/
+├── utils/
 ├── sw.ts
 ├── App.tsx
 ├── entry-prerender.tsx
@@ -85,10 +96,12 @@ src/
 └── prerender-routes.ts
 
 api/
+├── _tests/                     # Тести серверних функцій
 ├── _lib/
+│   ├── admin-auth.ts           # Перевірка адміністратора
 │   ├── auth.ts                 # Авторизація серверних запитів
 │   ├── dates.ts
-│   ├── email-templates/        # 17 HTML-шаблонів листів
+│   ├── email-templates/        # 19 HTML-шаблонів листів
 │   ├── email-templates.ts
 │   ├── email.ts
 │   ├── push.ts

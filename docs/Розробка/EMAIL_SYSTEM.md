@@ -7,7 +7,7 @@
 ## Загальна архітектура
 
 - **Відправка:** Gmail SMTP через Nodemailer, без сторонніх email-сервісів (Resend, SendGrid тощо)
-- **Шаблони:** 17 готових HTML-листів у `api/_lib/email-templates/`, кешуються в пам'яті після першого читання
+- **Шаблони:** 19 готових HTML-листів у `api/_lib/email-templates/`, кешуються в пам'яті після першого читання
 - **Три способи запуску листа:**
   1. **Щоденний cron** (GitHub Actions, 08:00 за Києвом) — листи, прив'язані до дати
   2. **Database Webhook / дія в адмінці** — листи, прив'язані до події
@@ -22,7 +22,7 @@ api/
 ├── _lib/
 │   ├── email.ts                 # транспорт Nodemailer (Gmail SMTP) + sendEmail()
 │   ├── email-templates.ts       # завантаження і кешування html-шаблонів, renderTemplate()
-│   ├── email-templates/         # 17 html-файлів листів
+│   ├── email-templates/         # 19 html-файлів листів
 │   ├── push.ts                  # supabase-клієнт (service_role) + sendToUser()
 │   ├── dates.ts                 # addDays(), tomorrowDate()
 │   └── reminders.ts             # усі щоденні перевірки (push + email), ALL_CHECKS
@@ -43,11 +43,11 @@ scripts/
 
 ## Env-змінні (Vercel)
 
-| Змінна | Призначення |
-|---|---|
-| `GMAIL_USER` | Адреса відправника (`rabbit.farming.ua@gmail.com`) |
-| `GMAIL_APP_PASSWORD` | App Password Gmail-акаунта (не звичайний пароль) |
-| `SEND_EMAIL_SECRET` | Секрет для `send-email.ts` та `send-feature-announcement.ts` |
+| Змінна                    | Призначення                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------- |
+| `GMAIL_USER`              | Адреса відправника (`rabbit.farming.ua@gmail.com`)                              |
+| `GMAIL_APP_PASSWORD`      | App Password Gmail-акаунта (не звичайний пароль)                                |
+| `SEND_EMAIL_SECRET`       | Секрет для `send-email.ts` та `send-feature-announcement.ts`                    |
 | `SUPABASE_WEBHOOK_SECRET` | Секрет для перевірки запитів від Supabase Database Webhook (`welcome-email.ts`) |
 
 ---
@@ -56,12 +56,12 @@ scripts/
 
 Усі описані в `api/_lib/reminders.ts`, викликаються з `daily-reminders.ts` разом з push-перевірками.
 
-| # | Перевірка | Умова | Шаблон |
-|---|---|---|---|
-| 11 | `checkTrialEndingSoon` | `access_until` через 3 дні, `plan_type = 'trial'` | `lyst-probnyi_period_zavershuyetsya_skoro.html` |
-| 12 | `checkTrialEndedToday` | `access_until` сьогодні, `plan_type = 'trial'` | `lyst-probnyi_period_zavershено_pidpyska.html` |
-| 13 | `checkTrialFeedbackRequest` | `access_until` було 2 дні тому, `plan_type` досі `'trial'` | `lyst-vidguk_pislya_probnogo.html` |
-| 14 | `checkInactiveReactivation` | 14 днів без входу (`auth.users.last_sign_in_at`) | `lyst-reaktyvatsiya_neaktyvnykh.html` |
+| #   | Перевірка                   | Умова                                                      | Шаблон                                          |
+| --- | --------------------------- | ---------------------------------------------------------- | ----------------------------------------------- |
+| 11  | `checkTrialEndingSoon`      | `access_until` через 3 дні, `plan_type = 'trial'`          | `lyst-probnyi_period_zavershuyetsya_skoro.html` |
+| 12  | `checkTrialEndedToday`      | `access_until` сьогодні, `plan_type = 'trial'`             | `lyst-probnyi_period_zaversheno_pidpyska.html`  |
+| 13  | `checkTrialFeedbackRequest` | `access_until` було 2 дні тому, `plan_type` досі `'trial'` | `lyst-vidguk_pislya_probnogo.html`              |
+| 14  | `checkInactiveReactivation` | 14 днів без входу (`auth.users.last_sign_in_at`)           | `lyst-reaktyvatsiya_neaktyvnykh.html`           |
 
 Усі перевірки на основі дати порівнюють діапазон доби (`gte`/`lt`), а не рівність рядка, бо `access_until` — `timestamptz`.
 
@@ -69,11 +69,11 @@ scripts/
 
 ## Автоматичні листи за подією
 
-| Лист | Тригер | Механізм |
-|---|---|---|
-| Вітання після реєстрації | `INSERT` у `profiles` | Supabase Database Webhook → `welcome-email.ts` |
-| Підписку активовано | Адмін ставить тип "Платний" | Прямий виклик з `Admin.tsx` → `notify-subscription-activated.ts` |
-| Підписку скасовано | Адмін повертає тип на "Пробний" (з попереднього "Платний"/"Засновник") | Прямий виклик з `Admin.tsx` → `notify-subscription-cancelled.ts` |
+| Лист                     | Тригер                                                                 | Механізм                                                         |
+| ------------------------ | ---------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Вітання після реєстрації | `INSERT` у `profiles`                                                  | Supabase Database Webhook → `welcome-email.ts`                   |
+| Підписку активовано      | Адмін ставить тип "Платний"                                            | Прямий виклик з `Admin.tsx` → `notify-subscription-activated.ts` |
+| Підписку скасовано       | Адмін повертає тип на "Пробний" (з попереднього "Платний"/"Засновник") | Прямий виклик з `Admin.tsx` → `notify-subscription-cancelled.ts` |
 
 Обидва ендпоінти для дій адміна перевіряють, що запит справді від адміна — через `supabase.auth.getUser(token)` + перевірку таблиці `admins`, а не просто секретний заголовок.
 

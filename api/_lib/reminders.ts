@@ -398,7 +398,7 @@ export async function checkTrialEndedToday(tomorrow: string): Promise<CheckResul
     let sent = 0;
     for (const p of data ?? []) {
         if (!p.email) continue;
-        const html = renderTemplate('lyst-probnyi_period_zavershено_pidpyska.html');
+        const html = renderTemplate('lyst-probnyi_period_zaversheno_pidpyska.html');
         const ok = await sendEmail(p.email, 'Ваш пробний період завершено', html);
         if (ok) sent++;
     }

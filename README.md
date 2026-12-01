@@ -40,7 +40,7 @@
 
 - Закритий чат учасників: реакції, гілки відповідей, автоочищення через 3 дні, лічильник нових повідомлень
 - [Push-сповіщення](docs/Можливості/PUSH_NOTIFICATIONS.md) про злучки, окроли, маточник, відлучення, забій, лікування й вакцинації
-- [Email-сповіщення](docs/Можливості/EMAIL_NOTIFICATIONS.md): 17 шаблонів листів
+- [Email-сповіщення](docs/Можливості/EMAIL_NOTIFICATIONS.md): 19 шаблонів листів
 
 **Платформа**
 
@@ -72,9 +72,9 @@
 | Lighthouse (Perf / A11y / BP / SEO) | 100 / 96 / 92 / 100 |
 | GTmetrix                            |       Grade A (87%) |
 | Security headers                    |            Rating A |
-| Unit-тести                          |     941 у 56 файлах |
-| Покриття (statements / branches)    |     65.78% / 52.06% |
-| E2E-сценарії (Playwright)           |                  10 |
+| Unit-тести                          |     981 у 59 файлах |
+| Покриття (statements / branches)    |     65.94% / 52.33% |
+| E2E-сценарії (Playwright)           |                  15 |
 
 Кожна зміна проходить ESLint, TypeScript, unit-тести з покриттям, production-збірку та E2E у GitHub Actions. Звіти з графіками — у [документації якості](docs/Тестування/QUALITY_REPORTS.md).
 

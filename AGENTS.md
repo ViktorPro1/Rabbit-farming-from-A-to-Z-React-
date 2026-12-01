@@ -9,11 +9,11 @@
 - PWA через vite-plugin-pwa
 - vite-prerender-plugin
 - lucide-react, qrcode.react, react-share, vanilla-cookieconsent
-- Деплой на Vercel; збірка: генерація sitemap → `tsc -b` → build.js
+- Деплой на Vercel; збірка (`npm run build`): генерація sitemap → генерація `llms.txt` → `tsc -b` → build.js; після збірки (`postbuild`): `llms-full.txt` і AI-каталог
 
 ## Структура
 
-- 149 сторінок у папках, 22 спільні компоненти
+- 235 папок сторінок у `src/pages`, 32 папки спільних компонентів у `src/components` (станом на 2026-12-01)
 - Дані на сторінках (наприклад `groups`) — реальні, не вигадувати вміст
 
 ## Жорсткі правила
