@@ -1,6 +1,7 @@
 import { supabase } from "../../lib/supabase";
 import { addDaysISO, todayKyiv } from "../../utils/kyivDate";
 import type { Litter, Mating, MatingActions } from "./types";
+import { getPreviousMatingDates } from "./utils";
 
 interface Options {
   /** Перезавантажити список злучок після успішної дії */
@@ -123,6 +124,12 @@ export function useMatingActions({
         litter_expected_birth: addDaysISO(today, 31),
         nestbox_date: null,
         previous_mating_date: l.litter_mating_date || null,
+        // Додано: дописуємо дату в історію, а не лише замінюємо попередню
+        previous_mating_dates: getPreviousMatingDates(
+          today,
+          [...(l.previous_mating_dates || []), l.litter_mating_date],
+          l.previous_mating_date,
+        ),
       })
       .eq("id", l.id);
 
@@ -163,6 +170,12 @@ export function useMatingActions({
         control_date: addDaysISO(today, 7),
         nestbox_date: null,
         previous_mating_date: m.mating_date || null,
+        // Додано: дописуємо дату в історію, а не лише замінюємо попередню
+        previous_mating_dates: getPreviousMatingDates(
+          today,
+          [...(m.previous_mating_dates || []), m.mating_date],
+          m.previous_mating_date,
+        ),
       })
       .eq("id", m.id);
     if (error) {

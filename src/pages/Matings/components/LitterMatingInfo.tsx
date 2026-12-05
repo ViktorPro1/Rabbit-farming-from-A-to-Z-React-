@@ -1,5 +1,6 @@
 import type { Litter, MatingActions } from "../types";
-import { isWithin24hOfControl } from "../utils";
+import { canMarkRemating } from "../utils";
+import MatingAttemptDates from "./MatingAttemptDates";
 import { NestboxPrepareRow } from "./NestboxRows";
 
 interface Props {
@@ -23,22 +24,14 @@ export default function LitterMatingInfo({
 
   return (
     <div className="litter-mating-info">
+      {/* Замінено: окремі рядки "Злучка" і "Попередня спроба" (лише одна дата)
+          на список усіх злучок по порядку */}
       {l.litter_mating_date && (
-        <span>
-          📅 Злучка:{" "}
-          <strong>
-            {new Date(l.litter_mating_date).toLocaleDateString("uk-UA")}
-          </strong>
-        </span>
-      )}
-      {l.previous_mating_date && (
-        <span className="litter-weaning-alert">
-          ⚠️ Попередня спроба:{" "}
-          <strong>
-            {new Date(l.previous_mating_date).toLocaleDateString("uk-UA")}
-          </strong>{" "}
-          — не запліднилась
-        </span>
+        <MatingAttemptDates
+          date={l.litter_mating_date}
+          previousDates={l.previous_mating_dates}
+          previousDate={l.previous_mating_date}
+        />
       )}
       {l.litter_control_date && (
         <div className="litter-mating-row">
@@ -50,7 +43,7 @@ export default function LitterMatingInfo({
           </span>
           {!hasBirth &&
             l.litter_mating_date &&
-            isWithin24hOfControl(l.litter_control_date) && (
+            canMarkRemating(l.litter_control_date) && (
               <button
                 className="nestbox-done-btn"
                 onClick={() => actions.remating(l)}

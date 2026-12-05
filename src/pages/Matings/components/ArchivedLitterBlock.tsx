@@ -1,6 +1,7 @@
 import type { Litter } from "../types";
 import { getLitterAge } from "../utils";
 import LitterActualParents from "./LitterActualParents";
+import MatingAttemptDates from "./MatingAttemptDates";
 import LitterStats from "./LitterStats";
 import WeanedSummary from "./WeanedSummary";
 
@@ -35,13 +36,13 @@ export default function ArchivedLitterBlock({
         l.litter_control_date ||
         l.litter_expected_birth) && (
         <div className="litter-mating-info">
+          {/* Замінено: один рядок "Злучка" на список з повторними злучками */}
           {l.litter_mating_date && (
-            <span>
-              📅 Злучка:{" "}
-              <strong>
-                {new Date(l.litter_mating_date).toLocaleDateString("uk-UA")}
-              </strong>
-            </span>
+            <MatingAttemptDates
+              date={l.litter_mating_date}
+              previousDates={l.previous_mating_dates}
+              previousDate={l.previous_mating_date}
+            />
           )}
           {l.litter_control_date && (
             <span>

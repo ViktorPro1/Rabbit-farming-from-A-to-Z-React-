@@ -33,6 +33,8 @@ export interface Litter {
   actual_female_id: string | null;
   nestbox_date: string | null;
   previous_mating_date: string | null;
+  // Додано: усі попередні (невдалі) злучки в хронологічному порядку
+  previous_mating_dates?: string[] | null;
   failure_type: FailureType | null;
   nestbox_removed_date: string | null;
 }
@@ -51,6 +53,8 @@ export interface Mating {
   breeding_scheme: string;
   nestbox_date: string | null;
   previous_mating_date: string | null;
+  // Додано: усі попередні (невдалі) злучки в хронологічному порядку
+  previous_mating_dates?: string[] | null;
   female: { name: string; breed: string; cage_number: string };
   male: { name: string; breed: string; cage_number: string };
   litters?: Litter[];

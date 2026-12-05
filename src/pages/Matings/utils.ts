@@ -170,10 +170,33 @@ export function getNestboxStatus(
   return { text, className };
 }
 
-export function isWithin24hOfControl(controlDate?: string | null): boolean {
-  if (!controlDate) return true;
-  const diff = Date.now() - new Date(controlDate).getTime();
-  return diff < 24 * 60 * 60 * 1000; // менше доби минуло
+// Видалено isWithin24hOfControl: повертала true для будь-якої майбутньої дати,
+// тому кнопка "Покрилась повторно" була видна весь тиждень. Замість неї
+// canMarkRemating (нижче).
+
+/**
+ * Попередні (невдалі) злучки в хронологічному порядку, без поточної.
+ * previousDate — старе поле з однією датою: враховуємо і його, бо стара
+ * версія застосунку (кеш PWA) записує лише туди.
+ */
+export function getPreviousMatingDates(
+  currentDate?: string | null,
+  previousDates?: string[] | null,
+  previousDate?: string | null,
+): string[] {
+  const current = currentDate?.slice(0, 10);
+  const all = [...(previousDates || []), previousDate]
+    .filter((d): d is string => Boolean(d))
+    .map((d) => d.slice(0, 10))
+    .filter((d) => d !== current);
+  return [...new Set(all)].sort();
+}
+
+/** Повторну злучку можна позначити в день контрольної та наступного дня. */
+export function canMarkRemating(controlDate?: string | null): boolean {
+  if (!controlDate) return false;
+  const days = daysBetweenISO(controlDate.slice(0, 10), todayKyiv());
+  return days === 0 || days === 1;
 }
 
 export function getRabbitName(allRabbits: Rabbit[], id: string | null): string {

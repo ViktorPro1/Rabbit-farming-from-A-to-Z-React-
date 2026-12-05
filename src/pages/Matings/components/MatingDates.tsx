@@ -1,5 +1,6 @@
 import type { Mating } from "../types";
 import { schemeLabel } from "../utils";
+import MatingAttemptDates from "./MatingAttemptDates";
 
 interface Props {
   mating: Mating;
@@ -13,12 +14,12 @@ export default function MatingDates({ mating: m, hideDates = false }: Props) {
     <div className="mating-dates">
       {!hideDates && (
         <>
-          <span>
-            📅 Злучка:{" "}
-            <strong>
-              {new Date(m.mating_date).toLocaleDateString("uk-UA")}
-            </strong>
-          </span>
+          {/* Замінено: один рядок "Злучка" на список з повторними злучками */}
+          <MatingAttemptDates
+            date={m.mating_date}
+            previousDates={m.previous_mating_dates}
+            previousDate={m.previous_mating_date}
+          />
           {m.control_date && (
             <span>
               🔍 Контроль:{" "}

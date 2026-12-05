@@ -1,5 +1,6 @@
 import type { Mating, MatingActions } from "../types";
-import { getNestboxStatus, isWithin24hOfControl } from "../utils";
+import { canMarkRemating, getNestboxStatus } from "../utils";
+import MatingAttemptDates from "./MatingAttemptDates";
 
 interface Props {
   mating: Mating;
@@ -14,21 +15,14 @@ export default function MatingActionsRow({ mating: m, actions }: Props) {
 
   return (
     <div className="litter-mating-info">
+      {/* Замінено: окремі рядки "Злучка" і "Попередня спроба" (лише одна дата)
+          на список усіх злучок по порядку */}
       {m.mating_date && (
-        <span>
-          📅 Злучка:{" "}
-          <strong>{new Date(m.mating_date).toLocaleDateString("uk-UA")}</strong>
-        </span>
-      )}
-
-      {m.previous_mating_date && (
-        <span className="litter-weaning-alert">
-          ⚠️ Попередня спроба:{" "}
-          <strong>
-            {new Date(m.previous_mating_date).toLocaleDateString("uk-UA")}
-          </strong>{" "}
-          — не запліднилась
-        </span>
+        <MatingAttemptDates
+          date={m.mating_date}
+          previousDates={m.previous_mating_dates}
+          previousDate={m.previous_mating_date}
+        />
       )}
 
       {m.control_date && (
@@ -39,7 +33,7 @@ export default function MatingActionsRow({ mating: m, actions }: Props) {
               {new Date(m.control_date).toLocaleDateString("uk-UA")}
             </strong>
           </span>
-          {m.mating_date && isWithin24hOfControl(m.control_date) && (
+          {m.mating_date && canMarkRemating(m.control_date) && (
             <button
               className="nestbox-done-btn"
               onClick={() => actions.rematingMating(m)}
