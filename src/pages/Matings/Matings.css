@@ -821,3 +821,12 @@
         min-width: unset;
     }
 }
+
+/* Додано: на мобільному "не запліднилась" окремим рядком під "Злучка" */
+@media (max-width: 640px) {
+    .litter-weaning-alert.litter-attempt-failed {
+        display: block;
+        width: fit-content;
+        margin-top: 0.25rem;
+    }
+}

@@ -23,8 +23,12 @@ export default function MatingAttemptDates({
         <span key={`${attempt}-${index}`} className="litter-mating-break">
           {index === 0 ? "📅 Злучка:" : "🔁 Повторна злучка:"}{" "}
           <strong>{new Date(attempt).toLocaleDateString("uk-UA")}</strong>
+          {/* Додано клас litter-attempt-failed: на мобільному напис під датою */}
           {index < attempts.length - 1 && (
-            <span className="litter-weaning-alert"> не запліднилась</span>
+            <span className="litter-weaning-alert litter-attempt-failed">
+              {" "}
+              не запліднилась
+            </span>
           )}
         </span>
       ))}
