@@ -894,6 +894,15 @@
     color: var(--green-dark);
 }
 
+/* Додано: вага тушок під загальною вагою партії */
+.weighing-batches-carcass {
+    display: block;
+    text-align: right;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--green-accent);
+}
+
 .weighing-batches-meta {
     font-size: 0.82rem;
     color: var(--gray);

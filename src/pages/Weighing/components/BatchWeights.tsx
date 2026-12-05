@@ -1,4 +1,6 @@
 import { formatKg } from "../utils";
+// Додано: орієнтовний розрахунок ваги тушки від живої ваги партії
+import { estimateCarcass } from "../../../utils/carcassYield";
 import type { BatchGroup } from "../types";
 
 // Блок "Вага партій" (нова зверху)
@@ -22,6 +24,12 @@ export default function BatchWeights({
             </div>
             <div className="weighing-batches-kg">
               {b.heads > 0 ? `${formatKg(b.totalKg)} кг` : "—"}
+              {/* Додано: під загальною вагою - орієнтовна вага тушок */}
+              {b.heads > 0 && (
+                <span className="weighing-batches-carcass">
+                  тушки ≈ {formatKg(estimateCarcass(b.totalKg).carcassKg)} кг
+                </span>
+              )}
             </div>
             <div className="weighing-batches-meta">
               {b.heads > 0 ? `${b.heads} гол.` : "кількість голів не вказана"}
