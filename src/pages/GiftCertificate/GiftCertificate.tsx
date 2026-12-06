@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Gift, KeyRound, PenLine, Send, Mail, Sparkles } from "lucide-react";
+import { Gift, KeyRound, PenLine, Send, Mail } from "lucide-react";
 import "./GiftCertificate.css";
 
 // Зміна 2026-12-06: нова публічна сторінка «Подарунковий сертифікат»
@@ -58,7 +58,6 @@ const GiftCertificate = () => {
   // Термін для прикладу сертифіката: перемикається кнопками, щоб було видно,
   // як змінюється напис на сертифікаті.
   const [months, setMonths] = useState<Term["months"]>(3);
-  const current = terms.find((t) => t.months === months) ?? terms[1];
 
   return (
     <main className="gc-page">
@@ -106,27 +105,16 @@ const GiftCertificate = () => {
           <h2 id="gc-preview-title" className="gc-section-title">
             Як виглядає сертифікат
           </h2>
-          <div className="gc-cert" aria-label="Приклад сертифіката">
+          <div className="gc-cert-example">
             <span className="gc-cert-tag">Приклад</span>
-            <div className="gc-cert-inner">
-              <Sparkles className="gc-cert-spark" size={22} strokeWidth={1.8} />
-              <p className="gc-cert-kicker">Подарунковий сертифікат</p>
-              <p className="gc-cert-brand">Кролівництво від А до Я</p>
-              <p className="gc-cert-occasion">З днем народження!</p>
-              <p className="gc-cert-line">
-                <span>Для</span> Олени
-              </p>
-              <p className="gc-cert-term">
-                Доступ до кабінету обліку на <strong>{current.label}</strong>
-              </p>
-              <div className="gc-cert-code">
-                <span>Інвайт-код</span>
-                <strong>XXXX-XXXX</strong>
-              </div>
-              <p className="gc-cert-line">
-                <span>Від</span> Івана
-              </p>
-            </div>
+            <img
+              className="gc-cert-img"
+              src={`/images/gift-certificate-${months}.webp`}
+              alt={`Приклад подарункового сертифіката на ${months} міс.`}
+              width={1200}
+              height={850}
+              loading="lazy"
+            />
           </div>
           <p className="gc-note">
             Нагода, «для кого» і «від кого» додаються за бажанням. Справжній код

@@ -96,6 +96,152 @@ function roundRect(
   ctx.closePath();
 }
 
+// Зміна 2026-12-06: малює кролика з морквинкою (сидить, вигляд спереду).
+// (x, y) — центр точки опори, тобто низу кролика; висота приблизно 370 px,
+// ширина близько 200 px. Кольори з палітри сертифіката. Нічого не видалено.
+function drawRabbit(ctx: CanvasRenderingContext2D, x: number, y: number) {
+  const fur = "#dcd7ca";
+  const furDark = "#a9a392";
+  const belly = "#f8f4ea";
+  const pink = "#f2b3b3";
+
+  const oval = (
+    cx: number,
+    cy: number,
+    rx: number,
+    ry: number,
+    fill: string,
+    stroke?: string,
+    rotation = 0,
+  ) => {
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rx, ry, rotation, 0, Math.PI * 2);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    if (stroke) {
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+    }
+  };
+
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  // Тінь на землі
+  oval(0, -4, 96, 12, "rgba(31, 66, 8, 0.14)");
+
+  // Вуха (позаду голови)
+  oval(-36, -300, 22, 68, fur, furDark, -0.16);
+  oval(36, -300, 22, 68, fur, furDark, 0.16);
+  oval(-36, -298, 10, 50, pink, undefined, -0.16);
+  oval(36, -298, 10, 50, pink, undefined, 0.16);
+
+  // Тулуб і живіт
+  oval(0, -96, 80, 94, fur, furDark);
+  oval(0, -84, 48, 64, belly);
+
+  // Задні лапи
+  oval(-52, -22, 36, 19, fur, furDark);
+  oval(52, -22, 36, 19, fur, furDark);
+
+  // Голова
+  oval(0, -212, 68, 60, fur, furDark);
+
+  // Щічки
+  oval(-44, -198, 11, 8, "rgba(240, 140, 140, 0.35)");
+  oval(44, -198, 11, 8, "rgba(240, 140, 140, 0.35)");
+
+  // Очі з відблисками
+  oval(-26, -222, 7, 9, "#2b2b2b");
+  oval(26, -222, 7, 9, "#2b2b2b");
+  oval(-24, -225, 2.6, 2.6, "#ffffff");
+  oval(28, -225, 2.6, 2.6, "#ffffff");
+
+  // Носик і ротик
+  oval(0, -200, 8, 6, "#e48a8a");
+  ctx.strokeStyle = "#7a6f5f";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(0, -194);
+  ctx.lineTo(0, -188);
+  ctx.moveTo(0, -188);
+  ctx.quadraticCurveTo(-8, -180, -15, -186);
+  ctx.moveTo(0, -188);
+  ctx.quadraticCurveTo(8, -180, 15, -186);
+  ctx.stroke();
+
+  // Вусики
+  ctx.strokeStyle = "rgba(100, 94, 78, 0.55)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  [-1, 1].forEach((side) => {
+    ctx.moveTo(side * 40, -200);
+    ctx.lineTo(side * 92, -210);
+    ctx.moveTo(side * 40, -194);
+    ctx.lineTo(side * 94, -194);
+    ctx.moveTo(side * 40, -188);
+    ctx.lineTo(side * 90, -178);
+  });
+  ctx.stroke();
+
+  // Морквинка (під невеликим кутом, листя ліворуч)
+  ctx.save();
+  ctx.translate(8, -112);
+  ctx.rotate(0.32);
+
+  // Листя
+  const leaf = (rot: number, color: string) => {
+    ctx.save();
+    ctx.translate(-56, -2);
+    ctx.rotate(rot);
+    ctx.beginPath();
+    ctx.ellipse(-22, 0, 28, 9, 0, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.restore();
+  };
+  leaf(-0.55, "#4e8f1c");
+  leaf(0.5, "#3b6d11");
+  leaf(0, "#5da224");
+
+  // Корінь
+  ctx.beginPath();
+  ctx.moveTo(-54, -18);
+  ctx.bezierCurveTo(-64, -10, -64, 10, -54, 18);
+  ctx.lineTo(70, 3);
+  ctx.quadraticCurveTo(76, 0, 70, -3);
+  ctx.closePath();
+  ctx.fillStyle = "#ee8a2b";
+  ctx.fill();
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = "#c96a14";
+  ctx.stroke();
+
+  // Борозенки
+  ctx.strokeStyle = "#c96a14";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  [
+    [-24, -8, -14, -2],
+    [8, -6, 18, 1],
+    [38, -3, 46, 2],
+  ].forEach(([x1, y1, x2, y2]) => {
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+  });
+  ctx.stroke();
+  ctx.restore();
+
+  // Передні лапки, що тримають морквинку
+  oval(-18, -118, 17, 13, fur, furDark, -0.3);
+  oval(24, -102, 17, 13, fur, furDark, -0.3);
+
+  ctx.restore();
+}
+
 function drawCertificate(
   canvas: HTMLCanvasElement,
   data: CertificateData,
@@ -142,6 +288,9 @@ function drawCertificate(
   roundRect(ctx, 54, 54, WIDTH - 108, HEIGHT - 108, 22);
   ctx.stroke();
   ctx.restore();
+
+  // Кролик з морквинкою ліворуч
+  drawRabbit(ctx, 178, 776);
 
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
