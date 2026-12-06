@@ -261,5 +261,6 @@ export const prerenderRoutes = [
   "/how-accounting-works",
   "/nps-survey",
   "/security-ai",
-  "/platforms"
+  "/platforms",
+  "/gift-certificate",
 ];

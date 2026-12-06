@@ -2885,6 +2885,20 @@
       "representativeQueries": [
         "дружні платформи"
       ]
+    },
+    {
+      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:gift-certificate",
+      "displayName": "Подарунковий сертифікат",
+      "type": "text/html",
+      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/gift-certificate",
+      "description": "Подарунковий сертифікат на доступ до кабінету обліку кролівника на 1, 3 або 6 місяців: з інвайт-кодом і привітанням для близької людини.",
+      "representativeQueries": [
+        "подарунковий сертифікат",
+        "оберіть термін",
+        "як виглядає сертифікат",
+        "як замовити",
+        "напишіть нам"
+      ]
     }
   ]
 }

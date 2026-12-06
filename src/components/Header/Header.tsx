@@ -34,6 +34,7 @@ import {
   Link2,
   CircleUser,
   Info,
+  Gift,
 } from "lucide-react";
 import "./Header.css";
 
@@ -239,6 +240,14 @@ const Header = ({ session }: Props) => {
 
             {showMore && (
               <div className="header-more-dropdown">
+                {/* пункт «Подарунковий сертифікат» у «Ще» */}
+                <NavLink
+                  to="/gift-certificate"
+                  onClick={() => setShowMore(false)}
+                >
+                  <Gift size={16} />
+                  Подарунковий сертифікат
+                </NavLink>
                 <NavLink to="/community" onClick={() => setShowMore(false)}>
                   <Users size={16} />
                   Спільноти
@@ -613,6 +622,11 @@ const Header = ({ session }: Props) => {
           <NavLink to="/subscription" onClick={closeMenu}>
             <CreditCard size={18} />
             Підписка
+          </NavLink>
+          {/* пункт «Подарунковий сертифікат» під «Підпискою» */}
+          <NavLink to="/gift-certificate" onClick={closeMenu}>
+            <Gift size={18} />
+            Подарунковий сертифікат
           </NavLink>
           {session ? (
             <button className="drawer-logout" onClick={handleLogout}>

@@ -33,6 +33,10 @@ const Subscription = lazy(
 const Community = lazy(() => import("../../pages/Community/Community"));
 //  додано сторінку «Дружні платформи» (/platforms).
 const Platforms = lazy(() => import("../../pages/Platforms/Platforms"));
+//  додано сторінку «Подарунковий сертифікат»
+const GiftCertificate = lazy(
+  () => import("../../pages/GiftCertificate/GiftCertificate"),
+);
 const RabbitPublic = lazy(
   () => import("../../pages/RabbitPublic/RabbitPublic"),
 );
@@ -90,6 +94,7 @@ export function getCoreRoutes(session: Session | null) {
       <Route path="/community" element={<Community />} />
       {/* додано маршрут «Дружні платформи» */}
       <Route path="/platforms" element={<Platforms />} />
+      <Route path="/gift-certificate" element={<GiftCertificate />} />
       <Route path="/rabbit/:id" element={<RabbitPublic />} />
       <Route path="/fattening-public/:id" element={<FatteningPublic />} />
       <Route path="/partnership" element={<Partnership />} />

@@ -30,6 +30,7 @@ import { PushBroadcastSection } from "./components/PushBroadcastSection";
 import { BackendStatsSection } from "./components/BackendStatsSection";
 import { InviteCodesSection } from "./components/InviteCodesSection";
 import { RegisteredUsersSection } from "./components/RegisteredUsersSection";
+import { CertificateSection } from "./components/CertificateSection";
 
 import "./Admin.css";
 
@@ -690,6 +691,7 @@ export default function Admin({ session }: Props) {
         onAdd={handleAdd}
         onDelete={handleDelete}
       />
+      <CertificateSection codes={codes} />
       <PushBroadcastSection accessToken={session.access_token} />
       {/* Додано: галочка святкового режиму (гірлянди й сніг) */}
       <FestiveSection />
