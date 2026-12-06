@@ -6,6 +6,8 @@ import RunningTicker from "../RunningTicker/RunningTicker";
 // Додано: святкова гірлянда під рядком тем
 import FestiveGarland from "../FestiveEffects/FestiveGarland";
 import { useFestiveMode } from "../../hooks/useFestiveMode";
+// Додано: бігучий рядок привітань унизу Hero (керується з адмінки)
+import GreetingTicker from "../GreetingTicker/GreetingTicker";
 
 const WMO_ICON: Record<number, string> = {
   0: "☀️",
@@ -116,6 +118,7 @@ const Hero = () => {
           />
         </div>
       </div>
+      <GreetingTicker />
     </section>
   );
 };

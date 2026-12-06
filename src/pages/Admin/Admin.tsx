@@ -21,6 +21,7 @@ import { UserUsageSection } from "./components/UserUsageSection";
 import { VizytkaSection } from "./components/VizytkaSection";
 // Додано: галочка святкового режиму
 import { FestiveSection } from "./components/FestiveSection";
+import { GreetingTickerSection } from "./components/GreetingTickerSection";
 import { LeadsSection } from "./components/LeadsSection";
 import { NpsSection } from "./components/NpsSection";
 import { DeactivatedUsersSection } from "./components/DeactivatedUsersSection";
@@ -692,6 +693,8 @@ export default function Admin({ session }: Props) {
       <PushBroadcastSection accessToken={session.access_token} />
       {/* Додано: галочка святкового режиму (гірлянди й сніг) */}
       <FestiveSection />
+      {/* Додано: бігучий рядок привітань (текст + увімк./вимк.) */}
+      <GreetingTickerSection />
       <DocsSection />
     </div>
   );

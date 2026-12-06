@@ -824,3 +824,56 @@
         transition: none !important;
     }
 }
+/* ── Бігучий рядок привітань ──────────────────────────────────────── */
+.admin-greeting-badge {
+    display: inline-block;
+    margin-left: 0.25rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: #ece9df;
+    border: 1px solid var(--adm-border-strong);
+    color: var(--gray);
+    font-size: 0.75rem;
+    font-weight: 700;
+    vertical-align: baseline;
+}
+
+.admin-greeting-badge--on {
+    background: #eaf6ec;
+    border-color: #bfe0c5;
+    color: #1e5b2b;
+}
+
+.admin-greeting-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+}
+
+.admin-greeting-actions button {
+    flex: 1 1 9rem;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+}
+
+.admin-greeting-actions button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Коли рядок увімкнений, кнопка вимкнення має виглядати як «стоп» */
+.admin-greeting-off {
+    background: transparent;
+    border: 1px solid #c0392b;
+    color: #c0392b;
+    box-shadow: none;
+}
+
+@media (min-width: 640px) {
+    .admin-greeting-actions button {
+        flex: 0 0 auto;
+    }
+}
