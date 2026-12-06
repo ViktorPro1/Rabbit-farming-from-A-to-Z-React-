@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { QRCodeCanvas } from "qrcode.react";
 import type { InviteCode } from "../types";
 import "./CertificateSection.css";
 
@@ -9,6 +10,8 @@ const MONTHS: Months[] = [1, 3, 6];
 const WIDTH = 1200;
 const HEIGHT = 850;
 const FONT = '"Segoe UI", "Helvetica Neue", Arial, sans-serif';
+
+const PLATFORM_URL = "https://rabbit-farming-from-a-to-z-react.vercel.app";
 
 function termLabel(m: Months): string {
   if (m === 1) return "1 місяць";
@@ -24,8 +27,7 @@ interface CertificateData {
   fromName: string;
 }
 
-// Малює текст по центру з розрідженням літер (letterSpacing у canvas
-// підтримується не всюди, тому розрідження робимо вручну)
+// Малює текст по центру з розрідженням літер
 function drawSpaced(
   ctx: CanvasRenderingContext2D,
   text: string,
@@ -37,17 +39,20 @@ function drawSpaced(
   const widths = chars.map((ch) => ctx.measureText(ch).width);
   const total =
     widths.reduce((sum, w) => sum + w, 0) + spacing * (chars.length - 1);
+
   let x = cx - total / 2;
   const prevAlign = ctx.textAlign;
   ctx.textAlign = "left";
+
   chars.forEach((ch, i) => {
     ctx.fillText(ch, x, y);
     x += widths[i] + spacing;
   });
+
   ctx.textAlign = prevAlign;
 }
 
-// Розбиває текст на рядки за шириною, не більше maxLines (решта обрізається)
+// Розбиває текст на рядки за шириною
 function wrapText(
   ctx: CanvasRenderingContext2D,
   text: string,
@@ -57,8 +62,10 @@ function wrapText(
   const words = text.split(/\s+/).filter(Boolean);
   const lines: string[] = [];
   let line = "";
+
   for (const word of words) {
     const test = line ? `${line} ${word}` : word;
+
     if (ctx.measureText(test).width <= maxWidth || !line) {
       line = test;
     } else {
@@ -66,7 +73,9 @@ function wrapText(
       line = word;
     }
   }
+
   if (line) lines.push(line);
+
   return lines.slice(0, maxLines);
 }
 
@@ -87,11 +96,17 @@ function roundRect(
   ctx.closePath();
 }
 
-function drawCertificate(canvas: HTMLCanvasElement, data: CertificateData) {
+function drawCertificate(
+  canvas: HTMLCanvasElement,
+  data: CertificateData,
+  qrCanvas?: HTMLCanvasElement,
+) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
+
   canvas.width = WIDTH;
   canvas.height = HEIGHT;
+
   const cx = WIDTH / 2;
 
   ctx.clearRect(0, 0, WIDTH, HEIGHT);
@@ -101,6 +116,7 @@ function drawCertificate(canvas: HTMLCanvasElement, data: CertificateData) {
   gold.addColorStop(0, "#c9a227");
   gold.addColorStop(0.45, "#f3e6b3");
   gold.addColorStop(1, "#b8901c");
+
   roundRect(ctx, 0, 0, WIDTH, HEIGHT, 44);
   ctx.fillStyle = gold;
   ctx.fill();
@@ -109,9 +125,11 @@ function drawCertificate(canvas: HTMLCanvasElement, data: CertificateData) {
   roundRect(ctx, 26, 26, WIDTH - 52, HEIGHT - 52, 30);
   ctx.fillStyle = "#f6f9e8";
   ctx.fill();
+
   const glow = ctx.createRadialGradient(cx, 26, 0, cx, 26, 520);
   glow.addColorStop(0, "rgba(255, 250, 220, 0.95)");
   glow.addColorStop(1, "rgba(255, 250, 220, 0)");
+
   ctx.fillStyle = glow;
   ctx.fill();
 
@@ -120,6 +138,7 @@ function drawCertificate(canvas: HTMLCanvasElement, data: CertificateData) {
   ctx.setLineDash([14, 10]);
   ctx.lineWidth = 3;
   ctx.strokeStyle = "#a8861d";
+
   roundRect(ctx, 54, 54, WIDTH - 108, HEIGHT - 108, 22);
   ctx.stroke();
   ctx.restore();
@@ -139,12 +158,14 @@ function drawCertificate(canvas: HTMLCanvasElement, data: CertificateData) {
   // Золотий розділювач з ромбом
   ctx.strokeStyle = "#b8901c";
   ctx.lineWidth = 3;
+
   ctx.beginPath();
   ctx.moveTo(cx - 170, 252);
   ctx.lineTo(cx - 22, 252);
   ctx.moveTo(cx + 22, 252);
   ctx.lineTo(cx + 170, 252);
   ctx.stroke();
+
   ctx.fillStyle = "#b8901c";
   ctx.beginPath();
   ctx.moveTo(cx, 242);
@@ -154,32 +175,36 @@ function drawCertificate(canvas: HTMLCanvasElement, data: CertificateData) {
   ctx.closePath();
   ctx.fill();
 
-  // Нижня частина сертифіката центрується по вертикалі між заголовком і
-  // нижньою рамкою, щоб без привітання текст не «висів» угорі.
+  // Нижня частина сертифіката
   ctx.font = `italic 44px ${FONT}`;
+
   const occasionLines = data.occasion
     ? wrapText(ctx, data.occasion, 880, 2)
     : [];
+
   const flowHeight =
     (occasionLines.length ? occasionLines.length * 56 + 8 : 0) +
     (data.forName ? 62 : 0) +
     46 +
     150 +
     (data.fromName ? 62 : 0);
+
   const areaTop = 270;
   const areaBottom = HEIGHT - 54;
   const visualHeight = 40 + flowHeight;
+
   let y = areaTop + (areaBottom - areaTop - visualHeight) / 2 + 40;
 
   // Нагода
   if (data.occasion) {
     ctx.fillStyle = "#3b6d11";
     ctx.font = `italic 44px ${FONT}`;
-    const lines = occasionLines;
-    lines.forEach((l) => {
-      ctx.fillText(l, cx, y);
+
+    occasionLines.forEach((line) => {
+      ctx.fillText(line, cx, y);
       y += 56;
     });
+
     y += 8;
   }
 
@@ -194,38 +219,50 @@ function drawCertificate(canvas: HTMLCanvasElement, data: CertificateData) {
   // Термін
   ctx.fillStyle = "#1f4208";
   ctx.font = `34px ${FONT}`;
+
   ctx.fillText(
     `Доступ до кабінету обліку на ${termLabel(data.months)}`,
     cx,
     y + 6,
   );
+
   y += 46;
 
   // Блок з кодом
   const boxW = 560;
   const boxH = 150;
   const boxX = cx - boxW / 2;
+
   roundRect(ctx, boxX, y, boxW, boxH, 24);
+
   ctx.fillStyle = "#ffffff";
   ctx.fill();
+
   ctx.lineWidth = 3;
   ctx.strokeStyle = "#b8901c";
   ctx.stroke();
 
   ctx.fillStyle = "#8f6f12";
   ctx.font = `600 22px ${FONT}`;
+
   drawSpaced(ctx, "ІНВАЙТ-КОД", cx, y + 42, 5);
 
   ctx.fillStyle = "#1f4208";
+
   let codeSize = 66;
+
   const codeFont = (size: number) =>
     `700 ${size}px ui-monospace, Menlo, Consolas, monospace`;
+
   ctx.font = codeFont(codeSize);
+
   while (ctx.measureText(data.code).width > boxW - 70 && codeSize > 28) {
     codeSize -= 2;
     ctx.font = codeFont(codeSize);
   }
+
   ctx.fillText(data.code || "XXXX-XXXX", cx, y + 112);
+
   y += boxH + 62;
 
   // Від кого
@@ -233,6 +270,25 @@ function drawCertificate(canvas: HTMLCanvasElement, data: CertificateData) {
     ctx.fillStyle = "#1f4208";
     ctx.font = `600 36px ${FONT}`;
     ctx.fillText(`Від: ${data.fromName}`, cx, y);
+  }
+
+  // QR-код та напис «Платформа» у нижньому правому куті
+  if (qrCanvas) {
+    const qrSize = 120;
+    const qrX = WIDTH - 200;
+    const qrY = 615;
+
+    // Білий фон для кращого сканування
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(qrX - 8, qrY - 8, qrSize + 16, qrSize + 16);
+
+    ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
+
+    // Напис під QR-кодом
+    ctx.fillStyle = "#1f4208";
+    ctx.font = `600 20px ${FONT}`;
+    ctx.textAlign = "center";
+    ctx.fillText("Платформа", qrX + qrSize / 2, qrY + qrSize + 30);
   }
 }
 
@@ -253,41 +309,58 @@ export function CertificateSection({ codes }: Props) {
   const [forName, setForName] = useState("");
   const [fromName, setFromName] = useState("");
   const [open, setOpen] = useState(false);
+
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const qrRef = useRef<HTMLDivElement>(null);
 
   const freeCodes = codes.filter((c) => !c.is_used);
   const cleanCode = code.trim().toUpperCase();
 
   useEffect(() => {
     if (!canvasRef.current) return;
-    drawCertificate(canvasRef.current, {
-      months,
-      code: cleanCode,
-      occasion: occasion.trim(),
-      forName: forName.trim(),
-      fromName: fromName.trim(),
-    });
+
+    const qrCanvas = qrRef.current?.querySelector("canvas");
+
+    drawCertificate(
+      canvasRef.current,
+      {
+        months,
+        code: cleanCode,
+        occasion: occasion.trim(),
+        forName: forName.trim(),
+        fromName: fromName.trim(),
+      },
+      qrCanvas ?? undefined,
+    );
   }, [months, cleanCode, occasion, forName, fromName]);
 
   function handleDownload() {
     const canvas = canvasRef.current;
+
     if (!canvas || !cleanCode) return;
+
     canvas.toBlob((blob) => {
       if (!blob) return;
+
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
+
       a.href = url;
       a.download = safeFileName(cleanCode);
+
       document.body.appendChild(a);
       a.click();
       a.remove();
+
       URL.revokeObjectURL(url);
     }, "image/png");
   }
 
   return (
     <div
-      className={`admin-section cert-section ${open ? "cert-section--open" : ""}`}
+      className={`admin-section cert-section ${
+        open ? "cert-section--open" : ""
+      }`}
     >
       <h2>
         <button
@@ -298,6 +371,7 @@ export function CertificateSection({ codes }: Props) {
           aria-controls="cert-body"
         >
           <span>Подарунковий сертифікат</span>
+
           <span className="cert-chevron" aria-hidden="true">
             ▾
           </span>
@@ -310,6 +384,7 @@ export function CertificateSection({ codes }: Props) {
             <span className="cert-label" id="cert-term-label">
               Термін
             </span>
+
             <div
               className="cert-terms"
               role="group"
@@ -319,7 +394,9 @@ export function CertificateSection({ codes }: Props) {
                 <button
                   key={m}
                   type="button"
-                  className={`cert-term ${m === months ? "cert-term--active" : ""}`}
+                  className={`cert-term ${
+                    m === months ? "cert-term--active" : ""
+                  }`}
                   aria-pressed={m === months}
                   onClick={() => setMonths(m)}
                 >
@@ -333,6 +410,7 @@ export function CertificateSection({ codes }: Props) {
             <label className="cert-label" htmlFor="cert-code">
               Інвайт-код
             </label>
+
             <input
               id="cert-code"
               name="certCode"
@@ -343,11 +421,13 @@ export function CertificateSection({ codes }: Props) {
               onChange={(e) => setCode(e.target.value.toUpperCase())}
               autoComplete="off"
             />
+
             <datalist id="cert-free-codes">
               {freeCodes.map((c) => (
                 <option key={c.id} value={c.code} />
               ))}
             </datalist>
+
             <span className="cert-hint">
               Вільних кодів у списку підказок: {freeCodes.length}
             </span>
@@ -357,6 +437,7 @@ export function CertificateSection({ codes }: Props) {
             <label className="cert-label" htmlFor="cert-occasion">
               Нагода (за бажанням)
             </label>
+
             <input
               id="cert-occasion"
               name="certOccasion"
@@ -373,6 +454,7 @@ export function CertificateSection({ codes }: Props) {
               <label className="cert-label" htmlFor="cert-for">
                 Для кого (за бажанням)
               </label>
+
               <input
                 id="cert-for"
                 name="certFor"
@@ -382,10 +464,12 @@ export function CertificateSection({ codes }: Props) {
                 onChange={(e) => setForName(e.target.value)}
               />
             </div>
+
             <div className="cert-field">
               <label className="cert-label" htmlFor="cert-from">
                 Від кого (за бажанням)
               </label>
+
               <input
                 id="cert-from"
                 name="certFrom"
@@ -396,6 +480,24 @@ export function CertificateSection({ codes }: Props) {
               />
             </div>
           </div>
+        </div>
+
+        {/* Прихований QR-код для перенесення на основний Canvas */}
+        <div
+          ref={qrRef}
+          style={{
+            position: "absolute",
+            left: "-9999px",
+            top: 0,
+          }}
+          aria-hidden="true"
+        >
+          <QRCodeCanvas
+            value={PLATFORM_URL}
+            size={120}
+            level="H"
+            includeMargin
+          />
         </div>
 
         <canvas
@@ -412,6 +514,7 @@ export function CertificateSection({ codes }: Props) {
         >
           Завантажити PNG
         </button>
+
         {!cleanCode && (
           <p className="cert-hint">Введіть код, щоб завантажити сертифікат.</p>
         )}
