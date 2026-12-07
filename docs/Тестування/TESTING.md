@@ -8,6 +8,7 @@
 
 - Unit та integration тести — Vitest + React Testing Library
 - E2E тести — Playwright (публічні маршрути, 404, захищені маршрути без сесії, service worker, manifest, offline-банер)
+- Мобільний viewport: проєкт `Mobile Chrome` (Pixel 5) у `playwright.config.ts` запускає лише `e2e/mobile.spec.ts`
 - Coverage — вимірюється через `vitest run --coverage`
 - CI (`.github/workflows/ci.yml`) запускає lint, typecheck, unit-тести й build на кожен push/PR; E2E запускається на pull request
 
@@ -42,7 +43,6 @@ npx playwright test
 
 - Сценарії обліку (злучки, окроли) — edge-cases
 - Розширення auth-сценаріїв (більше кейсів неавторизованого доступу)
-- Мобільний viewport у Playwright (Mobile Chrome — наразі закоментовано в конфігу)
 - Запуск E2E не тільки на pull request, а й на push у `main` (наразі свідомо обмежено заради швидшого CI)
 
 ## Загальні рекомендації

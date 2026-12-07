@@ -72,11 +72,11 @@
 | Lighthouse (Perf / A11y / BP / SEO) | 100 / 96 / 92 / 100 |
 | GTmetrix                            |       Grade A (87%) |
 | Security headers                    |            Rating A |
-| Unit-тести                          |     981 у 59 файлах |
-| Покриття (statements / branches)    |     65.94% / 52.33% |
+| Unit-тести                          |      988 у 61 файлі |
+| Покриття (statements / branches)    |     64.77% / 52.31% |
 | E2E-сценарії (Playwright)           |                  15 |
 
-Кожна зміна проходить ESLint, TypeScript, unit-тести з покриттям, production-збірку та E2E у GitHub Actions. Звіти з графіками — у [документації якості](docs/Тестування/QUALITY_REPORTS.md).
+Кожна зміна проходить ESLint, TypeScript, unit-тести з покриттям і production-збірку в GitHub Actions; E2E (Playwright) запускається на кожен pull request. Звіти з графіками — у [документації якості](docs/Тестування/QUALITY_REPORTS.md).
 
 ---
 

@@ -2,9 +2,6 @@
 
 ## Основні директорії та файли
 
-- **docs (документи)/**
-  - toast-usage.md (використання-тостів.md)
-
 - **public (публічні)/**
   - breeds (породи)/
   - Equipment (обладнання)/
@@ -47,14 +44,23 @@
     - breedingBreeds.ts (породи-розведення.ts)
     - breeds.ts (породи.ts)
     - changelog.ts (журнал-змін.ts)
-    - sectionCards.ts (картки-секцій.ts)
+    - sectionCards/ (index.ts, types.ts, groups/ — 24 файли груп карток)
 
   - hooks (хуки)/
-    - useToast.ts (використатиТости.ts)
+    - useAvatarUrl.ts
+    - useChatUnread.ts
+    - useFestiveMode.ts
+    - useGreetingTicker.ts
+    - useMetaPixelPageView.ts
+    - useMinuteOfSilence.ts
+    - useOnlineStatus.ts
+    - usePublicPresence.ts
+    - useToast.ts
+    - useTVNavigation.ts
 
   - pages (сторінки)/
 
-  Усього 235 папок сторінок (станом на 1 грудня 2026). Перелік нижче
+  Усього 236 папок сторінок (станом на 7 грудня 2026). Перелік нижче
   неповний, решту сторінок дивись у розділі "Доповнення до структури".
   -        - Admin (Адмін)/
 
@@ -90,7 +96,6 @@
   - Breeds (Породи)
   - BreedStandards (СтандартиПород)
   - BuckManagement (УправлінняСамцем)
-  - Calculator (Калькулятор)
   - Calendar (Календар)
   - Care (Догляд)
   - Changelog (ЖурналЗмін)
@@ -100,6 +105,7 @@
   - CompoundFeed (Комбікорм)
   - Crops (Культури)
   - Culling (Вибракування)
+  - DatesCalculator (КалькуляторДат)
   - Diseases (Хвороби)
   - Disinfection (Дезінфекція)
   - DisqualifyingFaults (ДискваліфікуючіВади)
@@ -122,6 +128,7 @@
   - FurProcessing (ОбробкаШерсті)
   - Genetics (Генетика)
   - Glossary (Глосарій)
+  - GrainCalculator (КалькуляторЗерна)
   - Grooming (Догляд)
   - GroupHousing (ГруповеУтримання)
   - Info (Інформація)
@@ -199,10 +206,12 @@
   - Zoonoses (Зоонози)
 
 - lib (бібліотека)/
+  - logError.ts (логуванняПомилок.ts)
   - supabase.ts (supabase.ts)
 
 - routes (маршрути)/
   - AppRoutes.tsx (маршрути-додатку.tsx)
+  - groups/ (14 файлів груп маршрутів)
 
 - seo (сео)/
   - pageMeta.ts (мета-сторінки.ts)
@@ -230,14 +239,14 @@
 
 ### Документація та службові файли
 
-- `docs/ARCHITECTURE.md`
-- `docs/CODE_AUDIT.md`
-- `docs/DEPLOYMENT.md`
-- `docs/ENVIRONMENT.md`
-- `docs/ROADMAP.md`
-- `docs/STYLE_GUIDE.md`
-- `docs/TESTING.md`
-- `docs/TWA-інструкція.md`
+- `docs/Архітектура/ARCHITECTURE.md`
+- `docs/Аудити/`
+- `docs/Деплой/DEPLOYMENT.md`
+- `docs/Деплой/TWA-інструкція.md`
+- `docs/Планування/ROADMAP.md`
+- `docs/Розробка/ENVIRONMENT.md`
+- `docs/Розробка/STYLE_GUIDE.md`
+- `docs/Тестування/TESTING.md`
 - `scripts/build.js`
 
 ### Публічні ресурси
@@ -260,7 +269,7 @@
 - `print.css`
 - `tvNavigation.css`
 - `vite-env.d.ts`
-- `assets/logo.webp`
+- `assets/logo-footer.webp`
 
 ### Компоненти
 

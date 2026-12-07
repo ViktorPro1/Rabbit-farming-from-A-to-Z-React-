@@ -15,6 +15,8 @@
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_ANON_KEY`
 
+Для serverless-функцій у `api/` потрібні ще серверні змінні (service-role ключ, VAPID, секрети, Gmail). Повний перелік — у [ENVIRONMENT.md](../Розробка/ENVIRONMENT.md).
+
 ## Налаштування змінних оточення
 
 У Vercel перейдіть до `Settings > Environment Variables` і додайте ті самі значення, які використовуєте локально.
