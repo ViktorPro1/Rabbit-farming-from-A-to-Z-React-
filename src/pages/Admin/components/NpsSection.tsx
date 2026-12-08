@@ -1,4 +1,6 @@
 import type { NpsFeedbackRow } from "../types";
+// Додано: блок згортається акордеоном
+import { AccordionSection } from "./AccordionSection";
 
 interface Props {
   feedback: NpsFeedbackRow[];
@@ -18,11 +20,16 @@ export function NpsSection({ feedback, loading }: Props) {
     total > 0 ? Math.round(((promoters - detractors) / total) * 100) : null;
 
   return (
-    <div className="admin-section">
-      <h2>
-        ⭐ Опитування NPS <span className="admin-count">{feedback.length}</span>
-      </h2>
-
+    // Змінено: замість <div className="admin-section"> з <h2> — акордеон;
+    // заголовок і лічильник ті самі
+    <AccordionSection
+      title={
+        <>
+          ⭐ Опитування NPS{" "}
+          <span className="admin-count">{feedback.length}</span>
+        </>
+      }
+    >
       {total > 0 && (
         <>
           <div className="stats-limits">
@@ -96,6 +103,6 @@ export function NpsSection({ feedback, loading }: Props) {
           </table>
         </div>
       )}
-    </div>
+    </AccordionSection>
   );
 }

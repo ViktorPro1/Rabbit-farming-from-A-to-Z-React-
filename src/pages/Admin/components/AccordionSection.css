@@ -1,0 +1,47 @@
+/* Додано: стилі акордеона для блоків адмінки */
+.acc-section h2 {
+    margin-bottom: 0;
+}
+
+.acc-section--open h2 {
+    margin-bottom: 0.7rem;
+}
+
+.acc-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0;
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.acc-toggle:hover {
+    opacity: 0.75;
+}
+
+.acc-toggle:focus-visible {
+    outline: 2px solid var(--green-dark);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.acc-chevron {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.acc-section--open .acc-chevron {
+    transform: rotate(180deg);
+}
+
+.acc-body[hidden] {
+    display: none;
+}

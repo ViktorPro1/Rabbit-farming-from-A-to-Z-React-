@@ -1,4 +1,6 @@
 import { useState } from "react";
+// Додано: блок згортається акордеоном
+import { AccordionSection } from "./AccordionSection";
 
 interface Props {
   accessToken: string;
@@ -11,7 +13,9 @@ type Status = { kind: "success" | "error"; text: string } | null;
 
 /** Посилання має вести на сторінку сайту або на https-адресу (так само перевіряє сервер). */
 function isValidUrl(url: string): boolean {
-  return (url.startsWith("/") && !url.startsWith("//")) || url.startsWith("https://");
+  return (
+    (url.startsWith("/") && !url.startsWith("//")) || url.startsWith("https://")
+  );
 }
 
 export function PushBroadcastSection({ accessToken }: Props) {
@@ -88,8 +92,8 @@ export function PushBroadcastSection({ accessToken }: Props) {
   }
 
   return (
-    <div className="admin-section">
-      <h2>🔔 Розсилка push-сповіщень</h2>
+    // Змінено: замість <div className="admin-section"> з <h2> — акордеон
+    <AccordionSection title="🔔 Розсилка push-сповіщень">
       <p className="admin-push-hint">
         Сповіщення отримають усі користувачі, які дозволили їх на своєму
         пристрої.
@@ -131,7 +135,7 @@ export function PushBroadcastSection({ accessToken }: Props) {
         <input
           id="push-url"
           name="pushUrl"
-          placeholder="/calculator, за замовчуванням головна"
+          placeholder="/biology, за замовчуванням головна"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
         />
@@ -156,6 +160,6 @@ export function PushBroadcastSection({ accessToken }: Props) {
           {status.text}
         </p>
       )}
-    </div>
+    </AccordionSection>
   );
 }

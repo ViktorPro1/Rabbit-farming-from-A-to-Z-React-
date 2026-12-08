@@ -5,7 +5,12 @@ import { PushBroadcastSection } from "./PushBroadcastSection";
 const fetchMock = vi.fn();
 
 function setup() {
-  return render(<PushBroadcastSection accessToken="admin-token" />);
+  const view = render(<PushBroadcastSection accessToken="admin-token" />);
+  // Додано: блок тепер акордеон, спершу його треба розгорнути
+  fireEvent.click(
+    screen.getByRole("button", { name: /Розсилка push-сповіщень/ }),
+  );
+  return view;
 }
 
 const titleInput = () => screen.getByLabelText(/Заголовок/) as HTMLInputElement;
@@ -156,7 +161,9 @@ describe("PushBroadcastSection: надсилання", () => {
     setup();
     fill("Заголовок", "Текст", "/matings");
     fireEvent.click(sendButton());
-    expect(await screen.findByText("Надіслано: 12 з 14 підписок.")).toBeInTheDocument();
+    expect(
+      await screen.findByText("Надіслано: 12 з 14 підписок."),
+    ).toBeInTheDocument();
     expect(titleInput().value).toBe("");
     expect(bodyInput().value).toBe("");
     expect(urlInput().value).toBe("");
@@ -178,25 +185,31 @@ describe("PushBroadcastSection: надсилання", () => {
     fireEvent.click(busy);
     expect(fetchMock).toHaveBeenCalledTimes(1);
 
-    finish({ ok: true, status: 200, json: async () => ({ sent: 1, total: 1 }) });
+    finish({
+      ok: true,
+      status: 200,
+      json: async () => ({ sent: 1, total: 1 }),
+    });
     expect(await screen.findByText(/Надіслано: 1 з 1/)).toBeInTheDocument();
   });
 });
 
 describe("PushBroadcastSection: перевірка посилання", () => {
-  it.each(["javascript:alert(1)", "http://example.com", "//evil.com", "matings"])(
-    "посилання «%s» не відправляється, показується пояснення",
-    (badUrl) => {
-      setup();
-      fill("Заголовок", "Текст", badUrl);
-      fireEvent.click(sendButton());
-      expect(fetchMock).not.toHaveBeenCalled();
-      expect(window.confirm).not.toHaveBeenCalled();
-      expect(screen.getByRole("alert")).toHaveTextContent(
-        "Посилання має починатися з",
-      );
-    },
-  );
+  it.each([
+    "javascript:alert(1)",
+    "http://example.com",
+    "//evil.com",
+    "matings",
+  ])("посилання «%s» не відправляється, показується пояснення", (badUrl) => {
+    setup();
+    fill("Заголовок", "Текст", badUrl);
+    fireEvent.click(sendButton());
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(window.confirm).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Посилання має починатися з",
+    );
+  });
 
   it.each(["/", "/matings", "https://example.com/page"])(
     "посилання «%s» дозволене",
