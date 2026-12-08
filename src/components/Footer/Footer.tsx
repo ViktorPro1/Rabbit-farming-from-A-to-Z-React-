@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import FeedbackModal from "../FeedbackModal/FeedbackModal";
+// Додано: логування помилки відкриття налаштувань cookie
+import { logError } from "../../lib/logError";
 // Змінено: було import logo from "../../assets/logo.webp" (1024x1536, 205 КБ)
 // для іконки 58 px. Тепер logo-footer.webp (116x174, 6 КБ) — запас ×2 для
 // щільних екранів. Оригінал logo.webp залишено в assets, не видалено.
@@ -9,6 +11,14 @@ import "./Footer.css";
 
 const Footer = () => {
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+
+  // Додано: відкриває вікно налаштувань cookie. Динамічний імпорт, щоб
+  // бібліотека не потрапила в головний бандл (банер теж lazy в App.tsx).
+  const openCookieSettings = () => {
+    import("vanilla-cookieconsent")
+      .then((cc) => cc.showPreferences())
+      .catch((err) => logError("Footer.openCookieSettings", err));
+  };
 
   return (
     <>
@@ -47,6 +57,14 @@ const Footer = () => {
               <NavLink to="/terms-of-use">Умови</NavLink>
               {/* Додано: посилання на сторінку «Безпека та ШІ» */}
               <NavLink to="/security-ai">Безпека та ШІ</NavLink>
+              {/* Додано: зміна згоди на cookie після закриття банера */}
+              <button
+                type="button"
+                className="footer-cookie-btn"
+                onClick={openCookieSettings}
+              >
+                Налаштування cookie
+              </button>
             </div>
 
             {/* Змінено: кнопки винесено у другий ряд під текстові посилання.
@@ -72,7 +90,15 @@ const Footer = () => {
         </div>
 
         <div className="footer-bottom">
-          <span className="footer-text">© 2026 Кролівництво від А до Я</span>
+          {/* Додано: ветеринарне застереження над копірайтом */}
+          <p className="footer-disclaimer">
+            Матеріали мають довідковий характер і не замінюють консультацію
+            ветеринара.
+          </p>
+          {/* Змінено: було "© 2026", тепер рік підставляється автоматично */}
+          <span className="footer-text">
+            © {new Date().getFullYear()} Кролівництво від А до Я
+          </span>
         </div>
       </footer>
 

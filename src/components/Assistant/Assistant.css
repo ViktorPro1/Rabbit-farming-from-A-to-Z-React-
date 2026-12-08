@@ -205,3 +205,10 @@
         height: 520px;
     }
 }
+
+/* Додано: коли відкрите мобільне меню, кнопка і вікно помічника ховаються,
+   бо мали z-index 9999 і перекривали пункти меню (drawer має 150) */
+body:has(.drawer--open) .assistant-toggle,
+body:has(.drawer--open) .assistant-window {
+    display: none;
+}

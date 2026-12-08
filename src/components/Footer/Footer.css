@@ -255,3 +255,37 @@
         animation: none;
     }
 }
+
+/* Додано: кнопка «Налаштування cookie» — вигляд як у текстових посилань */
+.footer-cookie-btn {
+    background: none;
+    border: none;
+    color: var(--green-pale);
+    font-family: inherit;
+    font-size: 13px;
+    opacity: 0.7;
+    padding: 2px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.footer-cookie-btn:hover {
+    opacity: 1;
+}
+
+/* Додано: низ футера в колонку — застереження над копірайтом.
+   Попереднє правило .footer-bottom (рядок) не видалено, тут лише доповнення. */
+.footer-bottom {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+}
+
+.footer-disclaimer {
+    margin: 0;
+    color: var(--green-pale);
+    font-size: 12px;
+    line-height: 1.4;
+    opacity: 0.7;
+}
