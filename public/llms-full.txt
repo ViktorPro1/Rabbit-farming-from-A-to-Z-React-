@@ -1034,6 +1034,7 @@ The following pages require a valid Supabase session:
 - **GET /platforms** — Дружні платформи
 - **GET /gift-certificate** — Подарунковий сертифікат
 - **GET /market** — Кролівництво від А до Я — облік, догляд та лікування кролів
+- **GET /international** — Інтернаціонал (EN, PL, CS, DE, FR, IT, ES)
 
 ---
 

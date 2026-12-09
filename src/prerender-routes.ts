@@ -263,5 +263,6 @@ export const prerenderRoutes = [
   "/security-ai",
   "/platforms",
   "/gift-certificate",
-  "/market"
+  "/international"
+
 ];

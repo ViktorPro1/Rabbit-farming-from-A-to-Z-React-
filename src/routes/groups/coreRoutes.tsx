@@ -31,9 +31,7 @@ const Subscription = lazy(
   () => import("../../pages/Subscription/Subscription"),
 );
 const Community = lazy(() => import("../../pages/Community/Community"));
-//  додано сторінку «Дружні платформи» (/platforms).
 const Platforms = lazy(() => import("../../pages/Platforms/Platforms"));
-//  додано сторінку «Подарунковий сертифікат»
 const GiftCertificate = lazy(
   () => import("../../pages/GiftCertificate/GiftCertificate"),
 );
@@ -44,6 +42,9 @@ const FatteningPublic = lazy(
   () => import("../../pages/FatteningPublic/FatteningPublic"),
 );
 const Partnership = lazy(() => import("../../pages/Partnership/Partnership"));
+const International = lazy(
+  () => import("../../pages/International/International"),
+);
 const Reviews = lazy(() => import("../../pages/Reviews/Reviews"));
 const NpsSurvey = lazy(() => import("../../pages/NpsSurvey/NpsSurvey"));
 const Vizytka = lazy(() => import("../../pages/Vizytka/Vizytka"));
@@ -95,18 +96,16 @@ export function getCoreRoutes(session: Session | null) {
       <Route path="/auth" element={<Auth />} />
       <Route path="/subscription" element={<Subscription />} />
       <Route path="/community" element={<Community />} />
-      {/* додано маршрут «Дружні платформи» */}
       <Route path="/platforms" element={<Platforms />} />
       <Route path="/gift-certificate" element={<GiftCertificate />} />
       <Route path="/rabbit/:id" element={<RabbitPublic />} />
       <Route path="/fattening-public/:id" element={<FatteningPublic />} />
       <Route path="/partnership" element={<Partnership />} />
+      <Route path="/international" element={<International />} />
       <Route path="/reviews" element={<Reviews />} />
       <Route path="/nps-survey" element={<NpsSurvey />} />
       <Route path="/vizytka" element={<Vizytka />} />
-      {/* Додано: публічна сторінка «Як працює облік» (без входу) */}
       <Route path="/how-accounting-works" element={<HowAccountingWorks />} />
-      {/* Додано (майданчик, крок 3): оголошення, доступні без входу */}
       <Route path="/market" element={<Market session={session} />} />
     </>
   );

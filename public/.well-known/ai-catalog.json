@@ -2911,6 +2911,20 @@
         "кролі на продаж",
         "хочете продавати своїх кроликів?"
       ]
+    },
+    {
+      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:international",
+      "displayName": "Інтернаціонал (EN, PL, CS, DE, FR, IT, ES)",
+      "type": "text/html",
+      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/international",
+      "description": "Коротке представлення платформи «Кролівництво від А до Я» для закордонних партнерів сімома мовами, пояснення чому сайт ведеться лише українською та контакти для співпраці.",
+      "representativeQueries": [
+        "інтернаціонал (en, pl, cs, de, fr, it, es)",
+        "rabbit farming from a to z",
+        "about the project",
+        "what the platform offers",
+        "reference library"
+      ]
     }
   ]
 }

@@ -301,6 +301,7 @@ const ROUTE_LABELS: Record<string, string> = {
   "/behind-the-scenes": "За лаштунками",
   "/android-app": "Застосунок для Android",
   "/security-ai": "Безпека та ШІ",
+  "/international": "Інтернаціонал",
 };
 
 // ── Separator ────────────────────────────────────────────────────

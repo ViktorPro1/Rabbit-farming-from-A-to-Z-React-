@@ -282,7 +282,7 @@ Below is the complete site structure mapping for automated AI agents and crawler
 * [Безпека та ШІ](https://rabbit-farming-from-a-to-z-react.vercel.app/security-ai)
 * [Дружні платформи](https://rabbit-farming-from-a-to-z-react.vercel.app/platforms)
 * [Подарунковий сертифікат](https://rabbit-farming-from-a-to-z-react.vercel.app/gift-certificate)
-* [Ярмарок кроликів](https://rabbit-farming-from-a-to-z-react.vercel.app/market)
+* [Інтернаціонал](https://rabbit-farming-from-a-to-z-react.vercel.app/international)
 
 ---
 

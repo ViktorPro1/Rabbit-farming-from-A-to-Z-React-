@@ -7,18 +7,27 @@
 }
 
 /* ВЕРХНІЙ РЯД — бренд ліво, посилання право */
+/* Змінено: додано max-width, центрування, gap і бокові відступи під плаваючі кнопки,
+   щоб прибрати жорсткий gap: 293px, який ламав верстку після додавання «Інтернаціонал». */
 .footer-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 2rem;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 3.5rem;
 }
 
 /* БРЕНД */
+/* Змінено: замінено margin-left: 60px на flex-shrink: 0 (відступ зліва тепер дає
+   padding у .footer-top), щоб назва бренду не переносилась на два рядки. */
 .footer-brand {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-left: 60px;
+    flex-shrink: 0;
 }
 
 .footer-brand-icon {
@@ -44,12 +53,15 @@
 }
 
 /* ПОСИЛАННЯ */
+/* Змінено: прибрано padding-right: 4rem (тепер у .footer-top) і додано
+   justify-content: flex-end та gap: 4px 6px, щоб обидва ряди в .footer-right
+   були вирівняні по правому краю навіть при переносі. */
 .footer-links {
     display: flex;
-    gap: 6px;
+    gap: 4px 6px;
     flex-wrap: wrap;
+    justify-content: flex-end;
     align-items: center;
-    padding-right: 4rem;
 }
 
 .footer-links a {
@@ -66,7 +78,9 @@
     opacity: 1;
 }
 
-.footer-links a+a::before {
+/* Змінено: додано крапку-розділювач і перед кнопкою .footer-cookie-btn */
+.footer-links a+a::before,
+.footer-links a+.footer-cookie-btn::before {
     content: "·";
     margin-right: 6px;
     opacity: 0.4;
@@ -82,15 +96,16 @@
     gap: 10px;
 }
 
-/* Додано: на широких екранах блок із двох рядів зсунуто ліворуч — стоїть
-   поруч із брендом на відстані 293px (було 180px, посунуто на 3 см до правого
-   краю), а не притиснутий до правого краю. Менше 1201px — старий вигляд. */
+/* Закоментовано 2026-12-09: жорсткий gap: 293px стискав бренд і переносив
+   «Налаштування cookie» на другий рядок після додавання пункту «Інтернаціонал».
+   Замінено на max-width + justify-content: space-between у .footer-top.
 @media (min-width: 1201px) {
     .footer-top {
         justify-content: flex-start;
         gap: 293px;
     }
 }
+*/
 
 /* КОПІРАЙТ */
 .footer-bottom {
@@ -138,6 +153,7 @@
         flex-direction: column;
         align-items: center;
         gap: 14px;
+        padding: 0;
         text-align: center;
     }
 

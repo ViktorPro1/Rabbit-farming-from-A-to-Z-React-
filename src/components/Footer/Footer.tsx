@@ -53,9 +53,9 @@ const Footer = () => {
           <div className="footer-right">
             <div className="footer-links">
               <NavLink to="/about">Про проєкт</NavLink>
+              <NavLink to="/international">Інтернаціонал</NavLink>
               <NavLink to="/privacy-policy">Конфіденційність</NavLink>
               <NavLink to="/terms-of-use">Умови</NavLink>
-              {/* Додано: посилання на сторінку «Безпека та ШІ» */}
               <NavLink to="/security-ai">Безпека та ШІ</NavLink>
               {/* Додано: зміна згоди на cookie після закриття банера */}
               <button
