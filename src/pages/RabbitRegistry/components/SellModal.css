@@ -1,0 +1,183 @@
+/* Додано (майданчик, крок 2): кнопка та вікно продажу */
+.rabbit-sell-btn {
+    flex-basis: 100%;
+    padding: 0.55rem 0.8rem;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(120deg, #8a6a12, #b8901c);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sell-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(12, 28, 4, 0.6);
+    backdrop-filter: blur(3px);
+}
+
+.sell-backdrop {
+    position: absolute;
+    inset: 0;
+    border: none;
+    background: none;
+    cursor: default;
+}
+
+.sell-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 22px 22px 0 0;
+    background: var(--cream);
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 641px) {
+    .sell-overlay {
+        align-items: center;
+        padding: 1rem;
+    }
+
+    .sell-dialog {
+        border-radius: 22px;
+    }
+}
+
+/* Шапка у вигляді «цінника» з пунктирним відривом */
+.sell-ticket {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.1rem 1.2rem;
+    border-bottom: 3px dashed #c9a227;
+    background: linear-gradient(135deg, #1f4208, #3b6d11);
+    color: #fff;
+}
+
+.sell-ticket img {
+    width: 64px;
+    height: 64px;
+    border: 2px solid #f3e6b3;
+    border-radius: 14px;
+    object-fit: cover;
+}
+
+.sell-ticket h2 {
+    margin: 0.1rem 0;
+    color: #fff;
+    font-size: 1.25rem;
+}
+
+.sell-ticket p {
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+.sell-eyebrow {
+    color: #f3e6b3;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.sell-close {
+    align-self: flex-start;
+    margin-left: auto;
+    border: none;
+    background: none;
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.sell-body {
+    padding: 1.2rem;
+}
+
+.sell-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.sell-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    color: var(--green-dark);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.sell-form input,
+.sell-form select,
+.sell-form textarea {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--gray-light);
+    border-radius: 10px;
+    background: var(--cream);
+    color: inherit;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.sell-form input:focus,
+.sell-form select:focus,
+.sell-form textarea:focus {
+    outline: 2px solid #b8901c;
+    outline-offset: 1px;
+}
+
+.sell-form small {
+    color: var(--gray);
+    font-weight: 400;
+}
+
+.sell-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.sell-primary,
+.sell-secondary {
+    padding: 0.75rem 1.2rem;
+    border: 2px solid #3b6d11;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sell-primary {
+    background: #3b6d11;
+    color: #fff;
+}
+
+.sell-secondary {
+    background: none;
+    color: var(--green-dark);
+}
+
+.sell-primary:disabled,
+.sell-secondary:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.sell-error {
+    color: #c0392b;
+}

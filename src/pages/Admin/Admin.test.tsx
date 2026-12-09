@@ -68,6 +68,7 @@ function chain(result: Result) {
   const passthrough = () => c;
   c.select = passthrough;
   c.order = passthrough;
+  c.limit = passthrough;
   c.eq = passthrough;
   c.maybeSingle = passthrough;
   c.single = passthrough;
@@ -146,6 +147,9 @@ function setupSupabase(config: Config = {}) {
         return {
           select: () => chain(config.vizytkaDownloads ?? { count: 0 }),
         };
+      // Додано: блок «Ярмарок» читає оголошення (у цих тестах їх немає)
+      case "market_listings":
+        return { select: () => chain({ data: [] }) };
       default:
         throw new Error("Неочікувана таблиця: " + table);
     }
@@ -286,7 +290,9 @@ describe("Admin: перевірка прав", () => {
     setupSupabase({ admin: { data: null, error: null } });
     renderAdmin();
     await screen.findByText("Доступ заборонено.");
-    expect(screen.queryByText(/Розсилка push-сповіщень/)).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/Розсилка push-сповіщень/),
+    ).not.toBeInTheDocument();
   });
 
   it("адміністратор бачить блок розсилки сповіщень", async () => {

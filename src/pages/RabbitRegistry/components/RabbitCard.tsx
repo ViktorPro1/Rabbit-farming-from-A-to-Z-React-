@@ -1,3 +1,6 @@
+// Додано (майданчик, крок 2): вікно продажу
+import { useState } from "react";
+import SellModal from "./SellModal";
 import { calcAgeDays, calcAgeLabel } from "../../../utils/calcAge";
 import type { Rabbit } from "../types";
 
@@ -16,6 +19,9 @@ export default function RabbitCard({
   onEdit,
   onArchive,
 }: Props) {
+  // Додано: чи відкрите вікно продажу
+  const [selling, setSelling] = useState(false);
+
   return (
     <div className="rabbit-card">
       <div className="rabbit-card-header">
@@ -91,7 +97,22 @@ export default function RabbitCard({
         <button className="rabbit-archive-btn" onClick={onArchive}>
           Архівувати
         </button>
+        {/* Додано: продаж кроля на майданчику */}
+        <button
+          type="button"
+          className="rabbit-sell-btn"
+          onClick={() => setSelling(true)}
+        >
+          Виставити на продаж
+        </button>
       </div>
+      {selling && (
+        <SellModal
+          rabbit={rabbit}
+          thumbUrl={thumbUrl}
+          onClose={() => setSelling(false)}
+        />
+      )}
     </div>
   );
 }

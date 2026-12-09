@@ -27,10 +27,11 @@ import { NpsSection } from "./components/NpsSection";
 import { DeactivatedUsersSection } from "./components/DeactivatedUsersSection";
 import { DocsSection } from "./components/DocsSection";
 import { PushBroadcastSection } from "./components/PushBroadcastSection";
+import { MarketSection } from "./components/MarketSection/MarketSection";
 import { BackendStatsSection } from "./components/BackendStatsSection";
 import { InviteCodesSection } from "./components/InviteCodesSection";
 import { RegisteredUsersSection } from "./components/RegisteredUsersSection";
-import { CertificateSection } from "./components/CertificateSection";
+import { CertificateSection } from "./components/CertificateSection/CertificateSection";
 
 import "./Admin.css";
 
@@ -693,6 +694,7 @@ export default function Admin({ session }: Props) {
       />
       <CertificateSection codes={codes} />
       <PushBroadcastSection accessToken={session.access_token} />
+      <MarketSection />
       {/* Додано: галочка святкового режиму (гірлянди й сніг) */}
       <FestiveSection />
       {/* Додано: бігучий рядок привітань (текст + увімк./вимк.) */}

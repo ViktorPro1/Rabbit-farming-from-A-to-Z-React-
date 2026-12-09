@@ -1,6 +1,6 @@
 import { useState } from "react";
 // Додано: блок згортається акордеоном
-import { AccordionSection } from "./AccordionSection";
+import { AccordionSection } from "./AccordionSection/AccordionSection";
 
 interface Props {
   accessToken: string;

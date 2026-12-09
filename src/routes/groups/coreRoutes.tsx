@@ -56,6 +56,9 @@ const HowAccountingWorks = lazy(
  * Адмінка, розділ "З чого почати" та головні сторінки.
  * Потребує session для гейтингу /admin.
  */
+// Додано (майданчик, крок 3)
+const Market = lazy(() => import("../../pages/Market/Market"));
+
 export function getCoreRoutes(session: Session | null) {
   return (
     <>
@@ -103,6 +106,8 @@ export function getCoreRoutes(session: Session | null) {
       <Route path="/vizytka" element={<Vizytka />} />
       {/* Додано: публічна сторінка «Як працює облік» (без входу) */}
       <Route path="/how-accounting-works" element={<HowAccountingWorks />} />
+      {/* Додано (майданчик, крок 3): оголошення, доступні без входу */}
+      <Route path="/market" element={<Market session={session} />} />
     </>
   );
 }

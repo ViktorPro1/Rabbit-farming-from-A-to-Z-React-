@@ -35,6 +35,7 @@ import {
   CircleUser,
   Info,
   Gift,
+  Store,
 } from "lucide-react";
 import "./Header.css";
 
@@ -240,6 +241,10 @@ const Header = ({ session }: Props) => {
 
             {showMore && (
               <div className="header-more-dropdown">
+                <NavLink to="/market" onClick={() => setShowMore(false)}>
+                  <Store size={16} />
+                  Ярмарок
+                </NavLink>
                 {/* пункт «Подарунковий сертифікат» у «Ще» */}
                 <NavLink
                   to="/gift-certificate"
@@ -491,7 +496,7 @@ const Header = ({ session }: Props) => {
         )}
 
         <div className="drawer-links">
-          {/* Зміна 2026-11-29: «Відгуки», «Візитка», «Як працює облік» і
+          {/* «Відгуки», «Візитка», «Як працює облік» і
               «Оцінка» зібрано в акордеон «Про платформу» (доступний і гостю).
               Стоїть першою в меню, вище за «Мій профіль». */}
           <div className="drawer-group">
@@ -592,6 +597,10 @@ const Header = ({ session }: Props) => {
             </div>
           )}
 
+          <NavLink to="/market" onClick={closeMenu}>
+            <Store size={18} />
+            Ярмарок
+          </NavLink>
           <NavLink to="/community" onClick={closeMenu}>
             <Users size={18} />
             Спільноти

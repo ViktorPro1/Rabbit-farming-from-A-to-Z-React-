@@ -1,0 +1,301 @@
+.market-page {
+    --mk-bg-dots: rgba(120, 70, 20, 0.18);
+    --mk-bg-from: #f6e7c8;
+    --mk-bg-to: #efd9ae;
+    --mk-text: #3a2408;
+    --mk-card: #fffdf6;
+    --mk-field: #fff9ec;
+    --mk-photo: #e6d2a6;
+    --mk-line: #3a2408;
+    --mk-shadow: rgba(58, 36, 8, 0.85);
+    --mk-red: #a8321f;
+    --mk-red-text: #a8321f;
+    --mk-awning-light: #fff6e2;
+    --mk-promo-bg: #3a2408;
+    --mk-promo-text: #fff6e2;
+
+    min-height: 100vh;
+    padding: 0 1rem 3rem;
+    background:
+        radial-gradient(circle at 1px 1px, var(--mk-bg-dots) 1px, transparent 0) 0 0 / 18px 18px,
+        linear-gradient(180deg, var(--mk-bg-from), var(--mk-bg-to));
+    color: var(--mk-text);
+}
+
+[data-theme="dark"] .market-page {
+    --mk-bg-dots: rgba(255, 200, 120, 0.07);
+    --mk-bg-from: #1a140b;
+    --mk-bg-to: #100c06;
+    --mk-text: #f1e3c6;
+    --mk-card: #231b0f;
+    --mk-field: #2c2213;
+    --mk-photo: #382c18;
+    --mk-line: #8a6a2f;
+    --mk-shadow: rgba(0, 0, 0, 0.7);
+    --mk-red: #b03a26;
+    --mk-red-text: #ff9a84;
+    --mk-awning-light: #3b2e1c;
+    --mk-promo-bg: #2c2213;
+    --mk-promo-text: #f1e3c6;
+}
+
+.market-hero {
+    position: relative;
+    max-width: 960px;
+    margin: 0 auto 1.4rem;
+    padding: 2.6rem 1rem 1.4rem;
+    text-align: center;
+}
+
+/* смугастий навіс */
+.market-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 26px;
+    border-radius: 0 0 14px 14px;
+    background: repeating-linear-gradient(90deg, var(--mk-red) 0 28px, var(--mk-awning-light) 28px 56px);
+    box-shadow: 0 6px 12px rgba(80, 40, 0, 0.2);
+}
+
+.market-hero span {
+    color: var(--mk-red-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.market-hero h1 {
+    margin: 0.3rem 0;
+    color: var(--mk-text);
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 8vw, 3.2rem);
+}
+
+.market-filters,
+.market-grid,
+.market-promo {
+    max-width: 960px;
+    margin-inline: auto;
+}
+
+.market-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.4rem;
+}
+
+.market-filters select {
+    flex: 1 1 160px;
+    min-width: 0;
+    padding: 0.7rem 1rem;
+    border: 2px solid var(--mk-line);
+    border-radius: 999px;
+    background: var(--mk-field);
+    color: var(--mk-text);
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.market-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    align-items: start;
+    gap: 1.2rem;
+}
+
+.market-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 2px solid var(--mk-line);
+    border-radius: 18px;
+    background: var(--mk-card);
+    box-shadow: 6px 6px 0 var(--mk-shadow);
+}
+
+.market-photo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 4 / 3;
+    background: var(--mk-photo);
+}
+
+.market-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.market-card--open .market-photo img {
+    object-fit: contain;
+}
+
+/* цінник завжди жовтий, тому текст у нього задано окремо від теми */
+.market-price {
+    position: absolute;
+    right: 0;
+    bottom: 12px;
+    padding: 0.4rem 0.9rem 0.4rem 1.4rem;
+    background: #f4c430;
+    color: #3a2408;
+    clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+    font-size: 1.15rem;
+}
+
+.market-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1rem;
+}
+
+.market-info h2 {
+    margin: 0;
+    color: var(--mk-text);
+    font-family: Georgia, serif;
+    font-size: 1.25rem;
+}
+
+.market-info p {
+    margin: 0;
+}
+
+.market-region {
+    color: var(--mk-red-text);
+    font-weight: 700;
+}
+
+.market-desc {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.market-contact {
+    padding: 0.7rem;
+    border: 2px dashed var(--mk-red-text);
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.market-contact a {
+    color: var(--mk-red-text);
+}
+
+.market-btn {
+    min-height: 44px;
+    margin-top: 0.3rem;
+    padding: 0.65rem 1rem;
+    border: 2px solid var(--mk-line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--mk-text);
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.market-btn--solid {
+    border-color: var(--mk-red);
+    background: var(--mk-red);
+    color: #fff;
+}
+
+.market-btn:focus-visible,
+.market-filters select:focus-visible,
+.market-promo a:focus-visible {
+    outline: 3px solid #f4c430;
+    outline-offset: 2px;
+}
+
+.market-note {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.market-promo {
+    margin-top: 2.2rem;
+    padding: 1.6rem 1.2rem;
+    border: 2px solid var(--mk-line);
+    border-radius: 20px;
+    background: var(--mk-promo-bg);
+    color: var(--mk-promo-text);
+    text-align: center;
+}
+
+.market-promo h2 {
+    color: #f4c430;
+    font-family: Georgia, serif;
+}
+
+.market-promo a {
+    display: inline-block;
+    margin-top: 0.9rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    background: #f4c430;
+    color: #3a2408;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Планшет */
+@media (max-width: 960px) {
+    .market-grid {
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    }
+}
+
+/* Телефон: одна колонка, фільтри на всю ширину */
+@media (max-width: 640px) {
+    .market-page {
+        padding: 0 0.75rem 2.5rem;
+    }
+
+    .market-hero {
+        padding: 2.3rem 0.5rem 1rem;
+    }
+
+    .market-filters select {
+        flex-basis: 100%;
+    }
+
+    .market-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .market-card {
+        box-shadow: 4px 4px 0 var(--mk-shadow);
+    }
+
+    .market-btn,
+    .market-promo a {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Дуже вузькі екрани */
+@media (max-width: 420px) {
+    .market-hero h1 {
+        font-size: 1.9rem;
+    }
+
+    .market-price {
+        font-size: 1rem;
+    }
+
+    .market-info {
+        padding: 0.8rem;
+    }
+
+    .market-promo {
+        padding: 1.2rem 0.9rem;
+    }
+}

@@ -9,7 +9,7 @@
 **Interface language**: Ukrainian
 **Audience**: Ukrainian-speaking rabbit keepers — beginners to professionals
 **Last updated**: 2026-12-09
-**Total pages**: 206
+**Total pages**: 207
 
 ---
 
@@ -1033,6 +1033,7 @@ The following pages require a valid Supabase session:
 - **GET /security-ai** — Безпека та ШІ
 - **GET /platforms** — Дружні платформи
 - **GET /gift-certificate** — Подарунковий сертифікат
+- **GET /market** — Кролівництво від А до Я — облік, догляд та лікування кролів
 
 ---
 
@@ -1077,4 +1078,4 @@ Reproduction without attribution is prohibited.
 
 *Generated: 2026-12-09*
 *Format: llms-full.txt — complete extended LLM profile*
-*Covers: 206 pages, all routes, all keywords, all groups*
+*Covers: 207 pages, all routes, all keywords, all groups*

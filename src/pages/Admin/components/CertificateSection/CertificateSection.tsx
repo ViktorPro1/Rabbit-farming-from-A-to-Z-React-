@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { QRCodeCanvas } from "qrcode.react";
-import type { InviteCode } from "../types";
+import type { InviteCode } from "../../types";
 import "./CertificateSection.css";
 
 type Months = 1 | 3 | 6;
