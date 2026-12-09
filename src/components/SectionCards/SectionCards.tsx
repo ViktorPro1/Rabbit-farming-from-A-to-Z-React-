@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./SectionCards.css";
 import { groups } from "../../data/sectionCards";
+// Додано: векторні іконки груп
+import GroupIcon from "../GroupIcon/GroupIcon";
 
 // Flatten all cards for search
 // Внутрішні картки (справжні розділи довідника) — це "теми"
@@ -273,7 +275,10 @@ const SectionCards = () => {
               onClick={() => toggleGroup(group.groupTitle)}
               aria-expanded={isOpen}
             >
-              <span className="section-group-icon">{group.groupIcon}</span>
+              <span className="section-group-icon">
+                {/* Замінено: було {group.groupIcon} (емодзі), тепер векторна іконка */}
+                <GroupIcon title={group.groupTitle} fallback={group.groupIcon} />
+              </span>
               <span className="section-group-title-wrap">
                 <span className="section-group-title">{group.groupTitle}</span>
                 {!isOpen && (
