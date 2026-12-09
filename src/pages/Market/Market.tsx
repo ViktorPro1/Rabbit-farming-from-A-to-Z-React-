@@ -194,7 +194,7 @@ export default function Market({ session }: { session: Session | null }) {
   return (
     <main className="market-page">
       <header className="market-hero">
-        <span>Ярмарок кролівників</span>
+        <span>Ярмарок кроликів</span>
         <h1>Кролі на продаж</h1>
         <p>
           Угоду Ви укладаєте напряму з продавцем. Платформа не приймає оплату.
