@@ -10,6 +10,7 @@
     "build:analyze": "npm run build",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "check:css": "node scripts/check-css-imports.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
