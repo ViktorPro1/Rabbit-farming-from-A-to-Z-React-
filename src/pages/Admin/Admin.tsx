@@ -33,7 +33,20 @@ import { InviteCodesSection } from "./components/InviteCodesSection";
 import { RegisteredUsersSection } from "./components/RegisteredUsersSection";
 import { CertificateSection } from "./components/CertificateSection/CertificateSection";
 
+// Додано: іконки та стилі бічного меню адмінки
+import { Bell, LayoutDashboard, Settings, Ticket, Users } from "lucide-react";
 import "./Admin.css";
+import "./AdminShell.css";
+
+// Додано: розділи бічного меню адмінки
+const ADMIN_TABS = [
+  { id: "overview", label: "Огляд", Icon: LayoutDashboard },
+  { id: "users", label: "Користувачі", Icon: Users },
+  { id: "codes", label: "Коди й ліди", Icon: Ticket },
+  { id: "mailings", label: "Розсилки", Icon: Bell },
+  { id: "settings", label: "Налаштування", Icon: Settings },
+] as const;
+type AdminTab = (typeof ADMIN_TABS)[number]["id"];
 
 const adminSupabase = createClient(
   import.meta.env.VITE_SUPABASE_URL,
@@ -89,6 +102,8 @@ const TABLE_LIST: { name: string; label: string }[] = [
 ];
 
 export default function Admin({ session }: Props) {
+  // Додано: активний розділ бічного меню
+  const [tab, setTab] = useState<AdminTab>("overview");
   const [isAdmin, setIsAdmin] = useState(false);
   const [codes, setCodes] = useState<InviteCode[]>([]);
   const [users, setUsers] = useState<RegisteredUser[]>([]);
@@ -654,52 +669,87 @@ export default function Admin({ session }: Props) {
   }
 
   return (
-    <div className="admin-page">
+    <div className="admin-page admin-page--shell">
       <div className="admin-header">
         <h1>⚙️ Адмін панель</h1>
       </div>
 
       {pageError && <p className="admin-error">{pageError}</p>}
 
-      <OnlineVisitorsSection visitors={onlineVisitors} />
-      <BackendStatsSection stats={stats} loading={statsLoading} />
-      <UserUsageSection usage={userUsage} loading={userUsageLoading} />
-      <VizytkaSection downloads={vizytkaDownloads} />
+      {/* Змінено: замість одного довгого списку блоків — бічне меню з розділами.
+          Усі блоки лишаються змонтованими (неактивні лише hidden), тому
+          введений текст і стан не губляться при перемиканні розділів. */}
+      <div className="admin-shell">
+        <nav className="admin-nav" aria-label="Розділи адмінки">
+          {ADMIN_TABS.map(({ id, label, Icon }) => (
+            <button
+              key={id}
+              type="button"
+              className={`admin-nav-item ${tab === id ? "admin-nav-item--on" : ""}`}
+              aria-current={tab === id ? "page" : undefined}
+              onClick={() => setTab(id)}
+            >
+              <Icon size={18} aria-hidden="true" />
+              <span>{label}</span>
+            </button>
+          ))}
+        </nav>
 
-      <NpsSection feedback={npsFeedback} loading={npsLoading} />
-      <LeadsSection leads={leads} />
-      <RegisteredUsersSection
-        users={users}
-        currentUserId={session.user.id}
-        onSetPlanType={handleSetPlanType}
-        onSetTariff={handleSetTariff}
-        onSetAccessUntil={handleSetAccessUntil}
-        onGrantOneMonth={handleGrantOneMonth}
-        onMakeUnlimited={handleMakeUnlimited}
-        onDelete={handleDeleteUser}
-      />
-      <DeactivatedUsersSection
-        users={deactivated}
-        onRestore={handleRestoreUser}
-      />
-      <InviteCodesSection
-        codes={codes}
-        stats={stats}
-        newCode={newCode}
-        error={error}
-        onNewCodeChange={setNewCode}
-        onGenerate={generateCode}
-        onAdd={handleAdd}
-        onDelete={handleDelete}
-      />
-      <CertificateSection codes={codes} />
-      <PushBroadcastSection accessToken={session.access_token} />
-      <MarketSection />
-      {/* Додано: галочка святкового режиму (гірлянди й сніг) */}
-      <FestiveSection />
-      {/* Додано: бігучий рядок привітань (текст + увімк./вимк.) */}
-      <GreetingTickerSection />
-      <DocsSection />
+        <div className="admin-content">
+          <div className="admin-panel" hidden={tab !== "overview"}>
+            <OnlineVisitorsSection visitors={onlineVisitors} />
+            <BackendStatsSection stats={stats} loading={statsLoading} />
+          </div>
+
+          <div className="admin-panel" hidden={tab !== "users"}>
+            <UserUsageSection usage={userUsage} loading={userUsageLoading} />
+            <RegisteredUsersSection
+              users={users}
+              currentUserId={session.user.id}
+              onSetPlanType={handleSetPlanType}
+              onSetTariff={handleSetTariff}
+              onSetAccessUntil={handleSetAccessUntil}
+              onGrantOneMonth={handleGrantOneMonth}
+              onMakeUnlimited={handleMakeUnlimited}
+              onDelete={handleDeleteUser}
+            />
+            <DeactivatedUsersSection
+              users={deactivated}
+              onRestore={handleRestoreUser}
+            />
+          </div>
+
+          <div className="admin-panel" hidden={tab !== "codes"}>
+            <InviteCodesSection
+              codes={codes}
+              stats={stats}
+              newCode={newCode}
+              error={error}
+              onNewCodeChange={setNewCode}
+              onGenerate={generateCode}
+              onAdd={handleAdd}
+              onDelete={handleDelete}
+            />
+            <LeadsSection leads={leads} />
+            <CertificateSection codes={codes} />
+            <VizytkaSection downloads={vizytkaDownloads} />
+            <NpsSection feedback={npsFeedback} loading={npsLoading} />
+          </div>
+
+          <div className="admin-panel" hidden={tab !== "mailings"}>
+            <PushBroadcastSection accessToken={session.access_token} />
+            {/* Додано: бігучий рядок привітань (текст + увімк./вимк.) */}
+            <GreetingTickerSection />
+          </div>
+
+          <div className="admin-panel" hidden={tab !== "settings"}>
+            <MarketSection />
+            {/* Додано: галочка святкового режиму (гірлянди й сніг) */}
+            <FestiveSection />
+            <DocsSection />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
