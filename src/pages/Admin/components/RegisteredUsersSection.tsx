@@ -1,3 +1,5 @@
+// Змінено: емодзі в заголовку замінено на іконку lucide-react
+import { Users } from "lucide-react";
 import { AccordionSection } from "./AccordionSection/AccordionSection";
 import type { PlanType, RegisteredUser, TariffType } from "../types";
 
@@ -27,7 +29,8 @@ export function RegisteredUsersSection({
     <AccordionSection
       title={
         <>
-          👥 Зареєстровані користувачі{" "}
+          <Users size={18} className="admin-title-icon" aria-hidden="true" />
+          Зареєстровані користувачі{" "}
           <span className="admin-count">{users.length}</span>
         </>
       }

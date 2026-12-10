@@ -1,3 +1,5 @@
+// Змінено: емодзі в заголовку замінено на іконку lucide-react
+import { BarChart3 } from "lucide-react";
 import { useState } from "react";
 import { formatBytes } from "../formatBytes";
 import { UsageBar } from "./UsageBar";
@@ -18,7 +20,10 @@ export function BackendStatsSection({ stats, loading }: Props) {
 
   return (
     <div className="admin-section">
-      <h2>📊 Статистика бекенду (Supabase Free)</h2>
+      <h2>
+        <BarChart3 size={18} className="admin-title-icon" aria-hidden="true" />
+        Статистика бекенду (Supabase Free)
+      </h2>
 
       {loading ? (
         <p style={{ opacity: 0.6 }}>Завантаження статистики...</p>

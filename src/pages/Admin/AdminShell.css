@@ -80,3 +80,83 @@
         white-space: nowrap;
     }
 }
+
+/* ── Іконки в заголовках блоків (замість емодзі) ──────────────────── */
+.admin-title-icon {
+    flex: none;
+    vertical-align: -3px;
+    margin-right: 0.45rem;
+    color: var(--green-mid, var(--green-dark));
+}
+
+/* ── Картки ключових цифр («Огляд») ───────────────────────────────── */
+.admin-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+}
+
+.admin-metric {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "icon label" "value value";
+    align-items: center;
+    gap: 0.3rem 0.55rem;
+    padding: 0.8rem 0.9rem;
+    background: var(--cream);
+    border: 1px solid var(--adm-border);
+    border-radius: 14px;
+}
+
+.admin-metric-icon {
+    grid-area: icon;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--green-dark) 12%, transparent);
+    color: var(--green-dark);
+}
+
+.admin-metric-label {
+    grid-area: label;
+    font-size: 0.8rem;
+    color: var(--green-dark);
+    opacity: 0.8;
+}
+
+.admin-metric-value {
+    grid-area: value;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--green-dark);
+    line-height: 1.1;
+}
+
+/* ── Полірування блоків усередині розділів ────────────────────────── */
+.admin-content .admin-section {
+    border-radius: 14px;
+    box-shadow: none;
+}
+
+/* Декоративну смугу зверху прибрано: меню зліва вже задає акцент */
+.admin-content .admin-section::before {
+    display: none;
+}
+
+.admin-content .admin-table tbody tr {
+    transition: background 0.12s ease;
+}
+
+.admin-content .admin-table tbody tr:hover {
+    background: color-mix(in srgb, var(--green-dark) 5%, transparent);
+}
+
+.admin-content .admin-table th {
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}

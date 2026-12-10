@@ -1,3 +1,5 @@
+// Змінено: емодзі в заголовку замінено на іконку lucide-react
+import { Activity } from "lucide-react";
 import type { OnlineVisitor } from "../types";
 
 interface Props {
@@ -8,7 +10,8 @@ export function OnlineVisitorsSection({ visitors }: Props) {
   return (
     <div className="admin-section">
       <h2>
-        🟢 Зараз онлайн у довіднику{" "}
+        <Activity size={18} className="admin-title-icon" aria-hidden="true" />
+        Зараз онлайн у довіднику{" "}
         <span className="admin-count">{visitors.length}</span>
       </h2>
 

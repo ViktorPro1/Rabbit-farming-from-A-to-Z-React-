@@ -1,3 +1,5 @@
+// Змінено: емодзі в заголовку замінено на іконку lucide-react
+import { TreePine } from "lucide-react";
 // Додано: галочка «Святковий режим» (гірлянди й сніг) для адмін-панелі.
 import { useState } from "react";
 import { supabase } from "../../../lib/supabase";
@@ -30,7 +32,10 @@ export function FestiveSection() {
 
   return (
     <div className="admin-section">
-      <h2>🎄 Новорічний режим</h2>
+      <h2>
+        <TreePine size={18} className="admin-title-icon" aria-hidden="true" />
+        Новорічний режим
+      </h2>
       <label style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
         <input
           type="checkbox"

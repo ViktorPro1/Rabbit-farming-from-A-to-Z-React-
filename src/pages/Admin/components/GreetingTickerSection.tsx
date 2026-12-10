@@ -1,3 +1,5 @@
+// Змінено: додано іконку в заголовок (як в інших блоках)
+import { Megaphone } from "lucide-react";
 // Блок адмінки: текст бігучого рядка привітань + кнопки «Зберегти» та «Увімкнути/Вимкнути».
 import { useState } from "react";
 import { AccordionSection } from "./AccordionSection/AccordionSection";
@@ -75,7 +77,18 @@ export function GreetingTickerSection() {
 
   return (
     // Змінено: замість <div className="admin-section"> з <h2> — акордеон; заголовок і лічильник ті самі
-    <AccordionSection title="Рядок привітань і оголошень">
+    <AccordionSection
+      title={
+        <>
+          <Megaphone
+            size={18}
+            className="admin-title-icon"
+            aria-hidden="true"
+          />
+          Рядок привітань і оголошень
+        </>
+      }
+    >
       <p className="admin-push-hint">
         Рядок з'являється внизу головного екрана.{" "}
         <span

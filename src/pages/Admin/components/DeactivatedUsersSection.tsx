@@ -1,3 +1,5 @@
+// Змінено: емодзі в заголовку замінено на іконку lucide-react
+import { Lock } from "lucide-react";
 import { AccordionSection } from "./AccordionSection/AccordionSection";
 import type { DeactivatedUser } from "../types";
 
@@ -14,7 +16,8 @@ export function DeactivatedUsersSection({ users, onRestore }: Props) {
     <AccordionSection
       title={
         <>
-          🔒 Деактивовані користувачі{" "}
+          <Lock size={18} className="admin-title-icon" aria-hidden="true" />
+          Деактивовані користувачі{" "}
           <span className="admin-count">{users.length}</span>
         </>
       }

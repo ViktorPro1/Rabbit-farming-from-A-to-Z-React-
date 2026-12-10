@@ -1,3 +1,5 @@
+// Змінено: емодзі в заголовку замінено на іконку lucide-react
+import { Ticket } from "lucide-react";
 import { AccordionSection } from "./AccordionSection/AccordionSection";
 import type { BackendStats, InviteCode } from "../types";
 
@@ -24,7 +26,14 @@ export function InviteCodesSection({
 }: Props) {
   return (
     // Змінено: замість <div className="admin-section"> з <h2> — акордеон; заголовок і лічильник ті самі
-    <AccordionSection title="🎟️ Інвайт коди">
+    <AccordionSection
+      title={
+        <>
+          <Ticket size={18} className="admin-title-icon" aria-hidden="true" />
+          Інвайт коди
+        </>
+      }
+    >
       {stats && (
         <div className="stats-codes-row">
           <div className="stats-code-badge total">

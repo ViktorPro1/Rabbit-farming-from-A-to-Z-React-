@@ -1,3 +1,5 @@
+// Змінено: емодзі в заголовку замінено на іконку lucide-react
+import { Star } from "lucide-react";
 import type { NpsFeedbackRow } from "../types";
 // Додано: блок згортається акордеоном
 import { AccordionSection } from "./AccordionSection/AccordionSection";
@@ -25,8 +27,8 @@ export function NpsSection({ feedback, loading }: Props) {
     <AccordionSection
       title={
         <>
-          ⭐ Опитування NPS{" "}
-          <span className="admin-count">{feedback.length}</span>
+          <Star size={18} className="admin-title-icon" aria-hidden="true" />
+          Опитування NPS <span className="admin-count">{feedback.length}</span>
         </>
       }
     >

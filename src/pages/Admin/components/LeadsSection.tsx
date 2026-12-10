@@ -1,3 +1,5 @@
+// Змінено: емодзі в заголовку замінено на іконку lucide-react
+import { Mail } from "lucide-react";
 import { AccordionSection } from "./AccordionSection/AccordionSection";
 import type { LeadRow } from "../types";
 
@@ -11,8 +13,8 @@ export function LeadsSection({ leads }: Props) {
     <AccordionSection
       title={
         <>
-          📧 Ліди (лід-магніт){" "}
-          <span className="admin-count">{leads.length}</span>
+          <Mail size={18} className="admin-title-icon" aria-hidden="true" />
+          Ліди (лід-магніт) <span className="admin-count">{leads.length}</span>
         </>
       }
     >

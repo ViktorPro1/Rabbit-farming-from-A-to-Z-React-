@@ -1,7 +1,12 @@
+// Змінено: емодзі в заголовку замінено на іконку lucide-react
+import { Mail } from "lucide-react";
 export function DocsSection() {
   return (
     <div className="admin-section">
-      <h2>📧 Документація — Email-сповіщення</h2>
+      <h2>
+        <Mail size={18} className="admin-title-icon" aria-hidden="true" />
+        Документація — Email-сповіщення
+      </h2>
 
       <details className="docs-details">
         <summary className="docs-summary">

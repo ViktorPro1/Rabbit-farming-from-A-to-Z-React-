@@ -16,6 +16,7 @@ import type {
   TariffType,
   RegisteredUser,
 } from "./types";
+import { OverviewMetrics } from "./components/OverviewMetrics";
 import { OnlineVisitorsSection } from "./components/OnlineVisitorsSection";
 import { UserUsageSection } from "./components/UserUsageSection";
 import { VizytkaSection } from "./components/VizytkaSection";
@@ -102,8 +103,18 @@ const TABLE_LIST: { name: string; label: string }[] = [
 ];
 
 export default function Admin({ session }: Props) {
-  // Додано: активний розділ бічного меню
-  const [tab, setTab] = useState<AdminTab>("overview");
+  // Додано: активний розділ бічного меню; береться з адреси (#users),
+  // тому після оновлення сторінки адмін лишається в тому ж розділі
+  const [tab, setTab] = useState<AdminTab>(() => {
+    const fromHash = window.location.hash.slice(1);
+    return ADMIN_TABS.some((t) => t.id === fromHash)
+      ? (fromHash as AdminTab)
+      : "overview";
+  });
+  function selectTab(id: AdminTab) {
+    setTab(id);
+    window.history.replaceState(null, "", `#${id}`);
+  }
   const [isAdmin, setIsAdmin] = useState(false);
   const [codes, setCodes] = useState<InviteCode[]>([]);
   const [users, setUsers] = useState<RegisteredUser[]>([]);
@@ -687,7 +698,7 @@ export default function Admin({ session }: Props) {
               type="button"
               className={`admin-nav-item ${tab === id ? "admin-nav-item--on" : ""}`}
               aria-current={tab === id ? "page" : undefined}
-              onClick={() => setTab(id)}
+              onClick={() => selectTab(id)}
             >
               <Icon size={18} aria-hidden="true" />
               <span>{label}</span>
@@ -697,6 +708,12 @@ export default function Admin({ session }: Props) {
 
         <div className="admin-content">
           <div className="admin-panel" hidden={tab !== "overview"}>
+            <OverviewMetrics
+              online={onlineVisitors.length}
+              users={users.length}
+              leads={leads.length}
+              stats={stats}
+            />
             <OnlineVisitorsSection visitors={onlineVisitors} />
             <BackendStatsSection stats={stats} loading={statsLoading} />
           </div>

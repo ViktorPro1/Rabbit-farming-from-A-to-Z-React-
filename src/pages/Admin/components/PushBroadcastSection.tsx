@@ -1,3 +1,5 @@
+// Змінено: емодзі в заголовку замінено на іконку lucide-react
+import { Bell } from "lucide-react";
 import { useState } from "react";
 // Додано: блок згортається акордеоном
 import { AccordionSection } from "./AccordionSection/AccordionSection";
@@ -93,7 +95,14 @@ export function PushBroadcastSection({ accessToken }: Props) {
 
   return (
     // Змінено: замість <div className="admin-section"> з <h2> — акордеон
-    <AccordionSection title="🔔 Розсилка push-сповіщень">
+    <AccordionSection
+      title={
+        <>
+          <Bell size={18} className="admin-title-icon" aria-hidden="true" />
+          Розсилка push-сповіщень
+        </>
+      }
+    >
       <p className="admin-push-hint">
         Сповіщення отримають усі користувачі, які дозволили їх на своєму
         пристрої.

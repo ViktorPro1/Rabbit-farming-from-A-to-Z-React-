@@ -1,3 +1,5 @@
+// Змінено: емодзі в заголовку замінено на іконку lucide-react
+import { HardDrive } from "lucide-react";
 import { AccordionSection } from "./AccordionSection/AccordionSection";
 import { formatBytes } from "../formatBytes";
 import type { UserDataUsage } from "../types";
@@ -16,7 +18,12 @@ export function UserUsageSection({ usage, loading }: Props) {
     <AccordionSection
       title={
         <>
-          💾 Використання по користувачах{" "}
+          <HardDrive
+            size={18}
+            className="admin-title-icon"
+            aria-hidden="true"
+          />
+          Використання по користувачах{" "}
           <span className="admin-count">{usage.length}</span>
         </>
       }
