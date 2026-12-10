@@ -140,7 +140,7 @@ const International = () => {
       </header>
 
       <div className="intl-wrap">
-        {/* ПЕРЕМИКАЧ МОВИ СТОРІНКИ: лише для цих 5 статичних вкладок */}
+        {/* ПЕРЕМИКАЧ МОВИ СТОРІНКИ: лише для цих 7 статичних вкладок */}
         <div
           className="intl-tabs"
           role="tablist"

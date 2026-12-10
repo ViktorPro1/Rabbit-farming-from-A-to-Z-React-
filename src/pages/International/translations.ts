@@ -1,8 +1,30 @@
-// Тексти сторінки «Інтернаціонал» (/international) п'ятьма мовами.
+// Тексти сторінки «Інтернаціонал» (/international) сімома мовами.
 // Це єдиний виняток із правила 6 в AGENTS.md: статична сторінка для
 // закордонних партнерів, без i18n-бібліотек і без перемикача мов на сайті.
 // Усі твердження взяті з README, сторінки «Партнерство» та реальних
 // можливостей платформи; нових обіцянок тут немає.
+//
+// Змінено 2026-12-10 (перевірка правопису), що саме і чому:
+// - заголовок файлу: «п'ятьма мовами» -> «сімома» (мов стало 7);
+// - EN: кнопки «Write by email» -> «Send an email», «Open Ukrainian site» ->
+//   «Open the Ukrainian site» (без артикля звучало неприродно);
+// - CS: «Dostupný v placeném předplatném» -> «Dostupné v rámci placeného
+//   předplatného» (узгодження з переліком функцій, природніша форма);
+// - DE: «Werkzeuge & App» -> «Werkzeuge und App» (як в інших блоках без &);
+//   «Veredelung» -> «Verarbeitung» («Veredelung» означає облагороджування,
+//   а не крафтову переробку);
+// - FR: «éleveur praticien» -> «éleveur en activité»; «mise en avant
+//   partenaire» -> «mise en avant d'un partenaire»; дієприкметникову
+//   конструкцію про переклад браузера замінено на «tandis que ... suffit»;
+// - IT: «allevatore praticante» -> «allevatore in attività» (praticante =
+//   стажист); «gestione del gruppo» -> «gestione dell'allevamento»;
+// - ES: «en inglés o ucraniano» -> «en inglés o en ucraniano»;
+// - PL/IT/ES, блок «Контакт»: неформальне «ти» замінено на ввічливу форму,
+//   як у DE/FR/CS (для ділових партнерів): PL «Napisz do nas… Możesz» ->
+//   «Prosimy o wiadomość e-mail… Można pisać», IT «Inviaci… tua… Puoi» ->
+//   «Ci invii… sua… Può», ES «Envíanos… tu… Puedes» -> «Envíenos… su… Puede»;
+//   кнопки PL/IT переведено в нейтральний інфінітив, як у DE/FR/CS/ES
+//   («Napisać e-mail», «Scrivere un'e-mail»).
 
 // Змінено 2026-12-09: додано it (Italiano) та es (Español) до початкових 5 мов.
 export type Lang = "en" | "pl" | "cs" | "de" | "fr" | "it" | "es";
@@ -109,8 +131,8 @@ export const translations: Record<Lang, Content> = {
         contactTitle: "Get in touch",
         contactText:
             "Send us an email with a short description of your company and cooperation format. You may write in English or Ukrainian.",
-        contactButton: "Write by email",
-        siteButton: "Open Ukrainian site",
+        contactButton: "Send an email",
+        siteButton: "Open the Ukrainian site",
     },
 
     pl: {
@@ -182,8 +204,8 @@ export const translations: Record<Lang, Content> = {
         ],
         contactTitle: "Kontakt",
         contactText:
-            "Napisz do nas wiadomość e-mail z krótkim opisem działalności i propozycją współpracy. Możesz napisać po angielsku lub ukraińsku.",
-        contactButton: "Napisz e-mail",
+            "Prosimy o wiadomość e-mail z krótkim opisem działalności i propozycją współpracy. Można pisać po angielsku lub ukraińsku.",
+        contactButton: "Napisać e-mail",
         siteButton: "Otwórz ukraińską stronę",
     },
 
@@ -212,7 +234,7 @@ export const translations: Record<Lang, Content> = {
             },
             {
                 title: "Osobní účet chovatele",
-                text: "Evidence zvířat, připouštění a vrhy, výkrmové skupiny, finance, kalendář hospodářství a QR pasy zvířat. Dostupný v placeném předplatném.",
+                text: "Evidence zvířat, připouštění a vrhy, výkrmové skupiny, finance, kalendář hospodářství a QR pasy zvířat. Dostupné v rámci placeného předplatného.",
             },
             {
                 title: "Připomínky",
@@ -282,7 +304,7 @@ export const translations: Record<Lang, Content> = {
         inside: [
             {
                 title: "Wissensbibliothek",
-                text: "Über 200 Themen kostenlos für alle: Ställe und Käfige, Fütterung, Zucht, Krankheiten und Behandlung, Schlachtung, Veredelung und Verkauf.",
+                text: "Über 200 Themen kostenlos für alle: Ställe und Käfige, Fütterung, Zucht, Krankheiten und Behandlung, Schlachtung, Verarbeitung und Verkauf.",
             },
             {
                 title: "Persönlicher Züchterbereich",
@@ -293,7 +315,7 @@ export const translations: Record<Lang, Content> = {
                 text: "Push- und E-Mail-Benachrichtigungen zu Deckterminen, Würfen, Impfungen und Behandlungen.",
             },
             {
-                title: "Werkzeuge & App",
+                title: "Werkzeuge und App",
                 text: "Rechner für die Praxis, Offline-Modus (PWA) sowie eine Android-App.",
             },
         ],
@@ -350,7 +372,7 @@ export const translations: Record<Lang, Content> = {
         aboutTitle: "À propos du projet",
         about: [
             "L'élevage de lapins de A à Z (en ukrainien : Кролівництво від А до Я) est un guide en ligne indépendant destiné aux éleveurs de lapins en Ukraine. Il réunit une vaste base de connaissances sur le logement, l'alimentation, la reproduction, la santé, l'abattage, les produits artisanaux et la vente, ainsi qu'un espace personnel pour le suivi du cheptel.",
-            "Le projet est développé et géré par un éleveur praticien dans la région de Khmelnytskyï, en Ukraine.",
+            "Le projet est développé et géré par un éleveur en activité dans la région de Khmelnytskyï, en Ukraine.",
         ],
         insideTitle: "Ce que propose la plateforme",
         inside: [
@@ -385,7 +407,7 @@ export const translations: Record<Lang, Content> = {
             },
             {
                 title: "Une source unique à jour",
-                text: "Une seule version linguistique garantit des mises à jour immédiates, la traduction intégrée du navigateur suffisant pour une lecture ponctuelle.",
+                text: "Une seule version linguistique garantit des mises à jour immédiates, tandis que la traduction intégrée du navigateur suffit pour une lecture ponctuelle.",
             },
         ],
         whyOutro:
@@ -400,7 +422,7 @@ export const translations: Record<Lang, Content> = {
             "Fabricants de cages, abreuvoirs, mangeoires et équipements d'élevage",
             "Cliniques vétérinaires, laboratoires et distributeurs de vaccins ou produits de soin",
             "Achat en gros et transformation de viande de lapin, peaux ou laine",
-            "Formats sur mesure : mise en avant partenaire sur la plateforme, échange de services ou projets d'information communs",
+            "Formats sur mesure : mise en avant d'un partenaire sur la plateforme, échange de services ou projets d'information communs",
         ],
         contactTitle: "Contact",
         contactText:
@@ -423,8 +445,8 @@ export const translations: Record<Lang, Content> = {
         ],
         aboutTitle: "Sul progetto",
         about: [
-            "Coniglicoltura dalla A alla Z (in ucraino: Кролівництво від А до Я) è una guida online indipendente per gli allevatori di conigli in Ucraina. Unisce un'ampia base di conoscenze su stabulazione, alimentazione, riproduzione, salute, macellazione, prodotti artigianali e vendita a un'area personale per la gestione del gruppo.",
-            "Il progetto è sviluppato e gestito da un allevatore praticante nella regione di Khmelnytskyi, in Ucraina.",
+            "Coniglicoltura dalla A alla Z (in ucraino: Кролівництво від А до Я) è una guida online indipendente per gli allevatori di conigli in Ucraina. Unisce un'ampia base di conoscenze su stabulazione, alimentazione, riproduzione, salute, macellazione, prodotti artigianali e vendita a un'area personale per la gestione dell'allevamento.",
+            "Il progetto è sviluppato e gestito da un allevatore in attività nella regione di Khmelnytskyi, in Ucraina.",
         ],
         insideTitle: "Cosa offre la piattaforma",
         inside: [
@@ -476,8 +498,8 @@ export const translations: Record<Lang, Content> = {
         ],
         contactTitle: "Contatti",
         contactText:
-            "Inviaci un'e-mail con una breve descrizione della tua attività e della proposta di collaborazione. Puoi scrivere in inglese o in ucraino.",
-        contactButton: "Scrivi un'e-mail",
+            "Ci invii un'e-mail con una breve descrizione della sua attività e della proposta di collaborazione. Può scrivere in inglese o in ucraino.",
+        contactButton: "Scrivere un'e-mail",
         siteButton: "Apri il sito ucraino",
     },
 
@@ -549,7 +571,7 @@ export const translations: Record<Lang, Content> = {
         ],
         contactTitle: "Contacto",
         contactText:
-            "Envíanos un correo electrónico con una breve descripción de tu empresa y propuesta de colaboración. Puedes escribir en inglés o ucraniano.",
+            "Envíenos un correo electrónico con una breve descripción de su empresa y su propuesta de colaboración. Puede escribir en inglés o en ucraniano.",
         contactButton: "Enviar un correo",
         siteButton: "Abrir el sitio ucraniano",
     },
