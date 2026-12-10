@@ -1,5 +1,6 @@
 // Блок адмінки: текст бігучого рядка привітань + кнопки «Зберегти» та «Увімкнути/Вимкнути».
 import { useState } from "react";
+import { AccordionSection } from "./AccordionSection/AccordionSection";
 import { supabase } from "../../../lib/supabase";
 import { logError } from "../../../lib/logError";
 import {
@@ -73,8 +74,8 @@ export function GreetingTickerSection() {
   }
 
   return (
-    <div className="admin-section">
-      <h2>Рядок привітань і оголошень</h2>
+    // Змінено: замість <div className="admin-section"> з <h2> — акордеон; заголовок і лічильник ті самі
+    <AccordionSection title="Рядок привітань і оголошень">
       <p className="admin-push-hint">
         Рядок з'являється внизу головного екрана.{" "}
         <span
@@ -131,6 +132,6 @@ export function GreetingTickerSection() {
           {status.text}
         </p>
       )}
-    </div>
+    </AccordionSection>
   );
 }

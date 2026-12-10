@@ -1,3 +1,4 @@
+import { AccordionSection } from "./AccordionSection/AccordionSection";
 import type { LeadRow } from "../types";
 
 interface Props {
@@ -6,10 +7,15 @@ interface Props {
 
 export function LeadsSection({ leads }: Props) {
   return (
-    <div className="admin-section">
-      <h2>
-        📧 Ліди (лід-магніт) <span className="admin-count">{leads.length}</span>
-      </h2>
+    // Змінено: замість <div className="admin-section"> з <h2> — акордеон; заголовок і лічильник ті самі
+    <AccordionSection
+      title={
+        <>
+          📧 Ліди (лід-магніт){" "}
+          <span className="admin-count">{leads.length}</span>
+        </>
+      }
+    >
       <div className="admin-table-wrap">
         <table className="admin-table">
           <thead>
@@ -42,6 +48,6 @@ export function LeadsSection({ leads }: Props) {
           </tbody>
         </table>
       </div>
-    </div>
+    </AccordionSection>
   );
 }

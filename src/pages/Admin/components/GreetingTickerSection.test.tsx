@@ -1,5 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import {
+  render as rtlRender,
+  screen,
+  fireEvent,
+  waitFor,
+} from "@testing-library/react";
 
 const { upsertMock, maybeSingleMock } = vi.hoisted(() => ({
   upsertMock: vi.fn(),
@@ -19,7 +24,15 @@ vi.mock("../../../lib/logError", () => ({ logError: vi.fn() }));
 import { GreetingTickerSection } from "./GreetingTickerSection";
 import { setGreetingTicker } from "../../../hooks/useGreetingTicker";
 
-const textarea = () => screen.getByLabelText(/Текст привітання/) as HTMLTextAreaElement;
+// Змінено: блок тепер акордеон (за замовчуванням згорнутий) — розгортаємо після рендеру
+const render = (ui: React.ReactElement) => {
+  const result = rtlRender(ui);
+  fireEvent.click(screen.getByRole("button", { name: /Рядок привітань/ }));
+  return result;
+};
+
+const textarea = () =>
+  screen.getByLabelText(/Текст привітання/) as HTMLTextAreaElement;
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -59,7 +72,9 @@ describe("GreetingTickerSection", () => {
         text: "З Різдвом!",
       }),
     );
-    fireEvent.click(await screen.findByRole("button", { name: "Вимкнути рядок" }));
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Вимкнути рядок" }),
+    );
     await waitFor(() =>
       expect(upsertMock.mock.calls[1][0].value).toEqual({
         enabled: false,

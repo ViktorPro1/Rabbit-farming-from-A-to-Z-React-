@@ -1,3 +1,4 @@
+import { AccordionSection } from "./AccordionSection/AccordionSection";
 import type { BackendStats, InviteCode } from "../types";
 
 interface Props {
@@ -22,9 +23,8 @@ export function InviteCodesSection({
   onDelete,
 }: Props) {
   return (
-    <div className="admin-section">
-      <h2>🎟️ Інвайт коди</h2>
-
+    // Змінено: замість <div className="admin-section"> з <h2> — акордеон; заголовок і лічильник ті самі
+    <AccordionSection title="🎟️ Інвайт коди">
       {stats && (
         <div className="stats-codes-row">
           <div className="stats-code-badge total">
@@ -98,6 +98,6 @@ export function InviteCodesSection({
           </tbody>
         </table>
       </div>
-    </div>
+    </AccordionSection>
   );
 }

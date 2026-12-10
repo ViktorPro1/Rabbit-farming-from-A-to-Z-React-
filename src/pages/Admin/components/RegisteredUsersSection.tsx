@@ -1,3 +1,4 @@
+import { AccordionSection } from "./AccordionSection/AccordionSection";
 import type { PlanType, RegisteredUser, TariffType } from "../types";
 
 interface Props {
@@ -22,11 +23,15 @@ export function RegisteredUsersSection({
   onDelete,
 }: Props) {
   return (
-    <div className="admin-section">
-      <h2>
-        👥 Зареєстровані користувачі{" "}
-        <span className="admin-count">{users.length}</span>
-      </h2>
+    // Змінено: замість <div className="admin-section"> з <h2> — акордеон; заголовок і лічильник ті самі
+    <AccordionSection
+      title={
+        <>
+          👥 Зареєстровані користувачі{" "}
+          <span className="admin-count">{users.length}</span>
+        </>
+      }
+    >
       <div className="admin-table-wrap">
         <table className="admin-table">
           <thead>
@@ -166,6 +171,6 @@ export function RegisteredUsersSection({
           </tbody>
         </table>
       </div>
-    </div>
+    </AccordionSection>
   );
 }

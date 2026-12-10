@@ -1,3 +1,4 @@
+import { AccordionSection } from "./AccordionSection/AccordionSection";
 import type { DeactivatedUser } from "../types";
 
 interface Props {
@@ -9,11 +10,15 @@ export function DeactivatedUsersSection({ users, onRestore }: Props) {
   if (users.length === 0) return null;
 
   return (
-    <div className="admin-section">
-      <h2>
-        🔒 Деактивовані користувачі{" "}
-        <span className="admin-count">{users.length}</span>
-      </h2>
+    // Змінено: замість <div className="admin-section"> з <h2> — акордеон; заголовок і лічильник ті самі
+    <AccordionSection
+      title={
+        <>
+          🔒 Деактивовані користувачі{" "}
+          <span className="admin-count">{users.length}</span>
+        </>
+      }
+    >
       <div className="admin-table-wrap">
         <table className="admin-table">
           <thead>
@@ -41,6 +46,6 @@ export function DeactivatedUsersSection({ users, onRestore }: Props) {
           </tbody>
         </table>
       </div>
-    </div>
+    </AccordionSection>
   );
 }

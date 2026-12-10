@@ -373,7 +373,10 @@ describe("Admin: видалення користувача", () => {
     renderAdmin();
 
     fireEvent.click(
-      within(await userRow()).getByRole("button", { name: "Видалити" }),
+      within(await userRow()).getByRole("button", {
+        name: "Видалити",
+        hidden: true,
+      }),
     );
 
     expect(
@@ -387,7 +390,10 @@ describe("Admin: видалення користувача", () => {
     renderAdmin();
 
     fireEvent.click(
-      within(await userRow()).getByRole("button", { name: "Видалити" }),
+      within(await userRow()).getByRole("button", {
+        name: "Видалити",
+        hidden: true,
+      }),
     );
 
     expect(
@@ -400,7 +406,10 @@ describe("Admin: видалення користувача", () => {
     renderAdmin();
 
     fireEvent.click(
-      within(await userRow()).getByRole("button", { name: "Видалити" }),
+      within(await userRow()).getByRole("button", {
+        name: "Видалити",
+        hidden: true,
+      }),
     );
 
     expect(
@@ -415,7 +424,10 @@ describe("Admin: видалення користувача", () => {
     renderAdmin();
 
     fireEvent.click(
-      within(await userRow()).getByRole("button", { name: "Видалити" }),
+      within(await userRow()).getByRole("button", {
+        name: "Видалити",
+        hidden: true,
+      }),
     );
 
     await waitFor(() => expect(calls.codeRelease).toBe(1));
@@ -437,7 +449,9 @@ describe("Admin: коди й відновлення", () => {
     const row = (await screen.findByText("KROL-FREE1")).closest(
       "tr",
     ) as HTMLElement;
-    fireEvent.click(within(row).getByRole("button", { name: "Видалити" }));
+    fireEvent.click(
+      within(row).getByRole("button", { name: "Видалити", hidden: true }),
+    );
 
     expect(
       await screen.findByText("Не вдалося видалити код"),
@@ -454,7 +468,9 @@ describe("Admin: коди й відновлення", () => {
     const row = (await screen.findByText("gone@example.com")).closest(
       "tr",
     ) as HTMLElement;
-    fireEvent.click(within(row).getByRole("button", { name: "Відновити" }));
+    fireEvent.click(
+      within(row).getByRole("button", { name: "Відновити", hidden: true }),
+    );
 
     expect(
       await screen.findByText("Не вдалося відновити доступ"),

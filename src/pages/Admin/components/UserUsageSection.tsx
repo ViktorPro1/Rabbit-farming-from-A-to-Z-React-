@@ -1,3 +1,4 @@
+import { AccordionSection } from "./AccordionSection/AccordionSection";
 import { formatBytes } from "../formatBytes";
 import type { UserDataUsage } from "../types";
 
@@ -11,12 +12,15 @@ const BIG_HERD_FROM = 100;
 
 export function UserUsageSection({ usage, loading }: Props) {
   return (
-    <div className="admin-section">
-      <h2>
-        💾 Використання по користувачах{" "}
-        <span className="admin-count">{usage.length}</span>
-      </h2>
-
+    // Змінено: замість <div className="admin-section"> з <h2> — акордеон; заголовок і лічильник ті самі
+    <AccordionSection
+      title={
+        <>
+          💾 Використання по користувачах{" "}
+          <span className="admin-count">{usage.length}</span>
+        </>
+      }
+    >
       {loading ? (
         <p style={{ opacity: 0.6 }}>Завантаження...</p>
       ) : usage.length === 0 ? (
@@ -64,6 +68,6 @@ export function UserUsageSection({ usage, loading }: Props) {
           </table>
         </div>
       )}
-    </div>
+    </AccordionSection>
   );
 }
