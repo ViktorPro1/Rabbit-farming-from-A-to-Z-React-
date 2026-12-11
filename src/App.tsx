@@ -29,6 +29,7 @@ const CookieConsentBanner = lazy(
   () => import("./components/CookieConsent/CookieConsent"),
 );
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
+import RouteScrollReset from "./components/RouteScrollReset/RouteScrollReset";
 import { usePublicPresence } from "./hooks/usePublicPresence";
 import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary";
 import PrintButton from "./components/PrintButton/PrintButton";
@@ -328,6 +329,7 @@ function App() {
           <div className="breadcrumbs-wrap">
             <Breadcrumbs />
           </div>
+          <RouteScrollReset />
           <AppRoutes session={session} />
           <PrintButton />
           <ScrollToTop />
