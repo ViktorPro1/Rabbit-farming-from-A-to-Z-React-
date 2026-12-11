@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./Hero.css";
 import rabbitPhoto from "../../assets/my-breed.webp";
+import rabbitFestivePhoto from "../../assets/my-breed-festive.webp";
 import TempWarningPopup from "../TempWarningPopup/TempWarningPopup";
 import RunningTicker from "../RunningTicker/RunningTicker";
 // Додано: святкова гірлянда під рядком тем
@@ -109,7 +110,7 @@ const Hero = () => {
         </div>
         <div className="hero-image">
           <img
-            src={rabbitPhoto}
+            src={festive ? rabbitFestivePhoto : rabbitPhoto}
             alt="Мій кролик"
             width={408}
             height={612}
