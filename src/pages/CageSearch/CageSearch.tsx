@@ -50,6 +50,30 @@ function cageMatches(
   return nums.includes(targetNum);
 }
 
+// ДОДАНО: визначає, як саме показувати лікування в історії клітки.
+// Спосіб введення беремо з поля route (див. ROUTE_OPTIONS у MyTreatments).
+// Вушні краплі окремого способу введення не мають, тому їх розпізнаємо
+// за назвою препарату (амітразин, отодектоз тощо).
+function getTreatmentKind(
+  route: string | null | undefined,
+  drugName: string | null | undefined,
+): { type: string; icon: string } {
+  const name = (drugName || "").toLowerCase();
+  const r = route || "";
+
+  if (/амітраз|вуш|отодект/.test(name)) {
+    return { type: "Вушні краплі", icon: "👂" };
+  }
+  if (r.includes("Ін'єкція")) return { type: "Ін'єкція", icon: "💉" };
+  if (r.includes("Зовнішнє")) return { type: "Зовнішнє лікування", icon: "🧴" };
+  if (r.includes("шприц")) {
+    // ЗАМІНЕНО: значок 💊 (таблетка) на 🧪 — пропойка це рідина, а не таблетка.
+    return { type: "Пропойка зі шприца", icon: "🧪" };
+  }
+  if (r.includes("з водою")) return { type: "Препарат у воді", icon: "💧" };
+  return { type: "Лікування", icon: "💊" };
+}
+
 interface MatingCageInfo {
   male_cage: string;
   female_cage: string;
@@ -173,10 +197,15 @@ export default function CageSearch({ session }: Props) {
     (treatmentsRes.data || [])
       .filter((t) => cageMatches(t.cage_number, num))
       .forEach((t) => {
+        // ЗАМІНЕНО: раніше тут завжди був тип "Пропойка" і значок 💊.
+        // Це було неправильно: вушні краплі (Амітразин Плюс) та інші способи
+        // введення теж потрапляли в "Пропойку". Тепер тип і значок залежать
+        // від способу введення (поле route) та назви препарату.
+        const kind = getTreatmentKind(t.route, t.drug_name);
         list.push({
           date: t.date,
-          type: "Пропойка",
-          icon: "💊",
+          type: kind.type,
+          icon: kind.icon,
           description: t.drug_name || "Препарат",
         });
       });
@@ -342,8 +371,9 @@ export default function CageSearch({ session }: Props) {
         </button>
       </div>
       <p className="cage-search-hint">
-        Введи номер клітки — покажемо всю історію: злучки, окроли, вакцинації,
-        пропойки, дезінфекцію, відгодівлю, карантин, продажі та вольєри.
+        {/* ЗАМІНЕНО: "Введи номер клітки — покажемо" -> звертання на "Ви" */}
+        Введіть номер клітки — покажемо всю історію: злучки, окроли, вакцинації,
+        лікування, дезінфекцію, відгодівлю, карантин, продажі та вольєри.
       </p>
 
       <div className="cage-search-form">
