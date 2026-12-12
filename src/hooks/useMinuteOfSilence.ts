@@ -56,13 +56,19 @@ function shouldShowNow(): boolean {
 }
 
 export function useMinuteOfSilence() {
-  // Початкове значення обчислюється один раз, під час першого рендеру
-  const [isOpen, setIsOpen] = useState(shouldShowNow);
+  // Завжди починаємо із закритого вікна: під час збірки (пререндеру) код
+  // виконується на сервері, і відкрите вікно потрапило б у готовий HTML.
+  const [isOpen, setIsOpen] = useState(false);
 
-  // Далі перевіряємо щосекунди
+  // useEffect працює лише в браузері: перевіряємо одразу і далі щосекунди
   useEffect(() => {
-    const id = setInterval(() => setIsOpen(shouldShowNow()), 1000);
-    return () => clearInterval(id);
+    const check = () => setIsOpen(shouldShowNow());
+    const first = setTimeout(check, 0);
+    const id = setInterval(check, 1000);
+    return () => {
+      clearTimeout(first);
+      clearInterval(id);
+    };
   }, []);
 
   const close = useCallback(() => {
