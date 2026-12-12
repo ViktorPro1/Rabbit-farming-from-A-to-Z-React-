@@ -573,3 +573,53 @@
         font-size: 12px;
     }
 }
+
+/* Додано 2026-12-12: десять вкладок мов (додано SK, HU, RO). Нічого існуючого не видалено,
+   нові правила йдуть пізніше й перекривають попередні.
+   Було: вкладки в flex із переносом, 7 штук (на десктопі один ряд, на телефоні 4+3).
+   Стало: сітка 5+5 на всіх ширинах, щоб ряди завжди були рівні. На ≤420px замість
+   повних назв показується короткий код мови (EN, PL, SK...), назва лишається
+   доступною для екранних читачів (visually-hidden), бо «Slovenčina» у 5 колонок не вміщається. */
+.intl-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.intl-tab-code {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .intl-tab {
+        flex-direction: column;
+        gap: 0.3rem;
+        padding: 0.5rem 0.2rem;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 420px) {
+    .intl-tabs {
+        gap: 0.3rem;
+        padding: 0.4rem;
+    }
+
+    .intl-tab-code {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+    }
+
+    .intl-tab-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+}

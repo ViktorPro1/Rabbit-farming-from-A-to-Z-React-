@@ -23,7 +23,7 @@ import "./International.css";
 // Іконки для чотирьох блоків «що пропонує платформа» — за порядком у translations.ts
 const INSIDE_ICONS = [BookOpen, LayoutDashboard, BellRing, Smartphone];
 
-// Додано 2026-12-09: вбудовані SVG-прапорці замість текстових кодів (EN/PL/CS/DE/FR/IT/ES),
+// Додано 2026-12-09: вбудовані SVG-прапорці замість текстових кодів (EN/PL/CS/DE/FR/IT/ES; з 2026-12-12 ще SK/HU/RO),
 // щоб кольорові прапори однаково відображалися на Windows (де emoji-прапори показуються літерами)
 // та на мобільних пристроях без додаткових файлів і мережевих запитів.
 const FLAGS: Record<Lang, ReactNode> = {
@@ -76,6 +76,36 @@ const FLAGS: Record<Lang, ReactNode> = {
       <rect y="4" width="24" height="8" fill="#f1bf00" />
       <rect y="12" width="24" height="4" fill="#aa151b" />
       <rect x="5.5" y="5.5" width="3" height="5" rx="0.8" fill="#aa151b" />
+    </svg>
+  ),
+  // Додано 2026-12-12: прапорці SK, HU, RO (спрощені, у тому ж форматі viewBox 24x16).
+  // Румунський прапор показується і для Молдови: вкладка «Română» покриває обидві країни.
+  sk: (
+    <svg viewBox="0 0 24 16" aria-hidden="true">
+      <rect width="24" height="5.34" fill="#ffffff" />
+      <rect y="5.33" width="24" height="5.34" fill="#0b4ea2" />
+      <rect y="10.66" width="24" height="5.34" fill="#ee1c25" />
+      <path
+        d="M4.5,3.5 H10.5 V8.5 Q10.5,12 7.5,13.2 Q4.5,12 4.5,8.5 Z"
+        fill="#ee1c25"
+        stroke="#ffffff"
+        strokeWidth="0.8"
+      />
+      <path d="M7.5,5 V10 M5.8,6.6 H9.2" stroke="#ffffff" strokeWidth="1" />
+    </svg>
+  ),
+  hu: (
+    <svg viewBox="0 0 24 16" aria-hidden="true">
+      <rect width="24" height="5.34" fill="#ce2939" />
+      <rect y="5.33" width="24" height="5.34" fill="#ffffff" />
+      <rect y="10.66" width="24" height="5.34" fill="#477050" />
+    </svg>
+  ),
+  ro: (
+    <svg viewBox="0 0 24 16" aria-hidden="true">
+      <rect width="8" height="16" fill="#002b7f" />
+      <rect x="8" width="8" height="16" fill="#fcd116" />
+      <rect x="16" width="8" height="16" fill="#ce1126" />
     </svg>
   ),
 };
@@ -140,7 +170,7 @@ const International = () => {
       </header>
 
       <div className="intl-wrap">
-        {/* ПЕРЕМИКАЧ МОВИ СТОРІНКИ: лише для цих 7 статичних вкладок */}
+        {/* ПЕРЕМИКАЧ МОВИ СТОРІНКИ: лише для цих 10 статичних вкладок */}
         <div
           className="intl-tabs"
           role="tablist"
@@ -168,7 +198,16 @@ const International = () => {
                 <span className="intl-tab-flag" aria-hidden="true">
                   {FLAGS[code]}
                 </span>
-                <span lang={code}>{translations[code].label}</span>
+                {/* Змінено 2026-12-12: підпис отримав клас intl-tab-label, а поруч додано
+                    короткий код мови (EN, PL, SK...). На телефонах ≤420px з десятьма вкладками
+                    повні назви не вміщаються (Slovenčina), тому там показується код, а назва
+                    лишається в доступному імені кнопки (візуально прихована в CSS). */}
+                <span className="intl-tab-label" lang={code}>
+                  {translations[code].label}
+                </span>
+                <span className="intl-tab-code" aria-hidden="true">
+                  {code.toUpperCase()}
+                </span>
               </button>
             );
           })}

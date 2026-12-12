@@ -1,4 +1,4 @@
-// Тексти сторінки «Інтернаціонал» (/international) сімома мовами.
+// Тексти сторінки «Інтернаціонал» (/international) десятьма мовами.
 // Це єдиний виняток із правила 6 в AGENTS.md: статична сторінка для
 // закордонних партнерів, без i18n-бібліотек і без перемикача мов на сайті.
 // Усі твердження взяті з README, сторінки «Партнерство» та реальних
@@ -27,9 +27,34 @@
 //   («Napisać e-mail», «Scrivere un'e-mail»).
 
 // Змінено 2026-12-09: додано it (Italiano) та es (Español) до початкових 5 мов.
-export type Lang = "en" | "pl" | "cs" | "de" | "fr" | "it" | "es";
+// Змінено 2026-12-12: додано сусідів України — sk (Slovenčina), hu (Magyar), ro (Română);
+// румунська вкладка покриває й Молдову (державна мова там румунська), окремої
+// «молдовської» немає. Усього 10 мов. Порядок вкладок: EN, сусіди й регіон
+// (PL, SK, HU, RO, CS), далі DE, FR, IT, ES. Заголовок файлу «сімома мовами» -> «десятьма».
+export type Lang =
+    | "en"
+    | "pl"
+    | "sk"
+    | "hu"
+    | "ro"
+    | "cs"
+    | "de"
+    | "fr"
+    | "it"
+    | "es";
 
-export const LANGS: Lang[] = ["en", "pl", "cs", "de", "fr", "it", "es"];
+export const LANGS: Lang[] = [
+    "en",
+    "pl",
+    "sk",
+    "hu",
+    "ro",
+    "cs",
+    "de",
+    "fr",
+    "it",
+    "es",
+];
 
 // Та сама пошта, що вже опублікована на сторінці «Партнерство».
 export const CONTACT_EMAIL = "rabbit.farming.ua@gmail.com";
@@ -574,5 +599,221 @@ export const translations: Record<Lang, Content> = {
             "Envíenos un correo electrónico con una breve descripción de su empresa y su propuesta de colaboración. Puede escribir en inglés o en ucraniano.",
         contactButton: "Enviar un correo",
         siteButton: "Abrir el sitio ucraniano",
+    },
+
+    sk: {
+        label: "Slovenčina",
+        title: "Chov králikov od A po Z",
+        lead: "Ukrajinská informačná platforma a nástroj na vedenie evidencie stáda pre chovateľov králikov. Táto stránka je stručným predstavením projektu pre partnerov mimo Ukrajiny.",
+        facts: [
+            { value: "200+", label: "tém v príručke" },
+            { value: "24", label: "tematických sekcií" },
+            {
+                value: "PWA",
+                label: "funguje offline, inštaluje sa ako aplikácia, k dispozícii je aplikácia pre Android",
+            },
+        ],
+        aboutTitle: "O projekte",
+        about: [
+            "„Chov králikov od A po Z“ (po ukrajinsky Кролівництво від А до Я) je nezávislý internetový portál pre chovateľov králikov na Ukrajine. Spája rozsiahlu znalostnú bázu o ustajnení, kŕmení, rozmnožovaní, zdraví, porážke, remeselných výrobkoch a predaji s osobným účtom na vedenie evidencie stáda.",
+            "Projekt vytvára a rozvíja aktívny chovateľ králikov z Chmeľnickej oblasti na Ukrajine.",
+        ],
+        insideTitle: "Čo platforma ponúka",
+        inside: [
+            {
+                title: "Príručka",
+                text: "Viac ako 200 tém zadarmo pre každého: ustajnenie a klietky, kŕmenie, rozmnožovanie, choroby a liečba, porážka, remeselné výrobky, predaj.",
+            },
+            {
+                title: "Osobný účet chovateľa",
+                text: "Evidencia zvierat, pripúšťanie a vrhy, výkrmové skupiny, financie, kalendár farmy a QR pasy zvierat. Dostupné v rámci plateného predplatného.",
+            },
+            {
+                title: "Pripomienky",
+                text: "Push a e-mailové upozornenia na pripúšťanie, pôrody, očkovanie a liečbu.",
+            },
+            {
+                title: "Nástroje a aplikácia",
+                text: "Kalkulačky, režim offline (PWA) a aplikácia pre Android.",
+            },
+        ],
+        whyTitle: "Prečo je platforma len v ukrajinčine",
+        whyIntro:
+            "Platforma „Chov králikov od A po Z“ sa vedie výlučne v ukrajinčine, bez prepínača jazykov a bez viacjazyčných sekcií.",
+        why: [
+            {
+                title: "Postavené pre miestne podmienky",
+                text: "Plemená, kŕmne dávky, veterinárne prípravky, ekonomika farmy a právne poznámky vychádzajú z ukrajinskej praxe a terminológie.",
+            },
+            {
+                title: "Dôraz na odbornú presnosť",
+                text: "Príručka pokrýva vyše 200 tém vrátane chorôb a liečby. Udržiavať overené zdravotné údaje a dávkovanie vo viacerých jazykoch zo strany jedného autora nie je reálne.",
+            },
+            {
+                title: "Žiadne zastarané preklady",
+                text: "Jedna živá ukrajinská verzia zaručuje, že každá aktualizácia sa k čitateľom dostane okamžite, kým na občasné čítanie stačí automatický preklad v prehliadači.",
+            },
+        ],
+        whyOutro:
+            "Táto jedna stránka dáva zahraničným partnerom jasný prehľad o platforme a o tom, ako nás kontaktovať.",
+        partnerTitle: "Možnosti spolupráce",
+        partnerIntro:
+            "Sme otvorení spolupráci s firmami a odborníkmi z Ukrajiny aj zo zahraničia, ktorých produkty alebo služby pomáhajú chovateľom králikov:",
+        partner: [
+            "Výrobcovia a dodávatelia kŕmnych zmesí, obilných zmesí, premixov a kŕmnych doplnkov",
+            "Výrobcovia klietok, napájačiek, kŕmidiel a vybavenia pre chov králikov",
+            "Veterinárne ambulancie, diagnostika, vakcíny a lieky",
+            "Veľkoobchodní kupci a spracovatelia králičieho mäsa, kožiek alebo vlny",
+            "Partnerské bloky na platforme, výmenný obchod alebo spoločné informačné projekty",
+        ],
+        contactTitle: "Kontaktujte nás",
+        contactText:
+            "Pošlite nám e-mail so stručným popisom vašej firmy a formy spolupráce. Môžete písať po anglicky alebo po ukrajinsky.",
+        contactButton: "Napísať e-mail",
+        siteButton: "Otvoriť ukrajinský web",
+    },
+
+    hu: {
+        label: "Magyar",
+        title: "Nyúltenyésztés A-tól Z-ig",
+        lead: "Ukrán információs platform és állomány-nyilvántartó eszköz nyúltenyésztők számára. Ez az oldal rövid bemutatkozás az Ukrajnán kívüli partnereknek.",
+        facts: [
+            { value: "200+", label: "téma az útmutatóban" },
+            { value: "24", label: "tematikus rész" },
+            {
+                value: "PWA",
+                label: "offline is működik, alkalmazásként telepíthető, Android-alkalmazás is elérhető",
+            },
+        ],
+        aboutTitle: "A projektről",
+        about: [
+            "A „Nyúltenyésztés A-tól Z-ig” (ukránul: Кролівництво від А до Я) független online tudástár ukrajnai nyúltenyésztők számára. Egyesíti a tartásról, takarmányozásról, tenyésztésről, egészségről, vágásról, kézműves termékekről és értékesítésről szóló nagy tudásbázist az állomány nyilvántartására szolgáló személyes fiókkal.",
+            "A projektet egy gyakorló nyúltenyésztő fejleszti és működteti Ukrajnában, a Hmelnickiji területen.",
+        ],
+        insideTitle: "Mit kínál a platform",
+        inside: [
+            {
+                title: "Szakmai útmutató",
+                text: "Több mint 200 téma mindenki számára ingyen: elhelyezés és ketrecek, takarmányozás, tenyésztés, betegségek és kezelésük, vágás, kézműves termékek, értékesítés.",
+            },
+            {
+                title: "Személyes tenyésztői fiók",
+                text: "Állatnyilvántartás, fedeztetések és alomok, hizlalási csoportok, pénzügyek, gazdasági naptár és QR-útlevelek az állatokhoz. Fizetős előfizetéssel érhető el.",
+            },
+            {
+                title: "Emlékeztetők",
+                text: "Push- és e-mail értesítések a fedeztetésekről, fialásokról, oltásokról és kezelésekről.",
+            },
+            {
+                title: "Eszközök és alkalmazás",
+                text: "Kalkulátorok, offline mód (PWA) és Android-alkalmazás.",
+            },
+        ],
+        whyTitle: "Miért csak ukránul érhető el a platform",
+        whyIntro:
+            "A „Nyúltenyésztés A-tól Z-ig” kizárólag ukránul működik, nyelvváltó és többnyelvű szekciók nélkül.",
+        why: [
+            {
+                title: "Helyi viszonyokra építve",
+                text: "A fajták, takarmányadagok, állatgyógyászati készítmények, a gazdaság gazdaságossága és a jogi tudnivalók az ukrán gyakorlatot és szakkifejezéseket tükrözik.",
+            },
+            {
+                title: "Először a szakmai pontosság",
+                text: "Az útmutató több mint 200 témát fed le, köztük betegségeket és kezelésüket. Az egészségügyi és adagolási adatok ellenőrzött fenntartása több nyelven egyetlen szerzőtől nem reális.",
+            },
+            {
+                title: "Nincsenek elavult fordítások",
+                text: "Egyetlen élő ukrán kiadás biztosítja, hogy minden frissítés azonnal eljusson az olvasókhoz, az alkalmi olvasáshoz pedig elég a böngésző fordítója.",
+            },
+        ],
+        whyOutro:
+            "Ez az egyetlen oldal áttekintést ad a külföldi partnereknek a platformról és arról, hogyan léphetnek velünk kapcsolatba.",
+        partnerTitle: "Együttműködési lehetőségek",
+        partnerIntro:
+            "Nyitottak vagyunk az olyan ukrajnai és külföldi cégekkel és szakemberekkel való együttműködésre, akiknek termékei vagy szolgáltatásai segítik a nyúltenyésztőket:",
+        partner: [
+            "Kész takarmánykeverékek, gabonakeverékek, premixek és takarmány-adalékanyagok gyártói és szállítói",
+            "Ketrecek, itatók, etetők és nyúltenyésztési felszerelések gyártói",
+            "Állatorvosi rendelők, diagnosztika, vakcinák és gyógyszerek",
+            "Nyúlhús, nyúlprém vagy gyapjú nagykereskedelmi felvásárlói és feldolgozói",
+            "Partnerblokkok a platformon, cserekereskedelem vagy közös tájékoztató projektek",
+        ],
+        contactTitle: "Kapcsolat",
+        contactText:
+            "Küldjön nekünk e-mailt cége és az együttműködés tervezett formájának rövid bemutatásával. Írhat angolul vagy ukránul.",
+        contactButton: "E-mail írása",
+        siteButton: "Az ukrán oldal megnyitása",
+    },
+
+    ro: {
+        label: "Română",
+        title: "Creșterea iepurilor de la A la Z",
+        lead: "O platformă informativă ucraineană și un instrument pentru evidența efectivului, destinat crescătorilor de iepuri. Această pagină este o scurtă prezentare a proiectului pentru partenerii din afara Ucrainei.",
+        facts: [
+            { value: "200+", label: "teme în ghid" },
+            { value: "24", label: "secțiuni tematice" },
+            {
+                value: "PWA",
+                label: "funcționează offline, se instalează ca o aplicație, este disponibilă și aplicația Android",
+            },
+        ],
+        aboutTitle: "Despre proiect",
+        about: [
+            "„Creșterea iepurilor de la A la Z” (în ucraineană: Кролівництво від А до Я) este un portal online independent pentru crescătorii de iepuri din Ucraina. Combină o bază amplă de cunoștințe despre adăpost, hrănire, reproducere, sănătate, sacrificare, produse artizanale și vânzare cu un cont personal pentru evidența efectivului.",
+            "Proiectul este dezvoltat și administrat de un crescător de iepuri în activitate din regiunea Hmelnițki, Ucraina.",
+        ],
+        insideTitle: "Ce oferă platforma",
+        inside: [
+            {
+                title: "Ghid de referință",
+                text: "Peste 200 de teme, gratuite pentru toți: adăposturi și cuști, hrănire, reproducere, boli și tratament, sacrificare, produse artizanale, vânzare.",
+            },
+            {
+                title: "Cont personal al crescătorului",
+                text: "Registrul animalelor, montele și fătările, loturile de îngrășare, finanțe, calendarul fermei și pașapoarte QR pentru animale. Disponibil cu abonament plătit.",
+            },
+            {
+                title: "Memento-uri",
+                text: "Notificări push și prin e-mail despre montă, fătări, vaccinări și tratamente.",
+            },
+            {
+                title: "Instrumente și aplicație",
+                text: "Calculatoare, mod offline (PWA) și aplicație Android.",
+            },
+        ],
+        whyTitle: "De ce platforma este doar în ucraineană",
+        whyIntro:
+            "„Creșterea iepurilor de la A la Z” este întreținută exclusiv în limba ucraineană, fără comutator de limbă și fără secțiuni multilingve.",
+        why: [
+            {
+                title: "Creată pentru condițiile locale",
+                text: "Rasele, rațiile de hrană, preparatele veterinare, economia fermei și notele juridice reflectă practica și terminologia din Ucraina.",
+            },
+            {
+                title: "Acuratețea editorială pe primul loc",
+                text: "Ghidul acoperă peste 200 de teme, inclusiv boli și tratament. Menținerea verificată a datelor medicale și a dozajelor în mai multe limbi de către un singur autor nu este realistă.",
+            },
+            {
+                title: "Fără traduceri depășite",
+                text: "O singură ediție ucraineană vie asigură că fiecare actualizare ajunge imediat la cititori, iar pentru lectura ocazională este suficientă traducerea din browser.",
+            },
+        ],
+        whyOutro:
+            "Această pagină unică oferă partenerilor internaționali o imagine clară a platformei și a modului în care ne pot contacta.",
+        partnerTitle: "Oportunități de colaborare",
+        partnerIntro:
+            "Suntem deschiși colaborării cu companii și specialiști din Ucraina și din străinătate ale căror produse sau servicii îi ajută pe crescătorii de iepuri:",
+        partner: [
+            "Producători și furnizori de furaje combinate, amestecuri de cereale, premixuri și aditivi furajeri",
+            "Producători de cuști, adăpători, hrănitori și echipamente pentru crescătorii de iepuri",
+            "Clinici veterinare, diagnostic, vaccinuri și medicamente",
+            "Cumpărători en-gros și procesatori de carne de iepure, blănuri sau lână",
+            "Spații pentru parteneri pe platformă, troc sau proiecte informative comune",
+        ],
+        contactTitle: "Contact",
+        contactText:
+            "Trimiteți-ne un e-mail cu o scurtă descriere a companiei dumneavoastră și a formei de colaborare. Puteți scrie în engleză sau în ucraineană.",
+        contactButton: "Scrieți un e-mail",
+        siteButton: "Deschideți site-ul ucrainean",
     },
 };
