@@ -74,6 +74,7 @@ export const PATH_TO_SECTION: Record<string, string> = {
   "/buck-management": "Розведення",
   "/half-siblings": "Розведення",
   "/dates-calculator": "Розведення",
+  "/nest-exit": "Розведення",
   "/verified-crosses": "Помісь",
   "/meat-crosses": "Помісь",
   "/outdoor-crosses": "Помісь",

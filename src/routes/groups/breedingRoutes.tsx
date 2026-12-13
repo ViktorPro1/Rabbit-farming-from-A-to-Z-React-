@@ -50,6 +50,7 @@ const Conveyor = lazy(() => import("../../pages/Conveyor/Conveyor"));
 const DatesCalculator = lazy(
   () => import("../../pages/DatesCalculator/DatesCalculator"),
 );
+const NestExit = lazy(() => import("../../pages/NestExit/NestExit"));
 
 /**
  * Розведення: окріл, парування, вагітність та пов'язані ускладнення.
@@ -79,6 +80,7 @@ export const breedingRoutes = (
     <Route path="/half-siblings" element={<HalfSiblings />} />
     <Route path="/conveyor" element={<Conveyor />} />
     <Route path="/dates-calculator" element={<DatesCalculator />} />
+    <Route path="/nest-exit" element={<NestExit />} />
     {/* Додано 2026-11-27: старий єдиний калькулятор /calculator розділено на
         /dates-calculator (публічний) і /grain-calculator (кабінет). Редірект
         зберігає старі посилання із закладок і пошуку; веде на публічну сторінку. */}

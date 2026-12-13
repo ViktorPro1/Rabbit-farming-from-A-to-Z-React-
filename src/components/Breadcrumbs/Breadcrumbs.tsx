@@ -109,6 +109,7 @@ const ROUTE_LABELS: Record<string, string> = {
   "/half-siblings": "Напівсибси",
   "/conveyor": "Конвеєр окролів",
   "/dates-calculator": "Калькулятор дат розведення",
+  "/nest-exit": "Вихід із гнізда",
 
   // ПОМІСЬ
 

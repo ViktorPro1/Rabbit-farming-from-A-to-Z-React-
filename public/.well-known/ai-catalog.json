@@ -2925,6 +2925,20 @@
         "what the platform offers",
         "reference library"
       ]
+    },
+    {
+      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:nest-exit",
+      "displayName": "Коли кроленята вилазять із гнізда",
+      "type": "text/html",
+      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/nest-exit",
+      "description": "У якому віці кроленята виходять із маточника, великий і малий окріл, причини раннього виходу та що робити.",
+      "representativeQueries": [
+        "коли кроленята вилазять із гнізда",
+        "шлях по днях",
+        "сидять у гнізді",
+        "відкриваються очі",
+        "перші вилазки"
+      ]
     }
   ]
 }

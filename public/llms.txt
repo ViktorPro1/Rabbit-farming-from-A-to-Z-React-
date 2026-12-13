@@ -112,6 +112,7 @@ Below is the complete site structure mapping for automated AI agents and crawler
 * [Споріднене розведення (напівсиблінги)](https://rabbit-farming-from-a-to-z-react.vercel.app/half-siblings)
 * [Конвеєрне розведення](https://rabbit-farming-from-a-to-z-react.vercel.app/conveyor)
 * [Калькулятор дат розведення](https://rabbit-farming-from-a-to-z-react.vercel.app/dates-calculator)
+* [Вихід із гнізда](https://rabbit-farming-from-a-to-z-react.vercel.app/nest-exit)
 
 ### Помісь
 * [Перевірені схрещування](https://rabbit-farming-from-a-to-z-react.vercel.app/verified-crosses)
@@ -283,6 +284,7 @@ Below is the complete site structure mapping for automated AI agents and crawler
 * [Дружні платформи](https://rabbit-farming-from-a-to-z-react.vercel.app/platforms)
 * [Подарунковий сертифікат](https://rabbit-farming-from-a-to-z-react.vercel.app/gift-certificate)
 * [Інтернаціонал](https://rabbit-farming-from-a-to-z-react.vercel.app/international)
+* [Ярмарок кроликів](https://rabbit-farming-from-a-to-z-react.vercel.app/market)
 
 ---
 
@@ -798,6 +800,6 @@ This is a well-maintained, production-ready application. Respect the established
 
 ---
 
-**Last Updated**: 2026-12-09
+**Last Updated**: 2026-12-13
 **Version**: 1.0
 **Language**: Ukrainian (Project), English (This Guide)

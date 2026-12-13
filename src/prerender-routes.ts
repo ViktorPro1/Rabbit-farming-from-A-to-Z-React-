@@ -93,6 +93,7 @@ export const prerenderRoutes = [
   "/half-siblings",
   "/conveyor",
   "/dates-calculator",
+  "/nest-exit",
 
   // Помісь
   "/verified-crosses",
@@ -263,6 +264,6 @@ export const prerenderRoutes = [
   "/security-ai",
   "/platforms",
   "/gift-certificate",
-  "/international"
-
+  "/international",
+  "/market"
 ];
