@@ -1,3 +1,4 @@
+// 2026-12-13: у назвах «Послід» замінено на «Кал і цекотрофи» (кал)
 import { Link, useLocation } from "react-router-dom";
 import "./Breadcrumbs.css";
 import { PATH_TO_SECTION } from "../../data/navMap.generated";
@@ -74,7 +75,7 @@ const ROUTE_LABELS: Record<string, string> = {
   "/compound-feed": "Комбікорм",
   "/special-feeds": "Соковиті корми",
   "/weight-control": "Контроль ваги",
-  "/droppings": "Послід",
+  "/droppings": "Кал і цекотрофи",
   "/rabbit-obesity": "Ожиріння у кролів",
   "/pelleting-problems": "Проблеми з грануляцією",
 

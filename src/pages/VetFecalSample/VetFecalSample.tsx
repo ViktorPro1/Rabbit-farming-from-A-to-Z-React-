@@ -1,3 +1,4 @@
+// 2026-12-13: у назвах «Послід» замінено на «Кал і цекотрофи» (кал)
 import { Link } from "react-router-dom";
 import "./VetFecalSample.css";
 import ShareButton from "../../components/ShareButton/ShareButton";
@@ -155,7 +156,7 @@ const VetFecalSample = () => {
             💧 Пропойка
           </Link>
           <Link to="/droppings" className="vfs-related-link">
-            💩 Послід: норма та відхилення
+            💩 Кал і цекотрофи: норма та відхилення
           </Link>
           <Link to="/diseases" className="vfs-related-link">
             🩺 Хвороби

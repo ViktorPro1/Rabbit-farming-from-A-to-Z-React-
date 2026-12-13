@@ -1,3 +1,4 @@
+// 2026-12-13: у назвах «Послід» замінено на «Кал і цекотрофи» (кал)
 import "./Droppings.css";
 import { Link } from "react-router-dom";
 import ShareButton from "../../components/ShareButton/ShareButton";
@@ -9,7 +10,7 @@ const Droppings = () => {
         {/* HERO */}
         <section className="droppings__hero">
           <h1 className="droppings__hero-title">
-            Послід кроля: норма та відхилення
+            Кал і цекотрофи кроля: норма та відхилення
           </h1>
           <p className="droppings__hero-sub">
             Перший і найпростіший щоденний індикатор здоров'я. Навчись читати

@@ -1,3 +1,4 @@
+// 2026-12-13: у назвах «Послід» замінено на «Кал і цекотрофи» (кал)
 import { Link } from "react-router-dom";
 import "./WeightControl.css";
 import ShareButton from "../../components/ShareButton/ShareButton";
@@ -612,7 +613,7 @@ const WeightControl = () => {
               ⚖️ Кондиція тіла (BCS)
             </Link>
             <Link to="/droppings" className="weight-related-link">
-              💩 Послід: норма та відхилення
+              💩 Кал і цекотрофи: норма та відхилення
             </Link>
             <Link to="/compound-feed" className="weight-related-link">
               🌾 Комбікорм для кролів
