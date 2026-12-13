@@ -1,3 +1,4 @@
+// 2026-12-13: вказано діючу речовину препарату
 import "./SelectBuck.css";
 import ShareButton from "../../components/ShareButton/ShareButton";
 import { Link } from "react-router-dom";
@@ -335,7 +336,7 @@ const SelectBuck = () => {
             {
               day: "День 3–7",
               action:
-                "Обробка від зовнішніх паразитів (івермектин або стронгхолд)",
+                "Обробка від зовнішніх паразитів (івермектин або селамектин, препарат «Стронгхолд»)",
             },
             {
               day: "День 7–14",
