@@ -136,10 +136,10 @@ const RabbitIdentification = () => {
         </div>
         <div className="identification-facts-grid">
           <div className="identification-fact-card ok">
-            <h3>✅ Найкращий вік — з 6–8 тижнів</h3>
+            <h3>✅ Вік — ближче до відлучення</h3>
             <p>
-              Вухо достатньо міцне, а тварина ще досить мала для комфортної
-              фіксації.
+              Татуюють під час відлучення або трохи раніше. Номер має
+              поміститися у вусі.
             </p>
           </div>
           <div className="identification-fact-card ok">
