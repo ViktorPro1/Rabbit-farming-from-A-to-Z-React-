@@ -1,3 +1,4 @@
+// 2026-12-13: «Токсикоз тільності» замінено на «Токсикоз сукрільності»
 import { Link } from "react-router-dom";
 import "./PregnancyToxemia.css";
 import ShareButton from "../../components/ShareButton/ShareButton";
@@ -57,7 +58,7 @@ const PregnancyToxemia = () => {
   return (
     <main className="toxemia-page">
       <div className="toxemia-header">
-        <h1>🩺 Токсикоз тільності (кетоз)</h1>
+        <h1>🩺 Токсикоз сукрільності (кетоз)</h1>
         <p>
           Рідкісний, але блискавичний і смертельно небезпечний стан останніх
           днів вагітності
@@ -68,7 +69,7 @@ const PregnancyToxemia = () => {
         <div className="toxemia-intro">
           <h2>Що це таке</h2>
           <p>
-            Токсикоз тільності — порушення обміну речовин, коли організм самки
+            Токсикоз сукрільності — порушення обміну речовин, коли організм самки
             не встигає забезпечити зростаючі потреби в енергії на останніх
             тижнях вагітності. Якщо надходження енергії з їжею відстає від цих
             потреб, організм починає інтенсивно розщеплювати власні жирові
@@ -220,7 +221,7 @@ const PregnancyToxemia = () => {
           <Link to="/" className="toxemia-back-btn">
             ⬅ На головну
           </Link>
-          <ShareButton title="Токсикоз тільності у кролиць" />
+          <ShareButton title="Токсикоз сукрільності у кролиць" />
         </div>
       </div>
     </main>
