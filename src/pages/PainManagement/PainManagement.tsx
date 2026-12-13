@@ -1,3 +1,4 @@
+// 2026-12-13: «Знеболення та аналгезія» замінено на «Знеболення (аналгезія)»
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./PainManagement.css";
@@ -13,7 +14,7 @@ export default function PainManagement() {
       {/* HERO */}
       <section className="pain-mgmt__hero">
         <div className="pain-mgmt__hero-inner">
-          <h1 className="pain-mgmt__title">Знеболення та аналгезія у кролів</h1>
+          <h1 className="pain-mgmt__title">Знеболення (аналгезія) у кролів</h1>
           <p className="pain-mgmt__subtitle">
             Кролик — здобич за природою. Він приховує біль інстинктивно, щоб не
             привертати увагу хижаків. Якщо ви бачите очевидний біль — він

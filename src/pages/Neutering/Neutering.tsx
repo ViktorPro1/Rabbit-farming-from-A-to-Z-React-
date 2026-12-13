@@ -1,3 +1,4 @@
+// 2026-12-13: «Знеболення та аналгезія» замінено на «Знеболення (аналгезія)»
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./Neutering.css";
@@ -533,7 +534,7 @@ export default function Neutering() {
         {/* НАВІГАЦІЯ */}
         <div className="neuter__nav">
           <Link to="/pain-management" className="neuter__nav-link">
-            🩹 Знеболення та аналгезія
+            🩹 Знеболення (аналгезія)
           </Link>
           <Link to="/mating-behavior" className="neuter__nav-link">
             🐇 Поведінка при злучці
