@@ -1,3 +1,4 @@
+// 2026-12-13: «Знеболення та аналгезія» замінено на «Знеболення (аналгезія)»
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./SeniorRabbit.css";
@@ -210,7 +211,7 @@ export default function SeniorRabbit() {
         <h3 className="sr-related-title">Читайте також</h3>
         <div className="sr-related-grid">
           <Link to="/pain-management" className="sr-related-link">
-            🩹 Знеболення та аналгезія
+            🩹 Знеболення (аналгезія)
           </Link>
           <Link to="/diseases" className="sr-related-link">
             🩺 Хвороби

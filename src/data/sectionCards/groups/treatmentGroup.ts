@@ -1,3 +1,4 @@
+// 2026-12-13: «Знеболення та аналгезія» замінено на «Знеболення (аналгезія)»
 import type { Group } from "../types";
 
 export const treatmentGroup: Group = {
@@ -182,7 +183,7 @@ export const treatmentGroup: Group = {
     },
     {
       icon: "😖",
-      title: "Знеболення та аналгезія",
+      title: "Знеболення (аналгезія)",
       desc: "Шкала гримаси болю, препарати, ознаки болю",
       path: "/pain-management",
       keywords: [

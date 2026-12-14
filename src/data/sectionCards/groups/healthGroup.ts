@@ -1,3 +1,4 @@
+// 2026-12-13: виправлено написання назви хвороби на «Піометра»
 import type { Group } from "../types";
 
 export const healthGroup: Group = {
@@ -358,7 +359,7 @@ export const healthGroup: Group = {
     },
     {
       icon: "🚨",
-      title: "Пієметра",
+      title: "Піометра",
       desc: "Гнійне запалення матки — невідкладний стан",
       path: "/pyometra",
       keywords: [

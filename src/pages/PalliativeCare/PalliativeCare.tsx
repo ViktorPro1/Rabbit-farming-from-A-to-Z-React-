@@ -1,3 +1,4 @@
+// 2026-12-13: «Знеболення та аналгезія» замінено на «Знеболення (аналгезія)»
 import { Link } from "react-router-dom";
 import "./PalliativeCare.css";
 import ShareButton from "../../components/ShareButton/ShareButton";
@@ -137,7 +138,7 @@ const PalliativeCare = () => {
           <h3 className="palliative-related-title">Читайте також</h3>
           <div className="palliative-related-grid">
             <Link to="/pain-management" className="palliative-related-link">
-              🩹 Знеболення та аналгезія
+              🩹 Знеболення (аналгезія)
             </Link>
             <Link to="/senior-rabbit" className="palliative-related-link">
               🕰️ Кролик похилого віку

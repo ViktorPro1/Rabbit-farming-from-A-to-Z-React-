@@ -1,3 +1,4 @@
+// 2026-12-13: у назвах «Послід» замінено на «Кал і цекотрофи» (кал)
 import type { Group } from "../types";
 
 export const feedingGroup: Group = {
@@ -323,7 +324,7 @@ export const feedingGroup: Group = {
     },
     {
       icon: "💩",
-      title: "Послід: норма та відхилення",
+      title: "Кал і цекотрофи: норма та відхилення",
       desc: "Щоденний індикатор здоров'я — як виглядає норма і що означають зміни",
       path: "/droppings",
       keywords: [

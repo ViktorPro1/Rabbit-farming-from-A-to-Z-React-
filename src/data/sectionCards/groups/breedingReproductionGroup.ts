@@ -1,3 +1,4 @@
+// 2026-12-13: «Токсикоз тільності» замінено на «Токсикоз сукрільності»
 import type { Group } from "../types";
 
 export const breedingReproductionGroup: Group = {
@@ -128,7 +129,7 @@ export const breedingReproductionGroup: Group = {
     },
     {
       icon: "🩺",
-      title: "Токсикоз тільності (кетоз)",
+      title: "Токсикоз сукрільності (кетоз)",
       desc: "Раптова відмова від їжі перед окролом — стан, що загрожує життю самки",
       path: "/pregnancy-toxemia",
       keywords: [

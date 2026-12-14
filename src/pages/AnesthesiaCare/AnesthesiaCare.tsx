@@ -1,3 +1,4 @@
+// 2026-12-13: «Знеболення та аналгезія» замінено на «Знеболення (аналгезія)»
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./AnesthesiaCare.css";
@@ -212,7 +213,7 @@ export default function AnesthesiaCare() {
                   Не пропускайте дози й не припиняйте раніше строку, вказаного
                   ветеринаром — нелікований біль сам по собі гальмує
                   перистальтику й може спричинити ШКТ-стаз. Детальні препарати
-                  та ознаки болю — у розділі «Знеболення та аналгезія».
+                  та ознаки болю — у розділі «Знеболення (аналгезія)».
                 </p>
               </div>
             </div>
@@ -258,7 +259,7 @@ export default function AnesthesiaCare() {
             ⚕️ Кастрація та стерилізація
           </Link>
           <Link to="/pain-management" className="anescare__nav-link">
-            🩹 Знеболення та аналгезія
+            🩹 Знеболення (аналгезія)
           </Link>
           <Link to="/diet-therapy" className="anescare__nav-link">
             🍲 Дієтична терапія

@@ -1,3 +1,4 @@
+// 2026-12-13: у назвах «Послід» замінено на «Кал і цекотрофи» (кал)
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./NewFood.css";
@@ -457,7 +458,7 @@ const NewFood = () => {
               🥣 Відлучення та дорощування
             </Link>
             <Link to="/droppings" className="newfood-related-link">
-              💩 Послід: норма та відхилення
+              💩 Кал і цекотрофи: норма та відхилення
             </Link>
             <Link to="/special-feeds" className="newfood-related-link">
               🥦 Соковиті корми

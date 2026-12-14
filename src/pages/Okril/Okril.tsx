@@ -1,3 +1,4 @@
+// 2026-12-13: узгоджено строки виходу кроленят із гнізда (13–18 день)
 import { Link } from "react-router-dom";
 import "./Okril.css";
 import ShareButton from "../../components/ShareButton/ShareButton";
@@ -19,7 +20,7 @@ const developmentTable = [
     action: "Профілактичний огляд",
   },
   {
-    age: "День 14–18",
+    age: "День 13–18",
     development: "Починають виходити з гнізда, пробують сіно",
     action: "Забезпечити доступ до свіжого сіна, м'якої зелені",
   },
