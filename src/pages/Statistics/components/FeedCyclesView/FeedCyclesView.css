@@ -1,0 +1,310 @@
+/* Розділ "По замісах" у вкладці "Кормування".
+   Кольори беруться зі змінних теми (src/index.css), тому темна тема
+   працює автоматично; нижче лише точкові перевизначення для неї. */
+
+.fcv {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* ----- Підсумок: "Ваша норма" ----- */
+.fcv-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 1.1rem 1.2rem;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--green-light), var(--cream));
+    border: 1px solid var(--green-pale);
+    box-shadow: var(--stat-shadow);
+}
+
+.fcv-summary-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gray);
+}
+
+.fcv-summary-value {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--green-dark);
+}
+
+.fcv-summary-unit {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--green-mid);
+}
+
+.fcv-summary-sub {
+    font-size: 0.8rem;
+    color: var(--gray);
+}
+
+/* ----- Картка заміса ----- */
+.fcv-card {
+    position: relative;
+    padding: 1.1rem 1.2rem 1.1rem 1.4rem;
+    border-radius: 14px;
+    background: var(--cream);
+    border: 1px solid var(--gray-light);
+    box-shadow: var(--stat-shadow);
+    overflow: hidden;
+}
+
+/* Кольорова смужка зліва: активний (триває) заміс виділено бурштиновим */
+.fcv-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+    background: var(--green-accent);
+}
+
+.fcv-card-ongoing::before {
+    background: var(--amber);
+}
+
+.fcv-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.fcv-dates {
+    display: flex;
+    flex-direction: column;
+}
+
+.fcv-dates-main {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--green-dark);
+}
+
+.fcv-dates-sub {
+    font-size: 0.8rem;
+    color: var(--gray);
+}
+
+.fcv-kg {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    white-space: nowrap;
+}
+
+.fcv-main {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.6rem;
+    margin-top: 0.8rem;
+}
+
+.fcv-main-value {
+    font-size: 1.9rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--green-dark);
+}
+
+.fcv-main-unit {
+    font-size: 0.85rem;
+    color: var(--gray);
+}
+
+/* ----- Зміна відносно попереднього заміса ----- */
+.fcv-delta {
+    margin-left: auto;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gray);
+    background: var(--gray-light);
+}
+
+.fcv-delta-notable {
+    color: var(--brown);
+    background: var(--amber-light);
+    border: 1px solid var(--amber);
+}
+
+/* ----- Смужка порівняння з іншими замісами ----- */
+.fcv-bar {
+    height: 6px;
+    margin-top: 0.7rem;
+    border-radius: 999px;
+    background: var(--gray-light);
+    overflow: hidden;
+}
+
+.fcv-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--green-accent), var(--green-mid));
+}
+
+/* ----- Рядки показників ----- */
+.fcv-rows {
+    margin-top: 0.7rem;
+    border-top: 1px dashed var(--gray-light);
+    padding-top: 0.5rem;
+}
+
+.fcv-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.2rem 0;
+    font-size: 0.88rem;
+}
+
+.fcv-row-label {
+    color: var(--gray);
+}
+
+.fcv-row-value {
+    font-weight: 600;
+    color: var(--green-dark);
+    text-align: right;
+}
+
+/* Виділене значення в рядку (конверсія) */
+.fcv-row-accent {
+    color: var(--green-mid);
+    font-size: 0.95rem;
+}
+
+.fcv-summary-fcr {
+    margin-top: 0.15rem;
+    font-weight: 600;
+    color: var(--green-mid);
+}
+
+.fcv-hint,
+.fcv-empty,
+.fcv-note {
+    margin: 0.6rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--gray);
+}
+
+.fcv-empty,
+.fcv-note {
+    margin: 0;
+}
+
+/* ----- Перемикач "Племінне стадо / Відгодівля" ----- */
+.fcv-mode-switch {
+    margin-bottom: 0;
+}
+
+/* ----- Акордеон "Попередні заміси" ----- */
+.fcv-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.fcv-accordion-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0.85rem 1.1rem;
+    border-radius: 12px;
+    border: 1px dashed var(--gray-light);
+    background: var(--cream);
+    color: var(--green-dark);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: left;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.fcv-accordion-toggle:hover {
+    background: var(--green-light);
+    border-color: var(--green-accent);
+}
+
+.fcv-accordion-toggle:focus-visible {
+    outline: 2px solid var(--green-accent);
+    outline-offset: 2px;
+}
+
+.fcv-accordion-chevron {
+    font-size: 1.1rem;
+    color: var(--green-mid);
+    transition: transform 0.2s ease;
+}
+
+.fcv-accordion-toggle.open .fcv-accordion-chevron {
+    transform: rotate(180deg);
+}
+
+.fcv-accordion-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* ----- Темна тема: точкові перевизначення ----- */
+[data-theme="dark"] .fcv-summary {
+    background: linear-gradient(135deg, var(--green-light), var(--cream));
+    border-color: var(--green-pale);
+}
+
+[data-theme="dark"] .fcv-delta {
+    background: var(--gray-light);
+}
+
+[data-theme="dark"] .fcv-delta-notable {
+    color: var(--amber);
+    background: var(--amber-light);
+}
+
+/* ----- Адаптив: 960 / 640 / 420 ----- */
+@media (max-width: 960px) {
+    .fcv-summary-value {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .fcv-card {
+        padding: 1rem 1rem 1rem 1.2rem;
+    }
+
+    .fcv-main-value {
+        font-size: 1.7rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .fcv-summary {
+        padding: 0.95rem 1rem;
+    }
+
+    .fcv-summary-value {
+        font-size: 1.6rem;
+    }
+
+    .fcv-main-value {
+        font-size: 1.55rem;
+    }
+
+    /* На вузькому екрані бейдж зміни переходить на новий рядок */
+    .fcv-delta {
+        margin-left: 0;
+    }
+}

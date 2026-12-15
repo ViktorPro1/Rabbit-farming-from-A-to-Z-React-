@@ -17,6 +17,8 @@ export interface RabbitRaw {
 }
 
 export interface FatteningRaw {
+  // Додано: id запису потрібен, щоб зіставити зважування з клітками (feedCycles.ts)
+  id?: string;
   cage_number: string;
   birth_date: string | null;
   created_at: string;
@@ -29,9 +31,25 @@ export interface FatteningRaw {
 }
 
 export interface WeighingRaw {
+  // Додано: до якої клітки відгодівлі належить зважування (для конверсії корму)
+  fattening_id?: string | null;
   weighing_date: string;
   weight_g: number | string;
   weighing_type: FeedMode;
+}
+
+// Додано: окрол (зі звичайних злучок і з вольєрів), потрібен для обліку
+// молодняку в маточнику (feedCycles.ts).
+export interface LitterRaw {
+  birth_date: string | null;
+  alive: number | null;
+  weaned_date: string | null;
+  // Скільки відлучено (для конверсії племінного: кг корму на відлучене кроленя).
+  // Друга пара полів: друга клітка відлучення. У вольєрних окролах її немає.
+  weaned_males?: number | null;
+  weaned_females?: number | null;
+  weaned_males_2?: number | null;
+  weaned_females_2?: number | null;
 }
 
 export interface FeedRawData {
@@ -39,6 +57,8 @@ export interface FeedRawData {
   rabbits: RabbitRaw[];
   fattening: FatteningRaw[];
   weighings: WeighingRaw[];
+  // Необов'язкове, щоб не ламати існуючі виклики й тести
+  litters?: LitterRaw[];
 }
 
 export interface FeedModeStats {
@@ -59,7 +79,8 @@ export interface FeedPeriod {
   fattening: FeedModeStats;
 }
 
-interface Interval {
+// Додано export: інтервали використовує також feedCycles.ts (розділ "По замісах").
+export interface Interval {
   s: string; // перший день, коли голови були
   e: string; // останній день
   n: number; // скільки голів
@@ -86,13 +107,13 @@ function daysInclusive(a: string, b: string): number {
 const maxStr = (a: string, b: string) => (a > b ? a : b);
 const minStr = (a: string, b: string) => (a < b ? a : b);
 
-function overlapDays(i: Interval, ps: string, pe: string): number {
+export function overlapDays(i: Interval, ps: string, pe: string): number {
   const lo = maxStr(i.s, ps);
   const hi = minStr(i.e, pe);
   return lo > hi ? 0 : daysInclusive(lo, hi);
 }
 
-function breedingIntervals(rabbits: RabbitRaw[], today: string): Interval[] {
+export function breedingIntervals(rabbits: RabbitRaw[], today: string): Interval[] {
   return rabbits.map((r) => ({
     s: r.created_at.slice(0, 10),
     e: r.is_active === false ? (r.archive_date ?? today) : today,
@@ -100,7 +121,7 @@ function breedingIntervals(rabbits: RabbitRaw[], today: string): Interval[] {
   }));
 }
 
-function fatteningIntervals(rows: FatteningRaw[], today: string): Interval[] {
+export function fatteningIntervals(rows: FatteningRaw[], today: string): Interval[] {
   // Запис клітки розбивається при частковому забої, тому початок беремо
   // за найранішим записом тієї ж клітки з тією ж датою народження.
   const firstCreated = new Map<string, string>();

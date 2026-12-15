@@ -32,12 +32,12 @@ export function useFeedData(userId: string, grouping: FeedGrouping) {
           supabase
             .from("fattening")
             .select(
-              "cage_number, birth_date, created_at, is_active, slaughtered_at, slaughter_date, males, females, unknown",
+              "id, cage_number, birth_date, created_at, is_active, slaughtered_at, slaughter_date, males, females, unknown",
             )
             .eq("user_id", userId),
           supabase
             .from("weighings")
-            .select("weighing_date, weight_g, weighing_type")
+            .select("fattening_id, weighing_date, weight_g, weighing_type")
             .eq("user_id", userId),
         ]);
 
@@ -45,12 +45,44 @@ export function useFeedData(userId: string, grouping: FeedGrouping) {
           recipes.error || rabbits.error || fattening.error || weighings.error;
         if (failed) throw failed;
 
+        // Додано: окроли для обліку молодняку в маточнику. Окроли звичайних
+        // злучок шукаються за id злучок, вольєрні мають власну таблицю.
+        const matings = await supabase
+          .from("matings")
+          .select("id")
+          .eq("user_id", userId)
+          .range(0, 9999);
+        if (matings.error) throw matings.error;
+        const matingIds = (matings.data ?? []).map((m) => m.id);
+
+        const [litters, paddockLitters] = await Promise.all([
+          matingIds.length > 0
+            ? supabase
+                .from("litters")
+                .select(
+                  "birth_date, alive, weaned_date, weaned_males, weaned_females, weaned_males_2, weaned_females_2",
+                )
+                .in("mating_id", matingIds)
+                .range(0, 9999)
+            : Promise.resolve({ data: [], error: null }),
+          supabase
+            .from("paddock_litters")
+            .select(
+              "birth_date, alive, weaned_date, weaned_males, weaned_females",
+            )
+            .eq("user_id", userId)
+            .range(0, 9999),
+        ]);
+        if (litters.error) throw litters.error;
+        if (paddockLitters.error) throw paddockLitters.error;
+
         if (!cancelled) {
           setRaw({
             recipes: recipes.data ?? [],
             rabbits: rabbits.data ?? [],
             fattening: fattening.data ?? [],
             weighings: weighings.data ?? [],
+            litters: [...(litters.data ?? []), ...(paddockLitters.data ?? [])],
           });
         }
       } catch (err) {
@@ -72,5 +104,6 @@ export function useFeedData(userId: string, grouping: FeedGrouping) {
     [raw, grouping],
   );
 
-  return { periods, loading, error };
+  // Додано raw: його використовує розділ "По замісах" (feedCycles.ts), щоб не робити другий запит до бази.
+  return { periods, raw, loading, error };
 }
