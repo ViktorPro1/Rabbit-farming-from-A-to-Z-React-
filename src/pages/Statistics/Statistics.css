@@ -439,6 +439,53 @@
 @media (max-width: 640px) {
     .stats-summary {
         grid-template-columns: repeat(2, 1fr);
+        /* Додано: компактніші картки підсумку на телефоні */
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Додано: картка в один компактний блок: іконка зліва, число й підпис
+       праворуч (було: усе в стовпчик, картка вдвічі вища) */
+    .summary-card {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+            "icon num"
+            "icon label";
+        column-gap: 0.6rem;
+        row-gap: 0;
+        align-items: center;
+        /* Додано: центруємо рядки по вертикалі, щоб число і підпис не розходились,
+           коли картка розтягується до висоти сусідньої з довгим підписом */
+        align-content: center;
+        padding: 0.5rem 0.7rem;
+        border-radius: 10px;
+    }
+
+    .summary-icon {
+        grid-area: icon;
+        font-size: 1.35rem;
+    }
+
+    .summary-num {
+        grid-area: num;
+        font-size: 1.2rem;
+        text-align: left;
+    }
+
+    .summary-label {
+        grid-area: label;
+        font-size: 0.7rem;
+        line-height: 1.2;
+        text-align: left;
+    }
+
+    /* Було: остання картка займала весь рядок (grid-column: 1 / -1).
+       Стало: така сама ширина, як в інших, але по центру рядка */
+    .summary-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 0.25rem);
     }
 
     .stat-metrics {
@@ -471,7 +518,8 @@
     }
 
     .summary-num {
-        font-size: 1.3rem;
+        /* Було: 1.3rem. Зменшено разом із компактними картками підсумку */
+        font-size: 1.15rem;
     }
 
     .stat-metrics {
