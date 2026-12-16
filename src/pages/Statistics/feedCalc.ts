@@ -11,6 +11,8 @@ export interface RecipeRaw {
 }
 
 export interface RabbitRaw {
+  // Додано: id кролика, щоб зіставити його зважування (конверсія племінного за вагою)
+  id?: string;
   created_at: string;
   is_active: boolean | null;
   archive_date: string | null;
@@ -33,6 +35,8 @@ export interface FatteningRaw {
 export interface WeighingRaw {
   // Додано: до якої клітки відгодівлі належить зважування (для конверсії корму)
   fattening_id?: string | null;
+  // Додано: id кролика реєстру (зважування племінних)
+  rabbit_id?: string | null;
   weighing_date: string;
   weight_g: number | string;
   weighing_type: FeedMode;
@@ -50,6 +54,21 @@ export interface LitterRaw {
   weaned_females?: number | null;
   weaned_males_2?: number | null;
   weaned_females_2?: number | null;
+  // Для обліку вагітних: до якої злучки належить окрол, дата злучки цього
+  // окролу (повторна), очікуваний окріл і ознака невдачі ("empty"/"lost").
+  // У вольєрних окролах цих полів немає.
+  mating_id?: string | null;
+  litter_mating_date?: string | null;
+  litter_expected_birth?: string | null;
+  failure_type?: string | null;
+}
+
+// Додано: злучка (потрібна для обліку вагітних крільчих у feedCycles.ts)
+export interface MatingRaw {
+  id: string;
+  mating_date: string | null;
+  expected_birth: string | null;
+  is_archived: boolean | null;
 }
 
 export interface FeedRawData {
@@ -59,6 +78,7 @@ export interface FeedRawData {
   weighings: WeighingRaw[];
   // Необов'язкове, щоб не ламати існуючі виклики й тести
   litters?: LitterRaw[];
+  matings?: MatingRaw[];
 }
 
 export interface FeedModeStats {
@@ -164,7 +184,7 @@ function buildBuckets(
   let monthIndex = year0 * 12 + Math.floor(month0 / size) * size;
 
   const buckets: Bucket[] = [];
-  for (;;) {
+  for (; ;) {
     const y = Math.floor(monthIndex / 12);
     const m = monthIndex % 12;
     const start = toYmd(new Date(y, m, 1));

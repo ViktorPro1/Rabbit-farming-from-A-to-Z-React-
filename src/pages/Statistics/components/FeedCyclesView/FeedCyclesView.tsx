@@ -26,17 +26,28 @@ const modeOptions: { value: FeedMode; label: string }[] = [
 // Тексти, які відрізняються для племінного і відгодівлі
 const MODE_TEXT: Record<
   FeedMode,
-  { summaryLabel: string; empty: string; note: string }
+  { summaryLabel: string; empty: string; note: string[] }
 > = {
   breeding: {
     summaryLabel: "Ваша норма",
     empty: "Ще немає записів про заміси для племінного стада.",
-    note: "Голів рахуємо разом: дорослі племінні з реєстру і молодняк у маточнику від 21 доби життя до відлучення (живі за записом окролу). Молодняк їсть менше за дорослого, тому це середня цифра на всіх, а не норма для одного кролика. Конверсія племінного це кг корму на одне відлучене кроленя: відлучені рахуються за датою відлучення в окролі, а корм на вагітність і годування припадає на попередні заміси, тому в окремому замісі цифра коливається. Надійне порівняння дає середнє за кілька замісів.",
+    note: [
+      "Грами на голову за добу. Це весь корм заміса, поділений на кількість голів і на кількість діб. Приклад: 24 кг це 24 000 г; у середньому було 11,4 голови, заміс тривав 11 діб; 24 000 ÷ 11,4 ÷ 11 дає близько 191 г на голову за добу.",
+      "Кого рахуємо. Дорослих племінних з реєстру і молодняк у маточнику. Кроленята починають їсти твердий корм з 21 доби життя, тому від цього дня вони теж рахуються, аж до відлучення. Вони їдять менше за дорослих, тож це середня цифра на всіх, а не норма для одного кролика.",
+      "Вагітні й годуючі. Їх показано окремо, щоб було видно, чому цифра змінюється: вагітні (особливо наприкінці) і годуючі крільчихи їдять більше. Цифри в цих рядках це середнє за дні заміса, а не кількість на сьогодні. Вагітність і годування можуть збігатися в часі, тому разом із рештою вони не обов'язково дають число дорослих. Підлогове утримання (вольєри) тут не враховано.",
+      "Корм на 1 відлучене кроленя. Корм, який з'їло стадо за заміс, поділений на кількість кроленят, відлучених за цей час. Приклад: 24 кг і 8 відлучених кроленят дають 3 кг на одне кроленя. Чим менше цифра, тим дешевше обходиться кожне кроленя до відлучення. Якщо відлучень у замісі не було, показника немає.",
+      "Корм на 1 кг приросту за вагою. Скільки корму пішло на кожен кілограм ваги, який набрали зважені племінні. Для цього потрібні зважування, що покривають хоча б половину заміса. У дорослих тварин вага майже не росте, тому показник корисний переважно для молодих племінних, що ще ростуть. Для дорослих він часто не рахується, і це нормально.",
+      "Чому в окремому замісі цифри стрибають. Корм на вагітність і годування витрачається в одних замісах, а кроленята відлучаються в інших. Тому найнадійніше дивитися на середнє за кілька замісів: воно вгорі, у блоці «Ваша норма».",
+    ],
   },
   fattening: {
     summaryLabel: "Середня витрата",
     empty: "Ще немає записів про заміси для відгодівлі.",
-    note: "Голів рахуємо за картками відгодівлі до дня забою. Із ростом кроленят витрата на голову природно зростає, тому коректніше порівнювати заміси, що припадають на близький вік тварин. Конверсія рахується за зважуваннями і показується, лише коли вони покривають щонайменше половину замісу. Для збалансованого корму орієнтир близько 3 кг корму на 1 кг приросту, на зерновій суміші зазвичай трохи гірше.",
+    note: [
+      "Грами на голову за добу. Це весь корм заміса, поділений на кількість голів і на кількість діб. Голів беремо з карток відгодівлі до дня забою.",
+      "З віком кроленята їдять більше, тому порівнюй заміси, які припадають на схожий вік тварин.",
+      "Корм на 1 кг приросту (конверсія). Скільки кілограмів корму пішло на кожен кілограм ваги, який набрали кролики. Приклад: 30 кг корму і 10 кг приросту дають 3. Чим менше цифра, тим краще. Приріст береться із зважувань, тому конверсія показується лише тоді, коли зважування покривають хоча б половину заміса. Для збалансованого корму орієнтир близько 3, на зерновій суміші зазвичай трохи гірше.",
+    ],
   },
 };
 
@@ -126,6 +137,22 @@ function CycleCard({
                     {fmt(cycle.avgAdults, 1)}
                   </span>
                 </div>
+                <div className="fcv-row fcv-row-sub">
+                  <span className="fcv-row-label">
+                    з них вагітних (в середньому)
+                  </span>
+                  <span className="fcv-row-value">
+                    {fmt(cycle.avgPregnant, 1)}
+                  </span>
+                </div>
+                <div className="fcv-row fcv-row-sub">
+                  <span className="fcv-row-label">
+                    з них годуючих (в середньому)
+                  </span>
+                  <span className="fcv-row-value">
+                    {fmt(cycle.avgNursing, 1)}
+                  </span>
+                </div>
                 <div className="fcv-row">
                   <span className="fcv-row-label">
                     Молодняк у маточнику (від 21 доби)
@@ -161,24 +188,26 @@ function CycleCard({
                 </div>
               </>
             )}
-            {mode === "fattening" && (
-              <>
-                <div className="fcv-row">
-                  <span className="fcv-row-label">Приріст за зважуваннями</span>
-                  <span className="fcv-row-value">
-                    {cycle.gainKg === null ? "—" : `${fmt(cycle.gainKg)} кг`}
-                  </span>
-                </div>
-                <div className="fcv-row">
-                  <span className="fcv-row-label">
-                    Кг корму на 1 кг приросту
-                  </span>
-                  <span className="fcv-row-value fcv-row-accent">
-                    {fmt(cycle.fcr)}
-                  </span>
-                </div>
-              </>
-            )}
+            <div className="fcv-row">
+              <span className="fcv-row-label">
+                {mode === "breeding"
+                  ? "Приріст племінних за зважуваннями"
+                  : "Приріст за зважуваннями"}
+              </span>
+              <span className="fcv-row-value">
+                {cycle.gainKg === null ? "—" : `${fmt(cycle.gainKg)} кг`}
+              </span>
+            </div>
+            <div className="fcv-row">
+              <span className="fcv-row-label">
+                {mode === "breeding"
+                  ? "Кг корму на 1 кг приросту (за вагою)"
+                  : "Кг корму на 1 кг приросту"}
+              </span>
+              <span className="fcv-row-value fcv-row-accent">
+                {fmt(cycle.fcr)}
+              </span>
+            </div>
           </div>
 
           {mode === "breeding" &&
@@ -189,15 +218,18 @@ function CycleCard({
                 на приплід цього заміса врахується в наступних.
               </p>
             )}
-          {mode === "fattening" && cycle.reliable && cycle.fcr === null && (
+          {cycle.reliable && cycle.fcr === null && (
             <p className="fcv-hint">
               {cycle.coveragePct === null || cycle.coveragePct === 0
-                ? "Конверсію не розраховано: за цей період немає двох зважувань тієї самої клітки."
-                : `Конверсію не розраховано: зважування покривають лише ${fmt(cycle.coveragePct, 0)}% замісу або приріст не додатний.`}
+                ? mode === "breeding"
+                  ? "Конверсію за вагою не розраховано: за цей період немає двох зважувань того самого племінного кролика."
+                  : "Конверсію не розраховано: за цей період немає двох зважувань тієї самої клітки."
+                : mode === "breeding"
+                  ? `Конверсію за вагою не розраховано: зважування покривають лише ${fmt(cycle.coveragePct, 0)}% замісу або вага не росте. Для дорослих племінних це нормально.`
+                  : `Конверсію не розраховано: зважування покривають лише ${fmt(cycle.coveragePct, 0)}% замісу або приріст не додатний.`}
             </p>
           )}
-          {mode === "fattening" &&
-            cycle.fcr !== null &&
+          {cycle.fcr !== null &&
             cycle.coveragePct !== null &&
             cycle.coveragePct < 95 && (
               <p className="fcv-hint">
@@ -224,6 +256,8 @@ function CycleCard({
 // (використовується з key={mode}).
 function CyclesList({ mode, raw }: { mode: FeedMode; raw: FeedRawData }) {
   const [olderOpen, setOlderOpen] = useState(false);
+  // Додано: примітка внизу тепер теж у акордеоні (раніше показувалась завжди)
+  const [noteOpen, setNoteOpen] = useState(false);
 
   const { cycles, avgGPerHeadDay, reliableCount, avgFcr, avgKgPerWeaned } =
     useMemo(() => computeFeedCycles(raw, mode, toYmd(new Date())), [raw, mode]);
@@ -251,6 +285,7 @@ function CyclesList({ mode, raw }: { mode: FeedMode; raw: FeedRawData }) {
   const recent = cycles.slice(0, visibleCount);
   const older = cycles.slice(visibleCount);
   const olderId = `fcv-older-${mode}`;
+  const noteId = `fcv-note-${mode}`;
 
   return (
     <>
@@ -269,8 +304,12 @@ function CyclesList({ mode, raw }: { mode: FeedMode; raw: FeedRawData }) {
         </span>
         {mode === "breeding" && avgKgPerWeaned !== null && (
           <span className="fcv-summary-sub fcv-summary-fcr">
-            Середня конверсія: {fmt(avgKgPerWeaned)} кг корму на 1 відлучене
-            кроленя
+            Корм на відлучене кроленя: {fmt(avgKgPerWeaned)} кг
+          </span>
+        )}
+        {mode === "breeding" && avgFcr !== null && (
+          <span className="fcv-summary-sub fcv-summary-fcr">
+            Середня конверсія за вагою: {fmt(avgFcr)} кг корму на 1 кг приросту
           </span>
         )}
         {mode === "fattening" && avgFcr !== null && (
@@ -308,12 +347,40 @@ function CyclesList({ mode, raw }: { mode: FeedMode; raw: FeedRawData }) {
         </div>
       )}
 
-      <p className="fcv-note">
-        Заміс вважається використаним від дати запису до дня перед наступним
-        замісом. {text.note} Різка зміна відносно попереднього заміса (від{" "}
-        {NOTABLE_DELTA_PCT}%) підсвічується: це привід перевірити розсип корму,
-        поїдання або здоров'я тварин.
-      </p>
+      {/* Було: <p className="fcv-note"> завжди видимий. Тепер той самий текст
+          схований в акордеон "Як це рахується", щоб не займав місце. */}
+      <div className="fcv-accordion">
+        <button
+          type="button"
+          className={`fcv-accordion-toggle ${noteOpen ? "open" : ""}`}
+          aria-expanded={noteOpen}
+          aria-controls={noteId}
+          onClick={() => setNoteOpen((v) => !v)}
+        >
+          <span>Як це рахується</span>
+          <span className="fcv-accordion-chevron" aria-hidden="true">
+            ▾
+          </span>
+        </button>
+        {noteOpen && (
+          <div id={noteId} className="fcv-accordion-body">
+            <p className="fcv-note">
+              Заміс вважається використаним від дати запису до дня перед
+              наступним замісом.
+            </p>
+            {text.note.map((paragraph) => (
+              <p key={paragraph} className="fcv-note">
+                {paragraph}
+              </p>
+            ))}
+            <p className="fcv-note">
+              Різка зміна відносно попереднього заміса (від {NOTABLE_DELTA_PCT}
+              %) підсвічується: це привід перевірити розсип корму, поїдання або
+              здоров'я тварин.
+            </p>
+          </div>
+        )}
+      </div>
     </>
   );
 }

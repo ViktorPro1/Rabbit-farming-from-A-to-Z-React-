@@ -178,6 +178,12 @@
     text-align: right;
 }
 
+/* Підрядок складу стада ("з них вагітних"): трохи тихіший і з відступом */
+.fcv-row-sub {
+    padding-left: 0.9rem;
+    font-size: 0.82rem;
+}
+
 /* Виділене значення в рядку (конверсія) */
 .fcv-row-accent {
     color: var(--green-mid);
@@ -202,6 +208,11 @@
 .fcv-empty,
 .fcv-note {
     margin: 0;
+}
+
+/* Кілька абзаців пояснення в акордеоні: невеликий відступ між ними */
+.fcv-accordion-body .fcv-note+.fcv-note {
+    margin-top: 0.6rem;
 }
 
 /* ----- Перемикач "Племінне стадо / Відгодівля" ----- */

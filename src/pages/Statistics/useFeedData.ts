@@ -27,7 +27,7 @@ export function useFeedData(userId: string, grouping: FeedGrouping) {
             .eq("user_id", userId),
           supabase
             .from("rabbits")
-            .select("created_at, is_active, archive_date")
+            .select("id, created_at, is_active, archive_date")
             .eq("user_id", userId),
           supabase
             .from("fattening")
@@ -37,7 +37,9 @@ export function useFeedData(userId: string, grouping: FeedGrouping) {
             .eq("user_id", userId),
           supabase
             .from("weighings")
-            .select("fattening_id, weighing_date, weight_g, weighing_type")
+            .select(
+              "fattening_id, rabbit_id, weighing_date, weight_g, weighing_type",
+            )
             .eq("user_id", userId),
         ]);
 
@@ -49,7 +51,7 @@ export function useFeedData(userId: string, grouping: FeedGrouping) {
         // злучок шукаються за id злучок, вольєрні мають власну таблицю.
         const matings = await supabase
           .from("matings")
-          .select("id")
+          .select("id, mating_date, expected_birth, is_archived")
           .eq("user_id", userId)
           .range(0, 9999);
         if (matings.error) throw matings.error;
@@ -58,12 +60,12 @@ export function useFeedData(userId: string, grouping: FeedGrouping) {
         const [litters, paddockLitters] = await Promise.all([
           matingIds.length > 0
             ? supabase
-                .from("litters")
-                .select(
-                  "birth_date, alive, weaned_date, weaned_males, weaned_females, weaned_males_2, weaned_females_2",
-                )
-                .in("mating_id", matingIds)
-                .range(0, 9999)
+              .from("litters")
+              .select(
+                "mating_id, birth_date, alive, weaned_date, weaned_males, weaned_females, weaned_males_2, weaned_females_2, litter_mating_date, litter_expected_birth, failure_type",
+              )
+              .in("mating_id", matingIds)
+              .range(0, 9999)
             : Promise.resolve({ data: [], error: null }),
           supabase
             .from("paddock_litters")
@@ -83,6 +85,8 @@ export function useFeedData(userId: string, grouping: FeedGrouping) {
             fattening: fattening.data ?? [],
             weighings: weighings.data ?? [],
             litters: [...(litters.data ?? []), ...(paddockLitters.data ?? [])],
+            // Додано: злучки потрібні, щоб порахувати вагітних крільчих (feedCycles.ts)
+            matings: matings.data ?? [],
           });
         }
       } catch (err) {

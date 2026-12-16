@@ -58,4 +58,13 @@ describe("FeedCyclesView", () => {
       screen.getByText("Ще немає записів про заміси для відгодівлі."),
     ).toBeTruthy();
   });
+
+  it("примітка внизу схована в акордеоні й відкривається за кліком", () => {
+    render(<FeedCyclesView raw={raw} />);
+    const toggle = screen.getByRole("button", { name: /Як це рахується/ });
+    expect(screen.queryByText(/Заміс вважається використаним/)).toBeNull();
+
+    fireEvent.click(toggle);
+    expect(screen.getByText(/Заміс вважається використаним/)).toBeTruthy();
+  });
 });

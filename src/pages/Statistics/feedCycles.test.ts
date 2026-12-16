@@ -4,6 +4,7 @@ import type {
   FatteningRaw,
   FeedRawData,
   LitterRaw,
+  MatingRaw,
   RabbitRaw,
   RecipeRaw,
   WeighingRaw,
@@ -520,5 +521,212 @@ describe("computeFeedCycles: конверсія племінного (кг ко�
       TODAY,
     ).cycles;
     expect(fattening[fattening.length - 1].weanedKits).toBeNull();
+  });
+});
+
+function mating(over: Partial<MatingRaw> = {}): MatingRaw {
+  return {
+    id: "m1",
+    mating_date: "2026-10-20",
+    expected_birth: "2026-11-20",
+    is_archived: false,
+    ...over,
+  };
+}
+
+describe("computeFeedCycles: вагітні й годуючі крільчихи", () => {
+  const recipes = [recipe("2026-11-01", 24), recipe("2026-11-11", 24)];
+  const first = (raw: FeedRawData) =>
+    computeFeedCycles(raw, "breeding", TODAY).cycles.find(
+      (c) => c.start === "2026-11-01",
+    );
+
+  it("рахує вагітність від злучки до дня перед окролом", () => {
+    // Злучка 20.10, окріл 20.11: вагітна всі 10 діб циклу 01.11-10.11
+    const raw = {
+      ...data(recipes, [rabbit()]),
+      matings: [mating()],
+      litters: [
+        litter({
+          mating_id: "m1",
+          birth_date: "2026-11-20",
+          weaned_date: null,
+        }),
+      ],
+    };
+    expect(first(raw)?.avgPregnant).toBeCloseTo(1, 5);
+    expect(first(raw)?.avgNursing).toBe(0);
+  });
+
+  it("рахує годування від окролу до відлучення", () => {
+    // Окріл 05.11, відлучення 20.11: у циклі 01.11-10.11 годує 6 діб із 10
+    const raw = {
+      ...data(recipes, [rabbit()]),
+      matings: [mating({ mating_date: "2026-10-05" })],
+      litters: [
+        litter({
+          mating_id: "m1",
+          birth_date: "2026-11-05",
+          weaned_date: "2026-11-20",
+        }),
+      ],
+    };
+    expect(first(raw)?.avgNursing).toBeCloseTo(0.6, 5);
+    // Вагітна 05.10 - 04.11: 4 доби циклу (01-04.11)
+    expect(first(raw)?.avgPregnant).toBeCloseTo(0.4, 5);
+  });
+
+  it("злучка без окролу вважається вагітною до очікуваного окролу", () => {
+    const raw = {
+      ...data(recipes, [rabbit()]),
+      matings: [
+        mating({ mating_date: "2026-11-05", expected_birth: "2026-12-06" }),
+      ],
+      litters: [],
+    };
+    // 05.11 - 10.11: 6 діб із 10
+    expect(first(raw)?.avgPregnant).toBeCloseTo(0.6, 5);
+  });
+
+  it("архівна злучка без окролу, невдалий окрол і підозрілі дати ігноруються", () => {
+    const raw = {
+      ...data(recipes, [rabbit()]),
+      matings: [
+        mating({ id: "a", mating_date: "2026-11-02", is_archived: true }),
+        mating({ id: "b", mating_date: "2026-10-20" }),
+        mating({ id: "c", mating_date: "2026-08-01" }),
+      ],
+      litters: [
+        // невдала злучка: порожня, без народження
+        litter({
+          mating_id: "b",
+          birth_date: null,
+          failure_type: "empty",
+          weaned_date: null,
+        }),
+        // окріл із занадто давньою датою злучки (понад 40 діб): помилка в даних
+        litter({ mating_id: "c", birth_date: "2026-11-05", alive: 0 }),
+      ],
+    };
+    expect(first(raw)?.avgPregnant).toBe(0);
+    expect(first(raw)?.avgNursing).toBe(0);
+  });
+
+  it("повторна злучка після окролу бере дату з самого окролу", () => {
+    // Попередній окріл уже відбувся, нова злучка 03.11 (в окролі без народження)
+    const raw = {
+      ...data(recipes, [rabbit()]),
+      matings: [mating({ mating_date: "2026-09-01" })],
+      litters: [
+        litter({
+          mating_id: "m1",
+          birth_date: null,
+          alive: 0,
+          weaned_date: null,
+          litter_mating_date: "2026-11-03",
+          litter_expected_birth: "2026-12-04",
+        }),
+      ],
+    };
+    // 03.11 - 10.11: 8 діб із 10
+    expect(first(raw)?.avgPregnant).toBeCloseTo(0.8, 5);
+  });
+
+  it("для відгодівлі вагітних і годуючих немає", () => {
+    const raw = {
+      ...data(
+        [
+          recipe("2026-11-01", 10, "fattening"),
+          recipe("2026-11-11", 10, "fattening"),
+        ],
+        [],
+        [cage({ males: 5 })],
+      ),
+      matings: [mating()],
+    };
+    const c = computeFeedCycles(raw, "fattening", TODAY).cycles.find(
+      (x) => x.start === "2026-11-01",
+    );
+    expect(c?.avgPregnant).toBeNull();
+    expect(c?.avgNursing).toBeNull();
+  });
+});
+
+describe("computeFeedCycles: конверсія племінного за вагою", () => {
+  const recipes = [recipe("2026-11-01", 24), recipe("2026-11-11", 24)];
+  const herd = [rabbit({ id: "r1" })];
+
+  function breedingWeighing(
+    id: string,
+    date: string,
+    g: number,
+    type: WeighingRaw["weighing_type"] = "breeding",
+  ): WeighingRaw {
+    return {
+      rabbit_id: id,
+      weighing_date: date,
+      weight_g: g,
+      weighing_type: type,
+    };
+  }
+
+  const first = (raw: FeedRawData) =>
+    computeFeedCycles(raw, "breeding", TODAY).cycles.find(
+      (c) => c.start === "2026-11-01",
+    );
+
+  it("рахує кг корму на 1 кг приросту племінного за зважуваннями", () => {
+    // Один кролик росте на 50 г за добу: за 10 діб +0,5 кг, корм 24 кг
+    const raw = {
+      ...data(recipes, herd),
+      weighings: [
+        breedingWeighing("r1", "2026-11-01", 4000),
+        breedingWeighing("r1", "2026-11-11", 4500),
+      ],
+    };
+    const c = first(raw);
+    expect(c?.gainKg).toBeCloseTo(0.5, 5);
+    expect(c?.coveragePct).toBeCloseTo(100, 5);
+    expect(c?.fcr).toBeCloseTo(48, 5);
+  });
+
+  it("не рахує, якщо вага не росте (дорослі племінні)", () => {
+    const raw = {
+      ...data(recipes, herd),
+      weighings: [
+        breedingWeighing("r1", "2026-11-01", 4500),
+        breedingWeighing("r1", "2026-11-11", 4400),
+      ],
+    };
+    expect(first(raw)?.fcr).toBeNull();
+  });
+
+  it("ігнорує зважування відгодівлі й записи без кролика", () => {
+    const raw = {
+      ...data(recipes, herd),
+      weighings: [
+        breedingWeighing("r1", "2026-11-01", 4000, "fattening"),
+        breedingWeighing("r1", "2026-11-11", 4500, "fattening"),
+        breedingWeighing("", "2026-11-01", 4000),
+        breedingWeighing("", "2026-11-11", 4500),
+      ],
+    };
+    expect(first(raw)?.fcr).toBeNull();
+    expect(first(raw)?.gainKg).toBeNull();
+  });
+
+  it("при малому покритті зважуваннями не показує конверсію", () => {
+    // Двоє племінних, зважений лише один: покриття 50% голово-діб проходить поріг,
+    // а якщо зважити лише 2 доби із 10 у одного з двох, покриття 10%
+    const raw = {
+      ...data(recipes, [rabbit({ id: "r1" }), rabbit({ id: "r2" })]),
+      weighings: [
+        breedingWeighing("r1", "2026-11-09", 4000),
+        breedingWeighing("r1", "2026-11-11", 4100),
+      ],
+    };
+    const c = first(raw);
+    expect(c?.coveragePct).toBeCloseTo(10, 5);
+    expect(c?.fcr).toBeNull();
   });
 });

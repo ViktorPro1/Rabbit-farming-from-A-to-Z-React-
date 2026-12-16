@@ -9,8 +9,8 @@
 //
 // Племінне стадо: до дорослих додається молодняк у маточнику, коли він уже
 // їсть твердий корм (з 21 доби життя до відлучення).
-// Відгодівля: додатково рахується конверсія (кг корму на 1 кг приросту)
-// за зважуваннями.
+// Обидва типи: рахується конверсія за вагою (кг корму на 1 кг приросту)
+// за зважуваннями; для племінного додатково кг корму на одне відлучене кроленя.
 
 import {
   breedingIntervals,
@@ -22,6 +22,7 @@ import {
   type FeedRawData,
   type Interval,
   type LitterRaw,
+  type MatingRaw,
 } from "./feedCalc";
 
 // Цикл коротший за цю кількість діб не береться до порівняння й середнього
@@ -35,6 +36,12 @@ export const KIT_SOLID_FEED_FROM_DAY = 21;
 // Якщо дати відлучення в окролі немає, молодняк рахується в маточнику
 // не довше цього віку (доби від народження), щоб не рахувався вічно.
 export const KIT_MAX_NEST_DAYS = 45;
+
+// Тривалість вагітності кроликів ~31 доба. Запис, де від злучки до окролу
+// більше за це число діб, вважається помилковим (наприклад, у окролу немає
+// власної дати повторної злучки) і в облік вагітних не потрапляє.
+export const GESTATION_DAYS = 31;
+export const MAX_GESTATION_DAYS = 40;
 
 // Конверсію показуємо, лише якщо зважування покривають хоча б таку частку
 // голово-діб заміса (інакше цифра була б випадковою).
@@ -53,6 +60,11 @@ export interface FeedCycle {
   // З них дорослі і молодняк у маточнику (для відгодівлі avgKits = null)
   avgAdults: number | null;
   avgKits: number | null;
+  // Лише племінне: скільки з дорослих у середньому були вагітні і годуючі.
+  // Можуть перетинатися (крільчиха буває вагітна й годуюча одночасно),
+  // тому разом із рештою не обов'язково дають число дорослих.
+  avgPregnant: number | null;
+  avgNursing: number | null;
   kgPerHead: number | null;
   gPerHeadDay: number | null;
   // Сума "голово-діб" (голови × доби), потрібна для зваженого середнього
@@ -62,7 +74,8 @@ export interface FeedCycle {
   reliable: boolean;
   // Зміна грамів на голову за добу відносно попереднього надійного циклу, %
   deltaPct: number | null;
-  // Лише відгодівля: приріст за зваженими клітками, кг; null, якщо немає
+  // Приріст за зваженими тваринами (клітки відгодівлі або племінні), кг;
+  // null, якщо немає
   gainKg: number | null;
   // Частка голово-діб заміса, покрита зважуваннями, 0..100
   coveragePct: number | null;
@@ -80,7 +93,7 @@ export interface FeedCyclesResult {
   // Середнє г на голову за добу по надійних циклах (зважене по голово-днях)
   avgGPerHeadDay: number | null;
   reliableCount: number;
-  // Середня конверсія по циклах, де її вдалося порахувати (лише відгодівля)
+  // Середня конверсія за вагою по циклах, де її вдалося порахувати
   avgFcr: number | null;
   // Середнє кг корму на відлучене кроленя по надійних замісах (лише племінне)
   avgKgPerWeaned: number | null;
@@ -153,6 +166,77 @@ function weanedBetween(litters: LitterRaw[], from: string, to: string): number {
   return total;
 }
 
+// Вагітні й годуючі крільчихи (кожна крільчиха = 1 голова).
+// Вагітність: від дати злучки до дня перед окролом. Для окролів із датою
+// народження дата злучки береться з самого окролу (повторна злучка) або зі
+// злучки. Якщо окролу ще немає, а злучка не в архіві й не позначена невдалою,
+// вагітність рахується до очікуваного окролу, але не довше за сьогодні.
+// Годування: від окролу до дня перед відлученням (або не довше KIT_MAX_NEST_DAYS).
+function doeStateIntervals(
+  litters: LitterRaw[],
+  matings: MatingRaw[],
+  today: string,
+): { pregnant: Interval[]; nursing: Interval[] } {
+  const pregnant: Interval[] = [];
+  const nursing: Interval[] = [];
+
+  const littersByMating = new Map<string, LitterRaw[]>();
+  for (const l of litters) {
+    if (!l.mating_id) continue;
+    littersByMating.set(l.mating_id, [
+      ...(littersByMating.get(l.mating_id) ?? []),
+      l,
+    ]);
+  }
+
+  // Вагітність, що ще триває: від злучки до очікуваного окролу (не пізніше сьогодні)
+  const addPending = (start: string, expected: string | null | undefined) => {
+    const s = start.slice(0, 10);
+    const expectedBirth = expected
+      ? expected.slice(0, 10)
+      : addDays(s, GESTATION_DAYS);
+    const e = minStr(today, addDays(expectedBirth, -1));
+    if (s <= e) pregnant.push({ s, e, n: 1 });
+  };
+
+  for (const m of matings) {
+    const own = littersByMating.get(m.id) ?? [];
+
+    // Злучка без жодного окролу ще очікує результату
+    if (own.length === 0 && m.mating_date && !m.is_archived) {
+      addPending(m.mating_date, m.expected_birth);
+    }
+
+    for (const l of own) {
+      if (l.birth_date) {
+        const birth = l.birth_date.slice(0, 10);
+        const matingDate = (l.litter_mating_date ?? m.mating_date)?.slice(
+          0,
+          10,
+        );
+        if (matingDate) {
+          const gap = daysBetween(matingDate, birth);
+          if (gap > 0 && gap <= MAX_GESTATION_DAYS) {
+            pregnant.push({ s: matingDate, e: addDays(birth, -1), n: 1 });
+          }
+        }
+        // Годує, поки живий приплід у маточнику
+        if ((Number(l.alive) || 0) > 0) {
+          const e = l.weaned_date
+            ? addDays(l.weaned_date.slice(0, 10), -1)
+            : minStr(today, addDays(birth, KIT_MAX_NEST_DAYS));
+          if (birth <= e) nursing.push({ s: birth, e, n: 1 });
+        }
+      } else if (!l.failure_type && l.litter_mating_date && !m.is_archived) {
+        // Повторна злучка після попереднього окролу, результату ще немає
+        addPending(l.litter_mating_date, l.litter_expected_birth);
+      }
+    }
+  }
+
+  return { pregnant, nursing };
+}
+
 // ---- Конверсія корму (відгодівля) ----
 
 interface WeighPoint {
@@ -166,19 +250,31 @@ function batchKey(f: FatteningRaw): string | null {
   return f.birth_date ? `${f.cage_number}|${f.birth_date}` : null;
 }
 
-// Крива середньої ваги однієї голови для кожної партії
-function buildWeightCurves(raw: FeedRawData): Map<string, WeighPoint[]> {
+// Крива ваги: для відгодівлі це середня вага однієї голови партії, для
+// племінного вага окремого кролика реєстру (за rabbit_id).
+function buildWeightCurves(
+  raw: FeedRawData,
+  mode: FeedMode,
+): Map<string, WeighPoint[]> {
   const idToKey = new Map<string, string>();
-  for (const f of raw.fattening) {
-    const key = batchKey(f);
-    if (f.id && key) idToKey.set(f.id, key);
+  if (mode === "fattening") {
+    for (const f of raw.fattening) {
+      const key = batchKey(f);
+      if (f.id && key) idToKey.set(f.id, key);
+    }
+  } else {
+    for (const r of raw.rabbits) {
+      if (r.id) idToKey.set(r.id, r.id);
+    }
   }
 
   // key -> date -> список ваг (щоб усереднити, якщо за день кілька записів)
   const grouped = new Map<string, Map<string, number[]>>();
   for (const w of raw.weighings) {
-    if (w.weighing_type !== "fattening" || !w.fattening_id) continue;
-    const key = idToKey.get(w.fattening_id);
+    if (w.weighing_type !== mode) continue;
+    const ownerId = mode === "fattening" ? w.fattening_id : w.rabbit_id;
+    if (!ownerId) continue;
+    const key = idToKey.get(ownerId);
     const g = Number(w.weight_g);
     if (!key || !Number.isFinite(g) || g <= 0) continue;
     const date = w.weighing_date.slice(0, 10);
@@ -253,14 +349,26 @@ export function computeFeedCycles(
   const kitInts =
     mode === "breeding" ? kitIntervals(raw.litters ?? [], today) : [];
 
-  // Дані для конверсії (тільки відгодівля)
-  const curves = mode === "fattening" ? buildWeightCurves(raw) : null;
+  // Вагітні й годуючі (тільки племінне)
+  const doeStates =
+    mode === "breeding"
+      ? doeStateIntervals(raw.litters ?? [], raw.matings ?? [], today)
+      : null;
+
+  // Дані для конверсії за вагою: відгодівля (партії клітки) і племінне
+  // (окремі кролики). Індекси збігаються з mainIntervals.
+  const curves = buildWeightCurves(raw, mode);
   const rowsByKey = new Map<string, number[]>();
   if (mode === "fattening") {
     raw.fattening.forEach((f, idx) => {
       const key = batchKey(f);
       if (!key) return;
       rowsByKey.set(key, [...(rowsByKey.get(key) ?? []), idx]);
+    });
+  } else {
+    raw.rabbits.forEach((r, idx) => {
+      if (!r.id) return;
+      rowsByKey.set(r.id, [idx]);
     });
   }
 
@@ -303,6 +411,12 @@ export function computeFeedCycles(
     const kitHeadDays = headDaysBetween(kitInts, start, lastDay);
     const headDays = adultHeadDays + kitHeadDays;
     const avgHeads = headDays > 0 ? headDays / days : null;
+    const pregnantHeadDays = doeStates
+      ? headDaysBetween(doeStates.pregnant, start, lastDay)
+      : 0;
+    const nursingHeadDays = doeStates
+      ? headDaysBetween(doeStates.nursing, start, lastDay)
+      : 0;
     const gPerHeadDay = headDays > 0 ? (kg * 1000) / headDays : null;
 
     const reliable =
@@ -324,7 +438,7 @@ export function computeFeedCycles(
     let gainKg: number | null = null;
     let coveragePct: number | null = null;
     let fcr: number | null = null;
-    if (curves && !ongoing && headDays > 0) {
+    if (!ongoing && headDays > 0) {
       const g = gainBetween(curves, rowsByKey, mainIntervals, start, lastDay);
       const share = g.coveredHeadDays / headDays;
       coveragePct = share * 100;
@@ -362,6 +476,8 @@ export function computeFeedCycles(
       avgHeads,
       avgAdults: headDays > 0 ? adultHeadDays / days : null,
       avgKits: mode === "breeding" && headDays > 0 ? kitHeadDays / days : null,
+      avgPregnant: doeStates ? pregnantHeadDays / days : null,
+      avgNursing: doeStates ? nursingHeadDays / days : null,
       kgPerHead: avgHeads !== null ? kg / avgHeads : null,
       // Для триваючого циклу грами на голову не показуємо: корм ще не з'їдено
       // повністю, цифра вийшла б заниженою.
