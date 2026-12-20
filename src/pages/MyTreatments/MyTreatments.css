@@ -129,6 +129,8 @@
     border: 1.5px solid var(--green-accent);
     border-radius: 10px;
     padding: 0.75rem 0.9rem;
+    min-width: 0;
+    /* Додано: щоб довгий номер клітки не розтягував колонку сітки */
 }
 
 .mytreat-today-cage {
@@ -140,6 +142,10 @@
     border-radius: 6px;
     padding: 0.15rem 0.55rem;
     margin-bottom: 0.4rem;
+    /* Додано: перенесення довгих списків кліток без пробілів у межах картки */
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
 }
 
 .mytreat-today-drug {
@@ -351,6 +357,8 @@
     padding: 0.9rem 1rem;
     position: relative;
     transition: box-shadow 0.2s;
+    min-width: 0;
+    /* Додано: щоб довгий номер клітки не розтягував колонку сітки */
 }
 
 .mytreat-card:hover {
@@ -387,6 +395,10 @@
     color: #fff;
     border-radius: 6px;
     padding: 0.15rem 0.5rem;
+    /* Додано: перенесення довгих списків кліток без пробілів у межах картки */
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
 }
 
 .badge {
@@ -652,4 +664,235 @@
 
 .mytreat-season-toggle:hover {
     opacity: 0.9;
+}
+
+/* ==========================================================================
+   Додано: повторення лікування, кнопка "Дав", історія прийомів.
+   Нічого існуючого вище не змінено.
+   ========================================================================== */
+
+/* ── Перемикач (повзунок) ── */
+.mytreat-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+}
+
+/* Справжній чекбокс ховаємо візуально, але він лишається доступним з клавіатури */
+.mytreat-switch input[type="checkbox"],
+.mytreat-form-grid .mytreat-switch input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
+.mytreat-switch-track {
+    position: relative;
+    flex: 0 0 auto;
+    width: 46px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--gray-light, #d3d1c7);
+    border: 1.5px solid var(--gray, #888780);
+    box-sizing: border-box;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.mytreat-switch-track::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s;
+}
+
+.mytreat-switch input:checked+.mytreat-switch-track {
+    background: var(--green-accent);
+    border-color: var(--green-accent);
+}
+
+.mytreat-switch input:checked+.mytreat-switch-track::after {
+    transform: translateX(20px);
+}
+
+.mytreat-switch input:focus-visible+.mytreat-switch-track {
+    outline: 2px solid var(--green-dark);
+    outline-offset: 2px;
+}
+
+.mytreat-switch input:disabled+.mytreat-switch-track {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.mytreat-switch-text {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--green-dark);
+}
+
+/* Замінено: .mytreat-switch-card мав лише margin-top: 0.7rem, тому повзунок
+   і напис на картці були завеликі для десктопу. Зменшено розміри лише для картки. */
+.mytreat-switch-card {
+    margin-top: 0.65rem;
+    gap: 0.45rem;
+}
+
+.mytreat-switch-card .mytreat-switch-track {
+    width: 34px;
+    height: 20px;
+}
+
+.mytreat-switch-card .mytreat-switch-track::after {
+    width: 13px;
+    height: 13px;
+}
+
+.mytreat-switch-card input:checked + .mytreat-switch-track::after {
+    transform: translateX(14px);
+}
+
+.mytreat-switch-card .mytreat-switch-text {
+    font-size: 0.76rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* ── Блок повтору у формі ── */
+.mytreat-repeat-box {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.8rem 0.9rem;
+    border: 1.5px dashed var(--green-accent);
+    border-radius: 10px;
+    background: var(--green-light);
+}
+
+.mytreat-repeat-hint {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--gray);
+}
+
+/* ── Кнопка "Дав" ── */
+.mytreat-given-btn {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 0.7rem;
+    padding: 0.55rem 1rem;
+    border-radius: 10px;
+    background: var(--green-dark);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.mytreat-given-btn:hover:not(:disabled) {
+    background: var(--green-mid);
+}
+
+.mytreat-given-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.mytreat-given-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ── Стан "сьогодні дано" ── */
+.mytreat-card.done {
+    border-color: var(--green-accent);
+    background: #f1f8e9;
+    opacity: 0.92;
+}
+
+.badge-done {
+    background: var(--green-mid);
+    color: #fff;
+}
+
+/* ── Темна тема ── */
+[data-theme="dark"] .mytreat-card.done {
+    background: var(--green-light);
+}
+
+[data-theme="dark"] .mytreat-repeat-box {
+    background: var(--green-light);
+    border-color: var(--green-mid);
+}
+
+[data-theme="dark"] .mytreat-switch-track {
+    background: #3a3a30;
+    border-color: #6b6b60;
+}
+
+[data-theme="dark"] .mytreat-switch input:checked+.mytreat-switch-track {
+    background: var(--green-accent);
+    border-color: var(--green-accent);
+}
+
+/* ── Адаптивність ── */
+@media (max-width: 960px) {
+    .mytreat-repeat-box {
+        padding: 0.7rem 0.8rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .mytreat-given-btn {
+        min-height: 48px;
+        font-size: 1.05rem;
+    }
+
+    .mytreat-switch-text {
+        font-size: 0.92rem;
+    }
+
+    /* Додано: трохи більший перемикач на картці для мобільних екранів */
+    .mytreat-switch-card .mytreat-switch-track {
+        width: 40px;
+        height: 22px;
+    }
+
+    .mytreat-switch-card .mytreat-switch-track::after {
+        width: 15px;
+        height: 15px;
+    }
+
+    .mytreat-switch-card input:checked + .mytreat-switch-track::after {
+        transform: translateX(18px);
+    }
+
+    .mytreat-switch-card .mytreat-switch-text {
+        font-size: 0.86rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .mytreat-repeat-box {
+        padding: 0.6rem 0.65rem;
+    }
+
+    .mytreat-switch {
+        align-items: flex-start;
+    }
 }

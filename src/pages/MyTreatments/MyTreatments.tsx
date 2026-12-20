@@ -3,6 +3,12 @@ import { useNavigate } from "react-router-dom";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "../../lib/supabase";
 import { todayKyiv, addDaysISO } from "../../utils/kyivDate";
+// Додано: логіка повторення лікування (вмикає господар) та підписи
+import {
+  nextRepeatDate,
+  resumeRepeatDate,
+  repeatLabel,
+} from "../../utils/treatmentRepeat";
 import "./MyTreatments.css";
 
 interface Props {
@@ -20,6 +26,24 @@ interface TreatmentRecord {
   date: string;
   next_date: string | null;
   notes: string | null;
+  // Додано: повторення, яке вмикає господар (за замовчуванням вимкнене)
+  repeat_enabled: boolean;
+  repeat_every_days: number | null;
+  repeat_until: string | null;
+}
+
+// Додано: фактичний прийом ("Дав"), таблиця treatment_doses
+interface DoseRecord {
+  id: string;
+  treatment_id: string;
+  given_date: string;
+  planned_date: string | null;
+}
+
+// Повторення і кнопка "Дав" працюють лише для йоду (так просив господар).
+// Для запису йоду drug_key може бути "iodine" або власна назва з "йод".
+function isIodine(drugKey: string | null, drugName: string): boolean {
+  return drugKey === "iodine" || /йод/i.test(drugName || "");
 }
 
 // ─── Способи введення ───
@@ -318,6 +342,9 @@ const emptyForm = {
   date: "",
   next_date: "",
   notes: "",
+  // Додано: повтор вимкнений за замовчуванням, вмикає господар
+  repeat_enabled: false,
+  repeat_until: "",
 };
 
 // Змінено: сьогодні за Києвом і календарна арифметика через kyivDate
@@ -366,6 +393,9 @@ function daysBetween(fromISO: string, toISO: string): number {
 function getCourseInfo(
   r: TreatmentRecord,
 ): { day: number; total: number } | null {
+  // Додано: для повторюваного запису курс днів підряд не використовується
+  // (кожен прийом окремий, його відмічає господар кнопкою "Дав")
+  if (r.repeat_enabled) return null;
   const total = r.duration_days;
   if (!total || total < 2) return null;
   return { day: daysBetween(r.date, todayStr()) + 1, total };
@@ -411,7 +441,61 @@ export default function MyTreatments({ session }: Props) {
   const [editSaving, setEditSaving] = useState(false);
   const [editError, setEditError] = useState("");
   const [showSeasonInfo, setShowSeasonInfo] = useState(false);
+  // Додано: журнал прийомів і запис, з яким зараз іде дія ("Дав" тощо)
+  const [doses, setDoses] = useState<DoseRecord[]>([]);
+  const [busyId, setBusyId] = useState<string | null>(null);
   const navigate = useNavigate();
+
+  // Додано: перемикач повтору у формі додавання
+  function handleRepeatToggle(on: boolean) {
+    const updated = { ...form, repeat_enabled: on };
+    if (on) {
+      // Інтервал за замовчуванням: раз на тиждень
+      if (!updated.course_days) updated.course_days = "7";
+      // Для повторюваного запису курс днів підряд не використовується
+      updated.duration_days = "1";
+      const days = parseInt(updated.course_days, 10);
+      if (updated.date && days > 0) {
+        updated.next_date = addDays(updated.date, days);
+      }
+    } else {
+      updated.repeat_until = "";
+    }
+    setForm(updated);
+  }
+
+  // Додано: перемикач повтору в вікні редагування
+  function handleEditRepeatToggle(on: boolean) {
+    if (!editRecord) return;
+    const updated: TreatmentRecord = { ...editRecord, repeat_enabled: on };
+    if (on) {
+      if (!updated.course_days) updated.course_days = 7;
+      updated.duration_days = 1;
+      // Якщо наступної дати немає або вона вже минула, рахуємо від останнього
+      // відміченого прийому (або від дати запису), не раніше сьогодні
+      if (!updated.next_date || updated.next_date < todayStr()) {
+        const last = lastGivenDate(updated.id) ?? updated.date;
+        updated.next_date = resumeRepeatDate(
+          last,
+          updated.course_days,
+          todayStr(),
+          updated.repeat_until || null,
+        );
+      }
+    } else {
+      updated.repeat_until = null;
+    }
+    setEditRecord(updated);
+  }
+
+  // Додано: остання відмічена дата прийому для запису
+  function lastGivenDate(treatmentId: string): string | null {
+    const dates = doses
+      .filter((d) => String(d.treatment_id) === String(treatmentId))
+      .map((d) => d.given_date.slice(0, 10))
+      .sort();
+    return dates.length ? dates[dates.length - 1] : null;
+  }
 
   function openEdit(r: TreatmentRecord) {
     setEditRecord({ ...r });
@@ -429,13 +513,35 @@ export default function MyTreatments({ session }: Props) {
         field === "course_days" ? (value ? parseInt(value, 10) : null) : value,
     };
     if (updated.date && updated.course_days && updated.course_days > 0) {
-      updated.next_date = addDays(updated.date, updated.course_days);
+      // Змінено: для повторюваного запису, коли міняється інтервал, рахуємо від
+      // останнього відміченого прийому (а не від першої дати запису), щоб
+      // наступна дата не потрапила в минуле.
+      // Було (лишається для всіх інших випадків):
+      // updated.next_date = addDays(updated.date, updated.course_days);
+      if (updated.repeat_enabled && field === "course_days") {
+        updated.next_date = resumeRepeatDate(
+          lastGivenDate(updated.id) ?? updated.date,
+          updated.course_days,
+          todayStr(),
+          updated.repeat_until || null,
+        );
+      } else {
+        updated.next_date = addDays(updated.date, updated.course_days);
+      }
     }
     setEditRecord(updated);
   }
 
   async function handleSaveEdit() {
     if (!editRecord) return;
+    // Додано: для повтору потрібен інтервал у днях
+    if (
+      editRecord.repeat_enabled &&
+      !(editRecord.course_days && editRecord.course_days > 0)
+    ) {
+      setEditError("Вкажіть, через скільки днів повторювати");
+      return;
+    }
     setEditSaving(true);
     setEditError("");
     const { error: dbErr } = await supabase
@@ -450,6 +556,14 @@ export default function MyTreatments({ session }: Props) {
         date: editRecord.date,
         next_date: editRecord.next_date || null,
         notes: editRecord.notes || null,
+        // Додано: налаштування повтору (інтервал = "Через скільки днів повтор")
+        repeat_enabled: editRecord.repeat_enabled,
+        repeat_every_days: editRecord.repeat_enabled
+          ? editRecord.course_days
+          : null,
+        repeat_until: editRecord.repeat_enabled
+          ? editRecord.repeat_until || null
+          : null,
       })
       .eq("id", editRecord.id);
     if (dbErr) {
@@ -487,6 +601,30 @@ export default function MyTreatments({ session }: Props) {
           setLoading(false);
         },
       );
+    // Додано: журнал прийомів ("Дав"). Помилка тут не ховає самі записи
+    supabase
+      .from("treatment_doses")
+      .select("id, treatment_id, given_date, planned_date")
+      .eq("user_id", session.user.id)
+      .order("given_date", { ascending: false })
+      .then(
+        ({ data, error }) => {
+          if (error) {
+            console.error("Не вдалося завантажити історію прийомів:", error);
+            setPageError(
+              "Не вдалося завантажити історію прийомів. Оновіть сторінку",
+            );
+          } else {
+            setDoses(data || []);
+          }
+        },
+        (err) => {
+          console.error("Не вдалося завантажити історію прийомів:", err);
+          setPageError(
+            "Не вдалося завантажити історію прийомів. Оновіть сторінку",
+          );
+        },
+      );
   }, [session.user.id]);
 
   useEffect(() => {
@@ -519,7 +657,13 @@ export default function MyTreatments({ session }: Props) {
         key === "custom" || drug.interval_days === 0
           ? ""
           : String(drug.interval_days),
-      duration_days: key === "custom" ? "" : String(drug.course_days),
+      // Змінено: при ввімкненому повторі курс днів підряд лишається 1.
+      // Було: duration_days: key === "custom" ? "" : String(drug.course_days),
+      duration_days: form.repeat_enabled
+        ? "1"
+        : key === "custom"
+          ? ""
+          : String(drug.course_days),
       next_date: "",
     };
     if (updated.date && key !== "custom" && drug.interval_days > 0) {
@@ -548,6 +692,12 @@ export default function MyTreatments({ session }: Props) {
       next_date: form.next_date || null,
       notes: form.notes || null,
       user_id: session.user.id,
+      // Додано: повтор лише для йоду (інтервал = "Через скільки днів повтор")
+      repeat_enabled: form.repeat_enabled,
+      repeat_every_days: form.repeat_enabled
+        ? parseInt(form.course_days, 10)
+        : null,
+      repeat_until: form.repeat_enabled ? form.repeat_until || null : null,
     });
     if (dbErr) {
       setError("Помилка збереження");
@@ -557,6 +707,123 @@ export default function MyTreatments({ session }: Props) {
       loadData();
     }
     setSaving(false);
+  }
+
+  // Додано: господар ставить відмітку "Дав".
+  // Записує факт прийому в журнал. Якщо це був запланований прийом
+  // (next_date сьогодні або раніше), то при ввімкненому повторі наступна дата
+  // призначається автоматично, а без повтору запис вважається виконаним.
+  async function handleGiven(r: TreatmentRecord) {
+    if (busyId) return;
+    setBusyId(r.id);
+    setPageError("");
+    const today = todayStr();
+    const slotDue = !!r.next_date && r.next_date.slice(0, 10) <= today;
+
+    const { error: doseErr } = await supabase.from("treatment_doses").insert({
+      treatment_id: r.id,
+      user_id: session.user.id,
+      given_date: today,
+      planned_date: slotDue ? r.next_date : null,
+    });
+    // 23505: сьогодні вже відмічено (подвійне натискання). Це не помилка,
+    // але наступну дату все одно доводимо до кінця
+    if (doseErr && doseErr.code !== "23505") {
+      console.error("Не вдалося зберегти відмітку прийому:", doseErr);
+      setPageError("Не вдалося зберегти відмітку. Спробуйте ще раз");
+      setBusyId(null);
+      return;
+    }
+
+    if (slotDue && r.next_date) {
+      const every = r.repeat_enabled
+        ? (r.repeat_every_days ?? r.course_days)
+        : null;
+      const newNext = every
+        ? nextRepeatDate(r.next_date, today, every, r.repeat_until)
+        : null;
+      const { error: updErr } = await supabase
+        .from("treatments")
+        .update({ next_date: newNext })
+        .eq("id", r.id);
+      if (updErr) {
+        console.error("Не вдалося оновити наступну дату:", updErr);
+        setPageError(
+          "Відмітку збережено, але наступну дату оновити не вдалося",
+        );
+      }
+    }
+    setBusyId(null);
+    loadData();
+  }
+
+  // Додано: швидкий перемикач повтору прямо на картці
+  async function handleToggleRepeat(r: TreatmentRecord, on: boolean) {
+    if (busyId) return;
+    setPageError("");
+    if (!on) {
+      setBusyId(r.id);
+      const { error: updErr } = await supabase
+        .from("treatments")
+        .update({ repeat_enabled: false })
+        .eq("id", r.id);
+      if (updErr) {
+        console.error("Не вдалося вимкнути повтор:", updErr);
+        setPageError("Не вдалося вимкнути повтор. Спробуйте ще раз");
+      }
+      setBusyId(null);
+      loadData();
+      return;
+    }
+    const every = r.repeat_every_days ?? r.course_days;
+    if (!every || every < 1) {
+      // Інтервал невідомий: просимо вказати його у вікні редагування
+      openEdit({
+        ...r,
+        repeat_enabled: true,
+        course_days: 7,
+        duration_days: 1,
+        next_date: resumeRepeatDate(
+          lastGivenDate(r.id) ?? r.date,
+          7,
+          todayStr(),
+          r.repeat_until,
+        ),
+      });
+      return;
+    }
+    const today = todayStr();
+    const keepNext = r.next_date && r.next_date.slice(0, 10) >= today;
+    const next = keepNext
+      ? r.next_date
+      : resumeRepeatDate(
+          lastGivenDate(r.id) ?? r.date,
+          every,
+          today,
+          r.repeat_until,
+        );
+    if (!next) {
+      // Дата "повторювати до" вже минула
+      setPageError(
+        "Дата «Повторювати до» вже минула. Змініть її в редагуванні запису",
+      );
+      return;
+    }
+    setBusyId(r.id);
+    const { error: updErr } = await supabase
+      .from("treatments")
+      .update({
+        repeat_enabled: true,
+        repeat_every_days: every,
+        next_date: next,
+      })
+      .eq("id", r.id);
+    if (updErr) {
+      console.error("Не вдалося увімкнути повтор:", updErr);
+      setPageError("Не вдалося увімкнути повтор. Спробуйте ще раз");
+    }
+    setBusyId(null);
+    loadData();
   }
 
   async function handleDelete(id: string) {
@@ -575,11 +842,28 @@ export default function MyTreatments({ session }: Props) {
     loadData();
   }
 
-  // Записи на сьогодні
-  const todayRecords = records.filter((r) => isDueToday(r));
-  const overdueRecords = records.filter(
-    (r) => isOverdue(r.next_date) && !isDueToday(r),
+  // Додано: які записи вже відмічені "Дав" сьогодні та історія по кожному
+  const today = todayStr();
+  const givenTodayIds = new Set(
+    doses
+      .filter((d) => d.given_date.slice(0, 10) === today)
+      .map((d) => String(d.treatment_id)),
   );
+  const isGivenToday = (r: TreatmentRecord) => givenTodayIds.has(String(r.id));
+  // "Потрібно дати" не показуємо, якщо сьогодні вже відмічено "Дав"
+  const isNeededNow = (r: TreatmentRecord) => isDueToday(r) && !isGivenToday(r);
+  // Прострочено: дата минула, а сьогодні ще не відмічено
+  const isLateNow = (r: TreatmentRecord) =>
+    isOverdue(r.next_date) && !isDueToday(r) && !isGivenToday(r);
+
+  // Записи на сьогодні
+  // Змінено: враховуємо відмітку "Дав".
+  // Було: const todayRecords = records.filter((r) => isDueToday(r));
+  //       const overdueRecords = records.filter(
+  //         (r) => isOverdue(r.next_date) && !isDueToday(r),
+  //       );
+  const todayRecords = records.filter(isNeededNow);
+  const overdueRecords = records.filter(isLateNow);
 
   const isCustom = form.drug_key === "custom";
   const selectedDrug =
@@ -643,6 +927,17 @@ export default function MyTreatments({ session }: Props) {
                     </p>
                   )}
                   {r.notes && <p className="mytreat-today-notes">{r.notes}</p>}
+                  {/* Додано: господар сам відмічає, що дав препарат */}
+                  {isIodine(r.drug_key, r.drug_name) && (
+                    <button
+                      type="button"
+                      className="mytreat-given-btn"
+                      onClick={() => handleGiven(r)}
+                      disabled={busyId === r.id}
+                    >
+                      Дав
+                    </button>
+                  )}
                 </div>
               );
             })}
@@ -667,6 +962,17 @@ export default function MyTreatments({ session }: Props) {
                   Мало бути:{" "}
                   {new Date(r.next_date!).toLocaleDateString("uk-UA")}
                 </p>
+                {/* Додано: відмітити прийом із запізненням (запишеться сьогодні) */}
+                {isIodine(r.drug_key, r.drug_name) && (
+                  <button
+                    type="button"
+                    className="mytreat-given-btn"
+                    onClick={() => handleGiven(r)}
+                    disabled={busyId === r.id}
+                  >
+                    Дав
+                  </button>
+                )}
               </div>
             ))}
           </div>
@@ -744,6 +1050,49 @@ export default function MyTreatments({ session }: Props) {
               </select>
             </div>
 
+            {/* Додано: повторення вмикає господар сам (за замовчуванням вимкнено) */}
+            {isIodine(form.drug_key, form.drug_name) && (
+              <div className="mytreat-repeat-box">
+                <label className="mytreat-switch" htmlFor="mytreat-repeat">
+                  <input
+                    id="mytreat-repeat"
+                    type="checkbox"
+                    role="switch"
+                    checked={form.repeat_enabled}
+                    onChange={(e) => handleRepeatToggle(e.target.checked)}
+                  />
+                  <span className="mytreat-switch-track" aria-hidden="true" />
+                  <span className="mytreat-switch-text">
+                    Повторювати автоматично
+                  </span>
+                </label>
+                {form.repeat_enabled && (
+                  <>
+                    <p className="mytreat-repeat-hint">
+                      Повтор:{" "}
+                      {repeatLabel(parseInt(form.course_days, 10) || null) ||
+                        "вкажіть інтервал нижче"}
+                      . Наступну дату буде призначено після того, як ви
+                      натиснете «Дав».
+                    </p>
+                    <div className="mytreat-field-wrap">
+                      <label htmlFor="mytreat-repeat-until">
+                        Повторювати до (необов&apos;язково)
+                      </label>
+                      <input
+                        id="mytreat-repeat-until"
+                        type="date"
+                        value={form.repeat_until}
+                        onChange={(e) =>
+                          setForm({ ...form, repeat_until: e.target.value })
+                        }
+                      />
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
+
             {/* Довідка по вибраному препарату */}
             {selectedDrug && (
               <div className="mytreat-drug-info">
@@ -808,6 +1157,8 @@ export default function MyTreatments({ session }: Props) {
                 min="1"
                 placeholder="Наприклад, 5"
                 value={form.duration_days}
+                // Додано: при повторі кожен прийом окремий, тому поле заблоковане
+                disabled={form.repeat_enabled}
                 onChange={(e) =>
                   setForm({ ...form, duration_days: e.target.value })
                 }
@@ -861,7 +1212,12 @@ export default function MyTreatments({ session }: Props) {
               !form.cage_number ||
               (!isCustom ? !form.drug_key : !form.drug_name) ||
               !form.route ||
-              !form.date
+              !form.date ||
+              // Додано: для повтору потрібен інтервал, а дата "до" не раніше дати запису
+              (form.repeat_enabled && !(parseInt(form.course_days, 10) > 0)) ||
+              (form.repeat_enabled &&
+                !!form.repeat_until &&
+                form.repeat_until < form.date)
             }
           >
             {saving ? "Збереження..." : "Зберегти"}
@@ -889,28 +1245,37 @@ export default function MyTreatments({ session }: Props) {
           <div className="mytreat-grid">
             {records.map((r) => {
               const info = r.drug_key ? DRUG_CATALOG[r.drug_key] : null;
+              const iodine = isIodine(r.drug_key, r.drug_name);
+              const given = isGivenToday(r);
               return (
                 <div
                   key={r.id}
                   className={`mytreat-card ${
-                    isDueToday(r)
-                      ? "today"
-                      : isOverdue(r.next_date)
-                        ? "overdue"
-                        : isSoon(r.next_date)
-                          ? "soon"
-                          : ""
+                    // Змінено: після "Дав" картка отримує стан "done".
+                    // Було: isDueToday(r) ? "today" : isOverdue(...) ...
+                    given
+                      ? "done"
+                      : isDueToday(r)
+                        ? "today"
+                        : isOverdue(r.next_date)
+                          ? "overdue"
+                          : isSoon(r.next_date)
+                            ? "soon"
+                            : ""
                   }`}
                 >
                   <div className="mytreat-card-top">
                     <span className="mytreat-cage">Клітка {r.cage_number}</span>
-                    {isDueToday(r) && (
+                    {given && (
+                      <span className="badge badge-done">Сьогодні дано</span>
+                    )}
+                    {isNeededNow(r) && (
                       <span className="badge badge-today">Сьогодні</span>
                     )}
-                    {isOverdue(r.next_date) && !isDueToday(r) && (
+                    {isLateNow(r) && (
                       <span className="badge badge-overdue">Прострочено</span>
                     )}
-                    {isSoon(r.next_date) && !isDueToday(r) && (
+                    {isSoon(r.next_date) && !isDueToday(r) && !given && (
                       <span className="badge badge-soon">Скоро</span>
                     )}
                   </div>
@@ -947,6 +1312,45 @@ export default function MyTreatments({ session }: Props) {
                     <p className="mytreat-dose-hint">&#128202; {info.dose}</p>
                   )}
                   {r.notes && <p className="mytreat-notes">{r.notes}</p>}
+
+                  {/* Додано: повторення вмикає/вимикає сам господар (лише йод) */}
+                  {iodine && (
+                    <label
+                      className="mytreat-switch mytreat-switch-card"
+                      htmlFor={`mytreat-repeat-${r.id}`}
+                    >
+                      <input
+                        id={`mytreat-repeat-${r.id}`}
+                        type="checkbox"
+                        role="switch"
+                        checked={r.repeat_enabled}
+                        disabled={busyId === r.id}
+                        onChange={(e) =>
+                          handleToggleRepeat(r, e.target.checked)
+                        }
+                      />
+                      <span
+                        className="mytreat-switch-track"
+                        aria-hidden="true"
+                      />
+                      <span className="mytreat-switch-text">
+                        {r.repeat_enabled
+                          ? `Повторюється ${repeatLabel(r.repeat_every_days ?? r.course_days)}`
+                          : "Повторювати"}
+                      </span>
+                    </label>
+                  )}
+
+                  {iodine && (isNeededNow(r) || isLateNow(r)) && (
+                    <button
+                      type="button"
+                      className="mytreat-given-btn"
+                      onClick={() => handleGiven(r)}
+                      disabled={busyId === r.id}
+                    >
+                      Дав
+                    </button>
+                  )}
                   <div className="mytreat-card-actions">
                     <button
                       className="mytreat-edit-btn"
@@ -1078,6 +1482,8 @@ export default function MyTreatments({ session }: Props) {
                   type="number"
                   min="1"
                   value={editRecord.duration_days ?? ""}
+                  // Додано: при повторі кожен прийом окремий, поле заблоковане
+                  disabled={editRecord.repeat_enabled}
                   onChange={(e) =>
                     setEditRecord({
                       ...editRecord,
@@ -1113,6 +1519,53 @@ export default function MyTreatments({ session }: Props) {
                   }
                 />
               </div>
+              {/* Додано: повторення вмикає господар сам */}
+              {isIodine(editRecord.drug_key, editRecord.drug_name) && (
+                <div className="mytreat-repeat-box">
+                  <label
+                    className="mytreat-switch"
+                    htmlFor="mytreat-edit-repeat"
+                  >
+                    <input
+                      id="mytreat-edit-repeat"
+                      type="checkbox"
+                      role="switch"
+                      checked={editRecord.repeat_enabled}
+                      onChange={(e) => handleEditRepeatToggle(e.target.checked)}
+                    />
+                    <span className="mytreat-switch-track" aria-hidden="true" />
+                    <span className="mytreat-switch-text">
+                      Повторювати автоматично
+                    </span>
+                  </label>
+                  {editRecord.repeat_enabled && (
+                    <>
+                      <p className="mytreat-repeat-hint">
+                        Повтор:{" "}
+                        {repeatLabel(editRecord.course_days) ||
+                          "вкажіть інтервал"}
+                        . Наступну дату буде призначено після «Дав».
+                      </p>
+                      <div className="mytreat-field-wrap">
+                        <label htmlFor="mytreat-edit-repeat-until">
+                          Повторювати до (необов&apos;язково)
+                        </label>
+                        <input
+                          id="mytreat-edit-repeat-until"
+                          type="date"
+                          value={editRecord.repeat_until ?? ""}
+                          onChange={(e) =>
+                            setEditRecord({
+                              ...editRecord,
+                              repeat_until: e.target.value || null,
+                            })
+                          }
+                        />
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}
               <input
                 id="mytreat-edit-notes"
                 placeholder="Нотатки"
