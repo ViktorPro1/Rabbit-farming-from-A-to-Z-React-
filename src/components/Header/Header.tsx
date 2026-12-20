@@ -11,8 +11,8 @@ import { useAvatarUrl } from "../../hooks/useAvatarUrl";
 // Додано: лічильник нових повідомлень чату й червоний кружечок
 import { useChatUnread } from "../../hooks/useChatUnread";
 import ChatUnreadBadge from "../ChatUnreadBadge/ChatUnreadBadge";
-// Додано: вікно налаштувань кабінету відкривається з аватарки
-import SettingsModal from "../SettingsModal/SettingsModal";
+// Видалено: спливаюче вікно кабінету замінено сторінкою /cabinet.
+// Було: import SettingsModal from "../SettingsModal/SettingsModal";
 import {
   Users,
   Bell,
@@ -67,8 +67,8 @@ const Header = ({ session }: Props) => {
   const [openGroup, setOpenGroup] = useState<"profile" | "about" | null>(null);
   const toggleGroup = (g: "profile" | "about") =>
     setOpenGroup((prev) => (prev === g ? null : g));
-  // Додано: вікно налаштувань (фото, ім'я, push)
-  const [showSettings, setShowSettings] = useState(false);
+  // Видалено: стан спливаючого вікна налаштувань (тепер сторінка /cabinet).
+  // Було: const [showSettings, setShowSettings] = useState(false);
   const [unreadCount, setUnreadCount] = useState(() => {
     const lastSeenId =
       Number(localStorage.getItem("changelog_last_seen_id")) || 0;
@@ -185,8 +185,8 @@ const Header = ({ session }: Props) => {
     } finally {
       setShowUserMenu(false);
       setMenuOpen(false);
-      // Додано (крок 2): щоб вікно не відкрилось саме після нового входу
-      setShowSettings(false);
+      // Видалено: скидання вікна налаштувань (вікна більше немає).
+      // Було: setShowSettings(false);
     }
   }
 
@@ -390,17 +390,14 @@ const Header = ({ session }: Props) => {
                 <div className="header-user-dropdown">
                   {/* Додано: налаштування кабінету перенесено з
                       сторінки реєстру сюди */}
-                  <button
-                    className="header-user-dropdown-item"
-                    onClick={() => {
-                      setShowUserMenu(false);
-                      setShowSettings(true);
-                    }}
-                  >
+                  {/* Змінено: було кнопка, що відкривала спливаюче вікно
+                      (setShowSettings(true)). Тепер веде на сторінку /cabinet.
+                      Вікно SettingsModal поки лишається в коді до остаточної
+                      перевірки нової сторінки. */}
+                  <NavLink to="/cabinet" onClick={() => setShowUserMenu(false)}>
                     <Settings size={16} />
-                    {/* Змінено: було "Налаштування" */}
                     Кабінет
-                  </button>
+                  </NavLink>
                   {isAdmin && (
                     <NavLink to="/admin" onClick={() => setShowUserMenu(false)}>
                       <ShieldCheck size={16} />
@@ -567,16 +564,12 @@ const Header = ({ session }: Props) => {
                 inert={openGroup !== "profile"}
               >
                 <div className="drawer-group-inner">
-                  <button
-                    className="drawer-settings"
-                    onClick={() => {
-                      closeMenu();
-                      setShowSettings(true);
-                    }}
-                  >
+                  {/* Змінено: було кнопка .drawer-settings, що відкривала
+                      спливаюче вікно. Тепер веде на сторінку /cabinet. */}
+                  <NavLink to="/cabinet" onClick={closeMenu}>
                     <Settings size={18} />
                     Кабінет
-                  </button>
+                  </NavLink>
                   <NavLink to="/registry" onClick={closeMenu}>
                     <Rabbit size={18} />
                     Мої кролики
@@ -651,18 +644,16 @@ const Header = ({ session }: Props) => {
         </div>
       </nav>
 
-      {/* Додано: вікно налаштувань. Монтується лише коли відкрите,
-          щоб на кожній сторінці не робити зайвий запит посилання на аватар
-          (useAvatarUrl усередині вікна). Стан береться зі свіжої сесії при
-          кожному відкритті. key — на випадок входу іншого користувача. */}
-      {session && showSettings && (
-        <SettingsModal
-          key={session.user.id}
-          open={showSettings}
-          session={session}
-          onClose={() => setShowSettings(false)}
-        />
-      )}
+      {/* Видалено: спливаюче вікно SettingsModal (тепер сторінка /cabinet).
+          Було:
+          {session && showSettings && (
+            <SettingsModal
+              key={session.user.id}
+              open={showSettings}
+              session={session}
+              onClose={() => setShowSettings(false)}
+            />
+          )} */}
     </>
   );
 };

@@ -74,7 +74,35 @@ describe("Auth: вхід", () => {
     fillCredentials();
     submit("Увійти");
 
-    await waitFor(() => expect(navigateMock).toHaveBeenCalledWith("/calculator"));
+    await waitFor(() =>
+      expect(navigateMock).toHaveBeenCalledWith("/calculator"),
+    );
+  });
+
+  // Додано: перевірка маршруту за замовчуванням після входу
+  it("успішний вхід без returnTo переходить у /cabinet", async () => {
+    vi.mocked(supabase.auth.signInWithPassword).mockResolvedValue({
+      data: {},
+      error: null,
+    } as never);
+
+    renderAuth();
+    fillCredentials();
+    submit("Увійти");
+
+    await waitFor(() => expect(navigateMock).toHaveBeenCalledWith("/cabinet"));
+  });
+
+  it("кнопка «око» показує і знову ховає пароль", () => {
+    renderAuth();
+    const input = screen.getByPlaceholderText("Пароль");
+    expect(input).toHaveAttribute("type", "password");
+
+    fireEvent.click(screen.getByRole("button", { name: "Показати пароль" }));
+    expect(input).toHaveAttribute("type", "text");
+
+    fireEvent.click(screen.getByRole("button", { name: "Сховати пароль" }));
+    expect(input).toHaveAttribute("type", "password");
   });
 
   it("неправильний пароль показує помилку і знову вмикає кнопку", async () => {
@@ -87,7 +115,9 @@ describe("Auth: вхід", () => {
     fillCredentials();
     submit("Увійти");
 
-    expect(await screen.findByText("Невірний email або пароль")).toBeInTheDocument();
+    expect(
+      await screen.findByText("Невірний email або пароль"),
+    ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Увійти" })).toBeEnabled();
     expect(navigateMock).not.toHaveBeenCalled();
   });
@@ -134,7 +164,9 @@ describe("Auth: реєстрація", () => {
     fillCredentials();
     submit("Зареєструватись");
 
-    expect(await screen.findByText(/Такого інвайт коду не існує/)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/Такого інвайт коду не існує/),
+    ).toBeInTheDocument();
     expect(supabase.auth.signUp).not.toHaveBeenCalled();
   });
 
@@ -149,7 +181,9 @@ describe("Auth: реєстрація", () => {
     fillCredentials();
     submit("Зареєструватись");
 
-    expect(await screen.findByText("Цей інвайт код уже використаний")).toBeInTheDocument();
+    expect(
+      await screen.findByText("Цей інвайт код уже використаний"),
+    ).toBeInTheDocument();
     expect(supabase.auth.signUp).not.toHaveBeenCalled();
   });
 
@@ -175,6 +209,26 @@ describe("Auth: реєстрація", () => {
       password: "pass12345",
       options: { data: { invite_code: "GOOD1" } },
     });
+  });
+
+  // Додано: перевірка маршруту за замовчуванням після реєстрації
+  it("успішна реєстрація без returnTo переходить у /cabinet", async () => {
+    mockValidCode();
+    vi.mocked(supabase.auth.signUp).mockResolvedValue({
+      data: { user: { id: "user-1" } },
+      error: null,
+    } as never);
+    vi.mocked(supabase.auth.signInWithPassword).mockResolvedValue({
+      data: {},
+      error: null,
+    } as never);
+
+    renderAuth();
+    openRegisterTab("GOOD1");
+    fillCredentials("new@example.com", "pass12345");
+    submit("Зареєструватись");
+
+    await waitFor(() => expect(navigateMock).toHaveBeenCalledWith("/cabinet"));
   });
 
   it("клієнт більше не викликає mark_invite_code_used (це робить база)", async () => {
@@ -210,10 +264,14 @@ describe("Auth: реєстрація", () => {
     fillCredentials();
     submit("Зареєструватись");
 
-    expect(await screen.findByText(/інвайт код щойно використано/)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/інвайт код щойно використано/),
+    ).toBeInTheDocument();
     expect(supabase.auth.signInWithPassword).not.toHaveBeenCalled();
     expect(navigateMock).not.toHaveBeenCalled();
-    expect(screen.getByRole("button", { name: "Зареєструватись" })).toBeEnabled();
+    expect(
+      screen.getByRole("button", { name: "Зареєструватись" }),
+    ).toBeEnabled();
   });
 
   it("інша помилка signUp показується з текстом помилки", async () => {
@@ -245,7 +303,9 @@ describe("Auth: реєстрація", () => {
     fillCredentials();
     submit("Зареєструватись");
 
-    expect(await screen.findByText(/Не вдалося завершити реєстрацію/)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/Не вдалося завершити реєстрацію/),
+    ).toBeInTheDocument();
     expect(navigateMock).not.toHaveBeenCalled();
   });
 
@@ -265,7 +325,9 @@ describe("Auth: реєстрація", () => {
     fillCredentials();
     submit("Зареєструватись");
 
-    expect(await screen.findByText("Зареєстровано! Тепер увійдіть вручну.")).toBeInTheDocument();
+    expect(
+      await screen.findByText("Зареєстровано! Тепер увійдіть вручну."),
+    ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Увійти" })).toBeInTheDocument();
     expect(navigateMock).not.toHaveBeenCalled();
   });
@@ -278,7 +340,11 @@ describe("Auth: реєстрація", () => {
     fillCredentials();
     submit("Зареєструватись");
 
-    expect(await screen.findByText(/Не вдалося зареєструватись/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Зареєструватись" })).toBeEnabled();
+    expect(
+      await screen.findByText(/Не вдалося зареєструватись/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Зареєструватись" }),
+    ).toBeEnabled();
   });
 });

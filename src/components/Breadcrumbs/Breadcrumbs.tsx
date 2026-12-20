@@ -286,6 +286,7 @@ const ROUTE_LABELS: Record<string, string> = {
   "/feed-stock": "Запаси кормів",
   "/breeding-plan": "План підбору",
   "/numbering": "Нумерація",
+  "/cabinet": "Кабінет",
   "/chat": "Чат",
   "/backup": "Резервна копія",
   "/grain-calculator": "Калькулятор кормів",

@@ -578,8 +578,10 @@
     color: var(--amber-light);
 }
 
+/* Видалено: стилі .drawer-settings (кнопка «Кабінет» у мобільному меню
+   тепер звичайне посилання /cabinet, окремі стилі не потрібні). Було:
 /* Додано (крок 2): пункт "Налаштування" у мобільному меню — вигляд як у
-   посилань drawer-links */
+   посилань drawer-links * /
 .drawer-settings {
     background: none;
     border: none;
@@ -606,6 +608,8 @@
     flex-shrink: 0;
     stroke-width: 2;
 }
+
+*/
 
 .drawer-logout {
     background: none;
@@ -695,8 +699,8 @@
     border-left: 3px solid var(--green-accent);
 }
 
-.drawer-group-inner a,
-.drawer-group-inner .drawer-settings {
+/* Змінено: з селектора прибрано .drawer-settings (кнопки більше немає) */
+.drawer-group-inner a {
     font-size: 15px;
     padding: 12px 1.5rem 12px 2.25rem;
 }

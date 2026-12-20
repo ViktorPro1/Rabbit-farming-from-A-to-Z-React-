@@ -59,6 +59,8 @@ const NumberingPage = lazy(
 );
 const Chat = lazy(() => import("../../pages/Chat/Chat"));
 const Backup = lazy(() => import("../../pages/Backup/Backup"));
+// Додано: сторінка особистого кабінету (замість спливаючого вікна)
+const Cabinet = lazy(() => import("../../pages/Cabinet/Cabinet"));
 // Додано: сторінка встановлення нового пароля (посилання з листа відновлення)
 const ResetPassword = lazy(
   () => import("../../pages/ResetPassword/ResetPassword"),
@@ -87,6 +89,23 @@ function withCabinetBoundary(name: string, element: ReactNode) {
 }
 
 /**
+ * Додано: те саме, що withCabinetBoundary, але БЕЗ AccessGuard.
+ * Лише для сторінки /cabinet: користувач із простроченим доступом має
+ * бачити, що саме сталося з підпискою, а не порожній екран блокування.
+ * Дані обліку на цій сторінці при простроченні не показуються (див. Cabinet.tsx).
+ */
+function withCabinetBoundaryOpen(name: string, element: ReactNode) {
+  return (
+    <ErrorBoundary
+      boundaryName={name}
+      fallbackTitle={`Сталася помилка на сторінці «${name}». Спробуйте перезавантажити.`}
+    >
+      <RequireOnline>{element}</RequireOnline>
+    </ErrorBoundary>
+  );
+}
+
+/**
  * Особистий кабінет — усі маршрути потребують активної сесії.
  */
 export function getCabinetRoutes(session: Session | null) {
@@ -94,6 +113,17 @@ export function getCabinetRoutes(session: Session | null) {
     <>
       {/* Додано: не потребує сесії на вході, сесію створює посилання з листа */}
       <Route path="/reset-password" element={<ResetPassword />} />
+      {/* Додано: сторінка кабінету, відкривається з аватара в шапці */}
+      <Route
+        path="/cabinet"
+        element={
+          session ? (
+            withCabinetBoundaryOpen("Cabinet", <Cabinet session={session} />)
+          ) : (
+            <Auth />
+          )
+        }
+      />
       <Route
         path="/registry"
         element={
