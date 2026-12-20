@@ -162,3 +162,36 @@
 .auth-link:hover {
     color: var(--green-mid);
 }
+
+/* Додано: обгортка поля пароля і кнопка показу/приховування ("око") */
+.auth-password-wrap {
+    position: relative;
+    display: flex;
+}
+
+.auth-password-wrap input {
+    padding-right: 2.8rem;
+}
+
+.auth-eye {
+    position: absolute;
+    top: 50%;
+    right: 0.45rem;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: var(--gray);
+    background: none;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.auth-eye:hover {
+    color: var(--green-dark);
+    background: rgba(0, 0, 0, 0.05);
+}

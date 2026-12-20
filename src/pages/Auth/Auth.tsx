@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import { Link } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 import "./Auth.css";
 
 // Додано режим "forgot" — відновлення пароля. Раніше було лише "login" та
@@ -12,10 +13,14 @@ interface Props {
   returnTo?: string;
 }
 
-export default function Auth({ returnTo = "/registry" }: Props) {
+// Замінено: раніше returnTo за замовчуванням був "/registry" («Мої кролики»),
+// тепер після входу і реєстрації за замовчуванням відкривається особистий кабінет.
+export default function Auth({ returnTo = "/cabinet" }: Props) {
   const [mode, setMode] = useState<Mode>("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  // Додано: перемикання видимості пароля (кнопка "око")
+  const [showPassword, setShowPassword] = useState(false);
   const [inviteCode, setInviteCode] = useState("");
   const [error, setError] = useState("");
   // Додано: повідомлення про успіх (лист для відновлення надіслано)
@@ -67,6 +72,7 @@ export default function Auth({ returnTo = "/registry" }: Props) {
     setMode(next);
     setError("");
     setInfo("");
+    setShowPassword(false);
   }
 
   // Змінено: try/catch/finally — раніше виняток (напр. збій мережі) лишав
@@ -225,19 +231,29 @@ export default function Auth({ returnTo = "/registry" }: Props) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          {/* Змінено: у режимі "forgot" поле пароля не показується */}
+          {/* Змінено: у режимі "forgot" поле пароля не показується; додано кнопку "око" */}
           {mode !== "forgot" && (
-            <input
-              id="auth-password"
-              name="password"
-              type="password"
-              placeholder="Пароль"
-              autoComplete={
-                mode === "login" ? "current-password" : "new-password"
-              }
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
+            <div className="auth-password-wrap">
+              <input
+                id="auth-password"
+                name="password"
+                type={showPassword ? "text" : "password"}
+                placeholder="Пароль"
+                autoComplete={
+                  mode === "login" ? "current-password" : "new-password"
+                }
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <button
+                type="button"
+                className="auth-eye"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? "Сховати пароль" : "Показати пароль"}
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
           )}
 
           {mode === "register" && (
