@@ -11,7 +11,7 @@
 | Початок | нічого, один файл | 2148 |
 | 1 | типи, константи, довідка, експорт CSV | 1488 |
 | 2 | презентаційні компоненти (модалки, статистика, картка, навігація, зноска) | 967 |
-| 3а | `ArchiveModal`, `SettingsModal`, `NewRabbitForm` | 434 |
+| 3а | `ArchiveModal`, `SettingsModal`, `NewRabbitForm` (згодом `SettingsModal` перенесено на сторінку `/cabinet`) | 434 |
 | 3б | хуки `useRabbits`, `useArchiveRabbit`, `usePhotoViewer` | 179 |
 
 Головне правило: **поведінка не змінилась**. Це чисте перенесення коду.
@@ -44,7 +44,7 @@ src/pages/RabbitRegistry/
     StatsBar.tsx            картки зі статистикою
     RabbitCard.tsx          картка одного кролика
     NewRabbitForm.tsx       форма «Новий кролик»
-    SettingsModal.tsx       налаштування (ім'я, аватар, push)
+    (SettingsModal перенесено на сторінку /cabinet: src/pages/Cabinet)
     ArchiveModal.tsx        вікно «Причина архівування?»
     HelpModal.tsx           вікно «Як користуватись»
     QrModal.tsx             вікно з QR-кодами
@@ -72,9 +72,9 @@ src/pages/RabbitRegistry/
 | Змінити текст довідки «Як користуватись» | `helpItems.ts` |
 | Змінити, які дані потрапляють в експорт CSV | `exportAllCSV.ts` |
 | Кнопка експорту (стан «Формую файл...», повідомлення про помилку) | `RabbitRegistry.tsx` (`handleExportAll`) |
-| Не змінюється ім'я господарства | `components/SettingsModal.tsx` (`handleSaveDisplayName`) |
-| Проблеми з фото кабінету (аватар) | `components/SettingsModal.tsx` (`handleAvatarChange`, `handleAvatarDelete`) |
-| Push-сповіщення не вмикаються | `components/SettingsModal.tsx` (`handleTogglePush`) |
+| Не змінюється ім'я господарства | `src/pages/Cabinet/components/ProfileSection.tsx` (`handleSaveName`) |
+| Проблеми з фото кабінету (аватар) | `src/pages/Cabinet/components/ProfileSection.tsx` (`handleAvatarChange`, `handleAvatarDelete`) |
+| Push-сповіщення не вмикаються | `src/pages/Cabinet/components/PushSection.tsx` (`handleToggle`) |
 | QR-коди кліток, кнопка «Зберегти PNG» | `components/QrModal.tsx` |
 | Текст зноски про вік утримання | `components/BreedingAgeInfo.tsx` |
 | Додати нову картку статистики | `types.ts` (`Stats`), `hooks/useRabbits.ts` (підрахунок), `components/StatsBar.tsx` (картка) |
@@ -89,7 +89,7 @@ src/pages/RabbitRegistry/
 | Статистика: `litters`, `paddock_litters`, `paddock_females`, `fattening`, `quarantine` | `hooks/useRabbits.ts` |
 | Архівування (`update` у `rabbits`: `is_active`, `archive_reason`, `archive_date`) | `hooks/useArchiveRabbit.ts` |
 | Створення кролика (`insert`) і запис `photo_path` | `components/NewRabbitForm.tsx` |
-| Ім'я господарства та аватар (`supabase.auth.updateUser`) | `components/SettingsModal.tsx` |
+| Ім'я господарства та аватар (`supabase.auth.updateUser`) | `src/pages/Cabinet/components/ProfileSection.tsx` |
 | Усі таблиці для експорту CSV (18 запитів) | `exportAllCSV.ts` |
 
 ### Де які повідомлення про помилки
@@ -101,7 +101,8 @@ src/pages/RabbitRegistry/
 | «Не вдалося відкрити фото...» | `hooks/usePhotoViewer.ts` |
 | «Помилка збереження», «Оберіть файл із зображенням», «Фото завелике...» (форма) | `components/NewRabbitForm.tsx` |
 | «Кролика збережено, але фото завантажити не вдалося...» | `components/NewRabbitForm.tsx` (виводиться на сторінці через `photoError`) |
-| Помилки імені, аватара, push | `components/SettingsModal.tsx` |
+| Помилки імені, аватара | `src/pages/Cabinet/components/ProfileSection.tsx` |
+| Помилки push-сповіщень | `src/pages/Cabinet/components/PushSection.tsx` |
 | «Не вдалося сформувати експорт...» | `RabbitRegistry.tsx` |
 
 ### Де які стилі
@@ -114,7 +115,7 @@ src/pages/RabbitRegistry/
 | `.registry-stat*` | `StatsBar` |
 | `.rabbit-*` | `RabbitCard` |
 | `.registry-form*` | `NewRabbitForm` |
-| `.settings-*` | `SettingsModal` |
+| `.settings-hint` | `NewRabbitForm` (решту `.settings-*` видалено разом зі спливаючим вікном; стилі кабінету — `.cabinet-*` у `src/pages/Cabinet/Cabinet.css`) |
 | `.archive-reason-*`, `.confirm-*` | `ArchiveModal` |
 | `.help-*` | `HelpModal`; також спільна основа для всіх вікон (`.help-overlay`, `.help-modal`, `.help-close`) |
 | `.qr-*` | `QrModal` |
@@ -130,7 +131,7 @@ src/pages/RabbitRegistry/
 ### `RabbitRegistry.tsx`
 Збирає сторінку з частин. Тримає лише те, що потрібно кільком частинам одночасно:
 
-- прапорці відкриття вікон: `showForm`, `showHelp`, `showQrModal`, `showSettings`;
+- прапорці відкриття вікон: `showForm`, `showHelp`, `showQrModal`;
 - стан кнопки експорту: `exportingAll`, `exportError` і функцію `handleExportAll`;
 - виклики трьох хуків і розмітку (шапка, порожній стан, сітка карток).
 
@@ -162,7 +163,7 @@ src/pages/RabbitRegistry/
 | `StatsBar` | `stats` | нічого |
 | `RabbitCard` | `rabbit`, `thumbUrl`, `onOpenPhoto`, `onEdit`, `onArchive` | нічого |
 | `NewRabbitForm` | `open`, `userId`, `onClose`, `onSaved`, `onPhotoError` | поля форми, обране фото, стан збереження, помилка, `handleAdd` |
-| `SettingsModal` | `open`, `session`, `onClose` | ім'я господарства, аватар, push-сповіщення та їхні обробники |
+| ~~`SettingsModal`~~ | — | перенесено на сторінку `/cabinet` (`ProfileSection`, `PushSection`) |
 | `ArchiveModal` | `selectedReason`, `error`, `onSelectReason`, `onCancel`, `onConfirm` | нічого |
 | `HelpModal` | `onClose` | нічого |
 | `QrModal` | `rabbits`, `onClose` | завантаження PNG (`downloadQr`) |
@@ -171,8 +172,8 @@ src/pages/RabbitRegistry/
 
 ## 5. Важливі нюанси: що не варто ламати
 
-1. **`SettingsModal` і `NewRabbitForm` змонтовані завжди.** Коли вікно закрите (`open=false`), вони просто повертають `null`. Це зроблено навмисно: так введені значення і обране фото зберігаються, якщо закрити форму й відкрити знову, як було до рефакторингу. Якщо перейти на умовний рендер (`{showForm && <NewRabbitForm />}`), стан скидатиметься при кожному закритті.
-2. **Порядок операцій перевіряється тестами.** У `handleAdd` (`NewRabbitForm`): спочатку створення кролика, потім завантаження фото, потім запис шляху. У `handleAvatarChange` (`SettingsModal`): файл, потім метадані, потім видалення старого. Не міняйте послідовність.
+1. **`NewRabbitForm` змонтована завжди.** Коли вікно закрите (`open=false`), вона просто повертає `null`. Це зроблено навмисно: так введені значення і обране фото зберігаються, якщо закрити форму й відкрити знову, як було до рефакторингу. Якщо перейти на умовний рендер (`{showForm && <NewRabbitForm />}`), стан скидатиметься при кожному закритті.
+2. **Порядок операцій перевіряється тестами.** У `handleAdd` (`NewRabbitForm`): спочатку створення кролика, потім завантаження фото, потім запис шляху. У `handleAvatarChange` (`Cabinet/components/ProfileSection`): файл, потім метадані, потім видалення старого. Не міняйте послідовність.
 3. **Тексти повідомлень перевіряються тестами за точним збігом.** Змінюючи формулювання помилки, оновіть і тест.
 4. **Тест мокає модулі за шляхами** (`lib/supabase`, `utils/photoStorage`, `utils/pushNotifications`). Мок діє на будь-який файл, що імпортує ці модулі, тому нові файли в підпапках працюють з ним без змін. Якщо нова частина імпортує інший модуль із запитами до мережі, додайте його в мок у `RabbitRegistry.test.tsx`.
 5. **Блок «Сервіс» у `NavPanel` описаний вручну**, а не через масив: у ньому особливі кнопки (QR з окремим класом, експорт зі станом, довідка, повідомлення про помилку).
@@ -194,7 +195,7 @@ src/pages/RabbitRegistry/
 Рефакторинг велся в гілці `refactor/rabbit-registry`. Рекомендовані коміти:
 
 1. Етапи 1 і 2 разом: типи, константи, довідка, експорт CSV, презентаційні компоненти.
-2. Етап 3а: `ArchiveModal`, `SettingsModal`, `NewRabbitForm`.
+2. Етап 3а: `ArchiveModal`, `SettingsModal`, `NewRabbitForm`. (Пізніше, у грудні 2026, `SettingsModal` замінено сторінкою `/cabinet`.)
 3. Етап 3б: хуки.
 
 Перед злиттям у `main` запустіть повний набір: `npm test`, `npx tsc --noEmit`, `npx eslint src/pages/RabbitRegistry`. Якщо щось зламається, відкотити можна окремий коміт.

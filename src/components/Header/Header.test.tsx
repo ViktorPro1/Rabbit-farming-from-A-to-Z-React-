@@ -24,12 +24,13 @@ vi.mock("../../features/font-size/FontSizeToggle", () => ({
   default: () => null,
 }));
 vi.mock("../../hooks/useChatUnread", () => ({ useChatUnread: () => 0 }));
-// Додано: push-утиліти для вікна налаштувань (мережі в тестах немає)
-vi.mock("../../utils/pushNotifications", () => ({
-  subscribeToPush: vi.fn(),
-  unsubscribeFromPush: vi.fn(),
-  getPushSubscriptionStatus: vi.fn().mockResolvedValue(false),
-}));
+// Видалено: мок push-утиліт — вони були потрібні лише спливаючому вікну
+// налаштувань, якого в шапці більше немає. Було:
+// vi.mock("../../utils/pushNotifications", () => ({
+//   subscribeToPush: vi.fn(),
+//   unsubscribeFromPush: vi.fn(),
+//   getPushSubscriptionStatus: vi.fn().mockResolvedValue(false),
+// }));
 
 const session = {
   user: { id: "user-1", email: "viktor@example.com" },
@@ -320,33 +321,31 @@ describe("Header: вікно кабінету", () => {
     expect(document.querySelector(".settings-dialog")).toBeNull();
   });
 
-  it("пункт 'Кабінет' в меню аватара відкриває вікно і закриває меню", async () => {
+  // Змінено: пункт «Кабінет» тепер посилання на сторінку /cabinet, а не
+  // кнопка, що відкривала спливаюче вікно. Було: «відкриває вікно і закриває
+  // меню». Перевірки вікна (.settings-dialog) прибрано разом із самим вікном.
+  it("пункт 'Кабінет' в меню аватара веде на /cabinet і закриває меню", async () => {
     await renderSettled();
     fireEvent.click(screen.getByRole("button", { name: "Меню користувача" }));
-    fireEvent.click(
-      document.querySelector(".header-user-dropdown-item") as HTMLElement,
-    );
+    const link = document.querySelector(
+      '.header-user-dropdown a[href="/cabinet"]',
+    ) as HTMLElement;
+    expect(link).not.toBeNull();
+    fireEvent.click(link);
     await act(async () => {});
-    expect(document.querySelector(".settings-dialog")).not.toBeNull();
     expect(document.querySelector(".header-user-dropdown")).toBeNull();
   });
 
-  it("кнопка закриття ховає вікно", async () => {
+  it("мобільне меню: пункт 'Кабінет' веде на /cabinet", async () => {
     await renderSettled();
-    fireEvent.click(screen.getByRole("button", { name: "Меню користувача" }));
-    fireEvent.click(
-      document.querySelector(".header-user-dropdown-item") as HTMLElement,
-    );
+    const link = document.querySelector(
+      '.drawer-group-inner a[href="/cabinet"]',
+    ) as HTMLElement;
+    expect(link).not.toBeNull();
+    fireEvent.click(link);
     await act(async () => {});
-    fireEvent.click(document.querySelector(".settings-close") as HTMLElement);
-    expect(document.querySelector(".settings-dialog")).toBeNull();
-  });
-
-  it("мобільне меню: пункт 'Кабінет' відкриває вікно", async () => {
-    await renderSettled();
-    fireEvent.click(document.querySelector(".drawer-settings") as HTMLElement);
-    await act(async () => {});
-    expect(document.querySelector(".settings-dialog")).not.toBeNull();
+    // Перехід відбувся: посилання стало активним (поточна адреса /cabinet)
+    expect(link).toHaveClass("active");
   });
 
   // Змінено: пошук тільки всередині контейнера цього рендеру
@@ -358,9 +357,8 @@ describe("Header: вікно кабінету", () => {
       </MemoryRouter>,
     );
     await act(async () => {});
-    expect(container.querySelector(".drawer-settings")).toBeNull();
     expect(container.querySelector(".header-user-dropdown-item")).toBeNull();
-    expect(container.querySelector(".settings-dialog")).toBeNull();
+    expect(container.querySelector('a[href="/cabinet"]')).toBeNull();
     expect(screen.queryByText("Кабінет")).toBeNull();
     // Додано: «Мої кролики» (меню і кнопка) — лише для залогінених
     expect(screen.queryByText("Мої кролики")).toBeNull();

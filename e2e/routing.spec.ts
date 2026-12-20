@@ -49,6 +49,16 @@ test.describe('Захищені маршрути (без сесії)', () => {
         ).toBeVisible();
     });
 
+    // Додано 2026-12-20: сторінка кабінету /cabinet (замість спливаючого вікна)
+    // потребує входу; гість бачить форму входу, а не дані підписки.
+    test('/cabinet без сесії показує форму входу, не кабінет', async ({ page }) => {
+        await page.goto('/cabinet');
+        await expect(
+            page.getByRole('button', { name: 'Увійти' })
+        ).toBeVisible();
+        await expect(page.getByText('Особистий кабінет')).toHaveCount(0);
+    });
+
     // Зміна 2026-11-27: було '/calculator'. Єдиний калькулятор розділено (2026-11-24),
     // закритим у кабінеті лишився зерновий — /grain-calculator.
     test('/grain-calculator без сесії показує форму входу', async ({ page }) => {
