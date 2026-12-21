@@ -1,0 +1,65 @@
+/* Нижня панель: лише телефони. На комп'ютері та в друку прихована. */
+.bottom-nav {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 140; /* нижче за бургер-меню (150) */
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: calc(60px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--cream);
+    border-top: 1px solid var(--gray-light);
+  }
+
+  .bottom-nav a,
+  .bottom-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--gray);
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  .bottom-nav [aria-current="page"] {
+    color: var(--green-mid);
+    font-weight: 700;
+  }
+
+  /* Місце під панеллю, щоб вона не закривала футер */
+  body:has(.bottom-nav) {
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
+  }
+
+  /* Плаваючі елементи піднімаємо вище панелі */
+  body:has(.bottom-nav) .assistant-toggle,
+  body:has(.bottom-nav) .stt-btn,
+  body:has(.bottom-nav) .toast,
+  body:has(.bottom-nav) .update-prompt,
+  body:has(.bottom-nav) .apromo {
+    bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+
+  body:has(.bottom-nav) .cpromo {
+    bottom: calc(150px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Щоб назва розділу не ховалась під шапкою після переходу з панелі */
+@media screen and (max-width: 768px) {
+  .section-group {
+    scroll-margin-top: 72px;
+  }
+}
