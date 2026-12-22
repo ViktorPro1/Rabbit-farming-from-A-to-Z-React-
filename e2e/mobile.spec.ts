@@ -4,25 +4,29 @@ import { test, expect } from '@playwright/test';
 // (див. playwright.config.ts), екран Pixel 5: 393x727.
 
 test.describe('Мобільна версія', () => {
-    test('шапка показує бургер-кнопку', async ({ page }) => {
+    // Змінено: бургер у шапці на телефоні сховано, меню відкривається кнопкою «Меню»
+    // в нижній панелі (раніше тут перевірявся бургер і кнопка «Закрити меню»).
+    test('нижня панель показує кнопку «Меню»', async ({ page }) => {
         await page.goto('/');
-        await expect(page.getByRole('button', { name: 'Меню', exact: true })).toBeVisible();
+        const bottomNav = page.getByRole('navigation', { name: 'Нижнє меню' });
+        await expect(bottomNav.getByRole('button', { name: 'Меню' })).toBeVisible();
     });
 
-    test('бургер відкриває і закриває мобільне меню', async ({ page }) => {
+    test('кнопка «Меню» відкриває і закриває мобільне меню', async ({ page }) => {
         await page.goto('/');
-        const burger = page.getByRole('button', { name: 'Меню', exact: true });
-        const drawer = page.getByRole('navigation', { name: 'Мобільне меню' });
+        const menuButton = page
+            .getByRole('navigation', { name: 'Нижнє меню' })
+            .getByRole('button', { name: 'Меню' });
+        // includeHidden: закрите меню сховане через visibility, але в DOM лишається
+        const drawer = page.getByRole('navigation', { name: 'Мобільне меню', includeHidden: true });
 
-        await expect(burger).toHaveAttribute('aria-expanded', 'false');
         await expect(drawer).not.toHaveClass(/drawer--open/);
 
-        await burger.click();
-        await expect(burger).toHaveAttribute('aria-expanded', 'true');
+        await menuButton.click();
         await expect(drawer).toHaveClass(/drawer--open/);
 
-        await page.getByRole('button', { name: 'Закрити меню' }).click();
-        await expect(burger).toHaveAttribute('aria-expanded', 'false');
+        // Повторне натискання закриває меню
+        await menuButton.click();
         await expect(drawer).not.toHaveClass(/drawer--open/);
     });
 
