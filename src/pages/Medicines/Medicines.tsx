@@ -93,7 +93,7 @@ const Medicines = () => {
                   <div className="med-card-desc">{m.description}</div>
                 </div>
                 <span className="med-chevron">
-                  {expanded === m.name ? "&#9650;" : "&#9660;"}
+                  {expanded === m.name ? "\u25B2" : "\u25BC"}
                 </span>
               </div>
 
