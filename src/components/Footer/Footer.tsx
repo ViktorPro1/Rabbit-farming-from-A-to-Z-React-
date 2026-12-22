@@ -48,15 +48,39 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Додано: обгортка footer-right — два ряди: текстові посилання
-              зверху, кнопки під ними. Блок зсунуто ліворуч до бренду. */}
-          <div className="footer-right">
-            <div className="footer-links">
-              <NavLink to="/about">Про проєкт</NavLink>
-              <NavLink to="/international">Інтернаціонал</NavLink>
-              <NavLink to="/privacy-policy">Конфіденційність</NavLink>
-              <NavLink to="/terms-of-use">Умови</NavLink>
-              <NavLink to="/security-ai">Безпека та ШІ</NavLink>
+          {/* Замінено: було два ряди (footer-right: посилання і кнопки разом),
+              тепер три групи з заголовками. Усі пункти збережено. */}
+          <div className="footer-groups">
+            <nav className="footer-group" aria-labelledby="footer-about">
+              <div className="footer-group-title" id="footer-about">
+                Про платформу
+              </div>
+              <NavLink to="/about" className="footer-link">
+                Про проєкт
+              </NavLink>
+              <NavLink to="/international" className="footer-link">
+                Інтернаціонал
+              </NavLink>
+              <NavLink to="/security-ai" className="footer-link">
+                Безпека та ШІ
+              </NavLink>
+              <NavLink to="/behind-the-scenes" className="footer-dev-link">
+                <span className="footer-dev-label">За лаштунками</span>
+              </NavLink>
+            </nav>
+
+            <nav className="footer-group" aria-labelledby="footer-legal">
+              <div className="footer-group-title" id="footer-legal">
+                Правове
+              </div>
+              {/* Змінено: поміняно місцями «Умови» та «Конфіденційність» */}
+              <NavLink to="/terms-of-use" className="footer-link">
+                Умови
+              </NavLink>
+              <NavLink to="/privacy-policy" className="footer-link">
+                Конфіденційність
+              </NavLink>
+              {/* Змінено: «Захист від шахрайства» перенесено після «Налаштування cookie» */}
               {/* Додано: зміна згоди на cookie після закриття банера */}
               <button
                 type="button"
@@ -65,25 +89,29 @@ const Footer = () => {
               >
                 Налаштування cookie
               </button>
-            </div>
+              {/* Додано: посилання на сторінку «Захист від шахрайства та Self-XSS» */}
+              <NavLink to="/anti-fraud" className="footer-link">
+                Захист від шахрайства
+              </NavLink>
+            </nav>
 
-            {/* Змінено: кнопки винесено у другий ряд під текстові посилання.
-                Клас footer-links збережено, щоб вигляд кнопок не змінився. */}
-            <div className="footer-links footer-actions">
+            <div
+              className="footer-group footer-group--contact"
+              role="group"
+              aria-labelledby="footer-contact"
+            >
+              <div className="footer-group-title" id="footer-contact">
+                Зв'язок і застосунок
+              </div>
               <button
+                type="button"
                 className="footer-feedback-btn"
                 onClick={() => setFeedbackOpen(true)}
               >
-                ✉ Зворотний зв'язок
+                Зворотний зв'язок
               </button>
-              <NavLink to="/behind-the-scenes" className="footer-dev-link">
-                <span className="footer-dev-pulse" aria-hidden="true" />
-                <span className="footer-dev-label">
-                  &lt;/&gt; за лаштунками
-                </span>
-              </NavLink>
               <NavLink to="/android-app" className="footer-apk-btn">
-                📱 Android
+                Android
               </NavLink>
             </div>
           </div>
