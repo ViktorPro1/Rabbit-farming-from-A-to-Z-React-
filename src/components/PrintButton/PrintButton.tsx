@@ -1,4 +1,5 @@
 import React from "react";
+import { useLocation } from "react-router-dom";
 import "./PrintButton.css";
 
 interface PrintButtonProps {
@@ -6,6 +7,12 @@ interface PrintButtonProps {
 }
 
 const PrintButton: React.FC<PrintButtonProps> = ({ sourceLabel }) => {
+  const { pathname } = useLocation();
+
+  // Прибрано показ кнопки на головній сторінці; решта маршрутів
+  // зберігає можливість друку та збереження сторінки як PDF.
+  if (pathname === "/" || pathname === "") return null;
+
   const handlePrint = () => {
     window.print();
   };

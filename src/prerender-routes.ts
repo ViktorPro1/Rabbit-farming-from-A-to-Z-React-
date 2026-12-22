@@ -262,6 +262,7 @@ export const prerenderRoutes = [
   "/how-accounting-works",
   "/nps-survey",
   "/security-ai",
+  "/anti-fraud",
   "/platforms",
   "/gift-certificate",
   "/international",
