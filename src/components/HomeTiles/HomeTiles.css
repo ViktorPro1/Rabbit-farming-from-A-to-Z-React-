@@ -1,0 +1,129 @@
+/* Додано: плитки швидкого доступу. Телефон: дві колонки, облік на два ряди */
+.home-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(132px, auto);
+    gap: 12px;
+    margin-bottom: 2rem;
+}
+
+.home-tile {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 16px;
+    border: 0;
+    border-radius: 24px;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.home-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.16);
+}
+
+.home-tile:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 2px;
+}
+
+/* Великий напівпрозорий значок у кутку */
+.home-tile-mark {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 84px;
+    height: 84px;
+    stroke-width: 1.4;
+    opacity: 0.22;
+    pointer-events: none;
+}
+
+.home-tile-title {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.home-tile-desc {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.home-tile--main {
+    grid-row: span 2;
+    color: #fff;
+    background: linear-gradient(155deg, #4d8a14 0%, #27500a 55%, #17300a 100%);
+}
+
+.home-tile--main .home-tile-mark {
+    width: 140px;
+    height: 140px;
+}
+
+.home-tile-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 9px 12px;
+    white-space: nowrap;
+    border-radius: 999px;
+    background: #fff;
+    color: #27500a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.home-tile--alert {
+    color: #fff;
+    background: linear-gradient(145deg, #e2622b, #a92f1c);
+}
+
+.home-tile--soft {
+    color: hsl(var(--tile-hue) 65% 22%);
+    background: linear-gradient(145deg, hsl(var(--tile-hue) 70% 94%), hsl(var(--tile-hue) 62% 84%));
+}
+
+[data-theme="dark"] .home-tile--soft {
+    color: hsl(var(--tile-hue) 70% 88%);
+    background: linear-gradient(145deg, hsl(var(--tile-hue) 38% 22%), hsl(var(--tile-hue) 42% 15%));
+}
+
+/* Комп'ютер: облік ліворуч, решта чотири плитки сіткою 2 на 2 */
+@media (min-width: 769px) {
+    .home-tiles {
+        grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .home-tile {
+        padding: 20px;
+    }
+
+    .home-tile-title {
+        font-size: 20px;
+    }
+
+    .home-tile-desc {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 420px) {
+    .home-tile-cta {
+        align-self: center;
+        gap: 4px;
+        padding: 8px 10px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+}

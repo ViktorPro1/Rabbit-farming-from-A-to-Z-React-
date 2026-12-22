@@ -422,3 +422,70 @@
 .section-group-preview {
     color: var(--gray);
 }
+/* Додано: горизонтальна стрічка назв розділів (замість акордеону) */
+.section-strip-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+    scroll-margin-top: 72px;
+}
+
+.section-strip {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 4px 2px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+}
+
+.section-strip::-webkit-scrollbar {
+    display: none;
+}
+
+.section-chip {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 18px 6px 8px;
+    border: 1px solid var(--gray-light);
+    border-radius: 999px;
+    background: var(--cream);
+    color: var(--green-dark);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    scroll-snap-align: center;
+}
+
+.section-chip[aria-pressed="true"] {
+    background: linear-gradient(135deg, #4d8a14, #27500a);
+    border-color: transparent;
+    color: #fff;
+}
+
+.section-strip-arrow {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--gray-light);
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--green-dark);
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* На телефоні гортають пальцем, стрілки не потрібні */
+@media (max-width: 768px) {
+    .section-strip-arrow {
+        display: none;
+    }
+}

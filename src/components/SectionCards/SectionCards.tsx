@@ -1,10 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 // Змінено: було { Link, useNavigate }; useNavigate потрібен лише пошуку
 import { Link } from "react-router-dom";
 import "./SectionCards.css";
 import { groups } from "../../data/sectionCards";
 // Додано: векторні іконки груп
 import GroupIcon from "../GroupIcon/GroupIcon";
+// Додано: плитки швидкого доступу
+import HomeTiles from "../HomeTiles/HomeTiles";
+import type { Session } from "@supabase/supabase-js";
 
 // Flatten all cards for search
 // Внутрішні картки (справжні розділи довідника) — це "теми"
@@ -37,16 +40,37 @@ function getGroupTitleFromHash(): string | null {
   }
 }
 
-const SectionCards = () => {
+// Додано: session потрібна плитці обліку
+const SectionCards = ({ session = null }: { session?: Session | null }) => {
   // Перенесено в SiteSearch.tsx: стан query, results, searched і обробники пошуку
-  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => {
-    const base = Object.fromEntries(
-      groups.map((g, i) => [g.groupTitle, i === 0]),
-    );
-    const hashTitle = getGroupTitleFromHash();
-    if (hashTitle) base[hashTitle] = true;
-    return base;
-  });
+  // Замінено: був акордеон (openGroups, кілька відкритих груп у стовпчик),
+  // тепер стрічка назв і одна вибрана група під нею
+  const [activeTitle, setActiveTitle] = useState<string>(
+    () => getGroupTitleFromHash() ?? groups[0].groupTitle,
+  );
+  const stripRef = useRef<HTMLDivElement>(null);
+  const activeGroup =
+    groups.find((g) => g.groupTitle === activeTitle) ?? groups[0];
+
+  // Вибрана назва стає посередині стрічки (сторінка при цьому не рухається)
+  useEffect(() => {
+    const strip = stripRef.current;
+    const chip = document.getElementById(groupAnchorId(activeTitle));
+    if (!strip || !chip) return;
+    strip.scrollTo?.({
+      left: chip.offsetLeft - (strip.clientWidth - chip.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  }, [activeTitle]);
+
+  // Стрілки для мишки на комп'ютері
+  const scrollStrip = (direction: -1 | 1) => {
+    const strip = stripRef.current;
+    strip?.scrollBy({
+      left: direction * strip.clientWidth * 0.8,
+      behavior: "smooth",
+    });
+  };
 
   // Якщо прийшли з якоря #section-<назва> (клік по хлібній крихті) —
   // групу вже розгорнуто через lazy-ініціалізацію стейту вище,
@@ -61,8 +85,15 @@ const SectionCards = () => {
     });
   }, []);
 
-  const toggleGroup = (title: string) => {
-    setOpenGroups((prev) => ({ ...prev, [title]: !prev[title] }));
+  // Замінено: було toggleGroup (згортання) та openGroup для акордеону.
+  // Плитка вибирає свою групу і прокручує до стрічки
+  const openGroup = (title: string) => {
+    setActiveTitle(title);
+    requestAnimationFrame(() => {
+      document
+        .getElementById("section-strip")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   };
 
   return (
@@ -79,7 +110,7 @@ const SectionCards = () => {
             </div>
             <div>
               <div className="sc-stat-num">{groups.length}</div>
-              <div className="sc-stat-lbl">розділів</div>
+              <div className="sc-stat-lbl">розділи</div>
             </div>
           </div>
           <div className="sc-stat-seg">
@@ -88,7 +119,7 @@ const SectionCards = () => {
             </div>
             <div>
               <div className="sc-stat-num">{topicCards.length}</div>
-              <div className="sc-stat-lbl">тем</div>
+              <div className="sc-stat-lbl">тема</div>
             </div>
           </div>
           <div className="sc-stat-seg">
@@ -105,73 +136,80 @@ const SectionCards = () => {
 
       {/* Перенесено: пошук тепер у компоненті SiteSearch і показується в Hero */}
 
+      {/* Додано: великі плитки швидкого доступу */}
+      <HomeTiles loggedIn={!!session} onOpenGroup={openGroup} />
+
       <h2 className="section-cards-title">Розділи довідника кролівництва</h2>
 
-      {/* ГРУПИ З АКОРДЕОНОМ */}
-      {groups.map((group) => {
-        const isOpen = openGroups[group.groupTitle];
-        return (
-          <div
-            key={group.groupTitle}
-            id={groupAnchorId(group.groupTitle)}
-            className="section-group"
-          >
+      {/* Замінено: був список груп з акордеоном, тепер горизонтальна стрічка назв */}
+      <div className="section-strip-wrap" id="section-strip">
+        <button
+          type="button"
+          className="section-strip-arrow"
+          onClick={() => scrollStrip(-1)}
+          aria-label="Попередні розділи"
+        >
+          ‹
+        </button>
+        <div className="section-strip" ref={stripRef}>
+          {groups.map((group) => (
             <button
-              className={`section-group-header section-group-header--btn${isOpen ? " section-group-header--open" : ""}`}
-              onClick={() => toggleGroup(group.groupTitle)}
-              aria-expanded={isOpen}
+              type="button"
+              key={group.groupTitle}
+              id={groupAnchorId(group.groupTitle)}
+              className="section-chip"
+              aria-pressed={group === activeGroup}
+              onClick={() => setActiveTitle(group.groupTitle)}
             >
-              <span className="section-group-icon">
-                {/* Замінено: було {group.groupIcon} (емодзі), тепер векторна іконка */}
-                <GroupIcon title={group.groupTitle} fallback={group.groupIcon} />
-              </span>
-              <span className="section-group-title-wrap">
-                <span className="section-group-title">{group.groupTitle}</span>
-                {!isOpen && (
-                  <span className="section-group-preview">
-                    {group.cards.map((c) => c.title).join(" · ")}
-                  </span>
-                )}
-              </span>
-              <span className="section-group-chevron">
-                {isOpen ? "▲" : "▼"}
-              </span>
+              <GroupIcon title={group.groupTitle} fallback={group.groupIcon} />
+              {group.groupTitle}
             </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          className="section-strip-arrow"
+          onClick={() => scrollStrip(1)}
+          aria-label="Наступні розділи"
+        >
+          ›
+        </button>
+      </div>
 
-            {isOpen && (
-              <div className="section-cards-grid">
-                {group.cards.map((card) =>
-                  card.external ? (
-                    <a
-                      href={card.path}
-                      key={card.path}
-                      className="section-card"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={card.desc}
-                    >
-                      <span className="section-card-icon">{card.icon}</span>
-                      <span className="section-card-title">{card.title}</span>
-                      <span className="section-card-desc">{card.desc}</span>
-                    </a>
-                  ) : (
-                    <Link
-                      to={card.path}
-                      key={card.path}
-                      className="section-card"
-                      title={card.desc}
-                    >
-                      <span className="section-card-icon">{card.icon}</span>
-                      <span className="section-card-title">{card.title}</span>
-                      <span className="section-card-desc">{card.desc}</span>
-                    </Link>
-                  ),
-                )}
-              </div>
-            )}
-          </div>
-        );
-      })}
+      <div className="section-group">
+        <div className="section-group-header">
+          <h3 className="section-group-title">{activeGroup.groupTitle}</h3>
+        </div>
+        <div className="section-cards-grid">
+          {activeGroup.cards.map((card) =>
+            card.external ? (
+              <a
+                href={card.path}
+                key={card.path}
+                className="section-card"
+                target="_blank"
+                rel="noopener noreferrer"
+                title={card.desc}
+              >
+                <span className="section-card-icon">{card.icon}</span>
+                <span className="section-card-title">{card.title}</span>
+                <span className="section-card-desc">{card.desc}</span>
+              </a>
+            ) : (
+              <Link
+                to={card.path}
+                key={card.path}
+                className="section-card"
+                title={card.desc}
+              >
+                <span className="section-card-icon">{card.icon}</span>
+                <span className="section-card-title">{card.title}</span>
+                <span className="section-card-desc">{card.desc}</span>
+              </Link>
+            ),
+          )}
+        </div>
+      </div>
     </section>
   );
 };
