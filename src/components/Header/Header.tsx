@@ -28,7 +28,6 @@ import {
   ChevronDown,
   Image,
   MessagesSquare,
-  Search,
   Settings,
   Workflow,
   // Зміна 2026-11-29: іконки для нового пункту і груп-акордеонів у drawer
@@ -469,61 +468,17 @@ const Header = ({ session }: Props) => {
       >
         {/* Замінено: був вузький зелений drawer з акордеонами. Тепер повноекранне
             світле меню, зеленою лишилась тільки верхня смужка. */}
+        {/* Змінено: у зеленій смужці лише напис «Меню» (було фото, ім'я і хрестик закриття).
+            Меню закривається повторним натисканням «Меню» внизу або переходом на сторінку. */}
         <div className="drawer-header">
-          <span className="drawer-user-avatar drawer-user-avatar--sm">
-            {session ? (
-              avatarUrl ? (
-                <img className="drawer-user-img" src={avatarUrl} alt="" />
-              ) : (
-                userInitial
-              )
-            ) : (
-              "🐇"
-            )}
-          </span>
-          <span className="drawer-logo drawer-user-email">
-            {session ? userLabel : "Меню"}
-          </span>
-          <button
-            className="drawer-close"
-            onClick={closeMenu}
-            aria-label="Закрити меню"
-          >
-            ✕
-          </button>
+          <span className="drawer-logo">Меню</span>
         </div>
 
         <div className="drawer-body">
-          {/* Верх меню як у Facebook: заголовок, пошук, налаштування, картка профілю */}
-          <div className="drawer-top">
-            <h2 className="drawer-top-title">Меню</h2>
-            <button
-              type="button"
-              className="drawer-top-btn"
-              aria-label="Пошук по довіднику"
-              onClick={() => {
-                closeMenu();
-                window.dispatchEvent(new Event("mobile-search"));
-              }}
-            >
-              <Search size={22} />
-            </button>
-            <NavLink
-              to={session ? "/cabinet" : "/auth"}
-              className="drawer-top-btn"
-              aria-label={session ? "Кабінет" : "Вхід"}
-              onClick={closeMenu}
-            >
-              <Settings size={22} />
-            </NavLink>
-          </div>
-
+          {/* Змінено: прибрано заголовок «Меню» з кнопками пошуку й налаштувань.
+              Картка профілю тепер просто фото з іменем, без посилання, підпису й стрілки. */}
           {session && (
-            <NavLink
-              to="/cabinet"
-              className="drawer-profile"
-              onClick={closeMenu}
-            >
+            <div className="drawer-profile">
               <span className="drawer-user-avatar">
                 {avatarUrl ? (
                   <img className="drawer-user-img" src={avatarUrl} alt="" />
@@ -531,13 +486,8 @@ const Header = ({ session }: Props) => {
                   userInitial
                 )}
               </span>
-              <span className="drawer-profile-text">
-                <strong>{userLabel}</strong>
-                <small>Відкрити кабінет</small>
-              </span>
-              <ChatUnreadBadge count={chatUnread} />
-              <ChevronDown size={20} className="drawer-profile-arrow" />
-            </NavLink>
+              <strong className="drawer-profile-name drawer-user-email">{userLabel}</strong>
+            </div>
           )}
 
           {!session && (

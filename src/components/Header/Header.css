@@ -1136,3 +1136,42 @@
 [data-theme="dark"] .drawer-block .drawer-shortcuts a {
     background: rgba(159, 211, 106, 0.12);
 }
+
+/* ===== Додано: меню без хрестика й рядка пошуку, жирніші рамки ===== */
+/* Картка профілю: фото з іменем на світло-зеленому тлі (відрізняється від верхньої смужки) */
+.drawer-profile {
+    background: #dcebc8;
+    border: 2px solid rgba(59, 109, 17, 0.45);
+    box-shadow: none;
+}
+
+.drawer-profile-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 18px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.drawer-block,
+.drawer-cards a {
+    border: 2px solid rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .drawer-profile {
+    background: rgba(159, 211, 106, 0.18);
+    border-color: rgba(159, 211, 106, 0.4);
+}
+
+[data-theme="dark"] .drawer-block,
+[data-theme="dark"] .drawer-cards a {
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Ім'я в картці профілю: звичайний темний колір (клас drawer-user-email зберігає тестову прив'язку) */
+.drawer-profile .drawer-profile-name {
+    color: inherit;
+    opacity: 1;
+    font-size: 18px;
+}

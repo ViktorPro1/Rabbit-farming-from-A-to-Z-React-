@@ -45,12 +45,6 @@ const BottomNav = ({ session }: Props) => {
       el.focus({ preventScroll: true });
     });
 
-  // Додано: значок пошуку у верху меню просить цю панель сфокусувати пошук на головній
-  useEffect(() => {
-    window.addEventListener("mobile-search", openSearch);
-    return () => window.removeEventListener("mobile-search", openSearch);
-  });
-
   const openCalculators = () =>
     onHome(CALC_SECTION_ID, (el) => {
       // Замінено: було відкриття акордеону; тепер el — назва у стрічці розділів
