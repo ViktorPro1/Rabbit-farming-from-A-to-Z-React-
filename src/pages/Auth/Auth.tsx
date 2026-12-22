@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import { Link } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
@@ -16,7 +16,11 @@ interface Props {
 // Замінено: раніше returnTo за замовчуванням був "/registry" («Мої кролики»),
 // тепер після входу і реєстрації за замовчуванням відкривається особистий кабінет.
 export default function Auth({ returnTo = "/cabinet" }: Props) {
-  const [mode, setMode] = useState<Mode>("login");
+  // Додано: /auth?mode=register одразу відкриває вкладку «Реєстрація»
+  const [searchParams] = useSearchParams();
+  const [mode, setMode] = useState<Mode>(
+    searchParams.get("mode") === "register" ? "register" : "login",
+  );
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   // Додано: перемикання видимості пароля (кнопка "око")

@@ -2,7 +2,10 @@
 import { useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import type { Session } from "@supabase/supabase-js";
-import { BookOpen, Search, Briefcase, Calculator, User } from "lucide-react";
+import { BookOpen, Search, Briefcase, Calculator, Menu } from "lucide-react";
+// Додано: крапка-індикатор на «Меню» (нові оновлення сайту або повідомлення чату)
+import { CHANGELOG } from "../../data/changelog";
+import { useChatUnread } from "../../hooks/useChatUnread";
 import "./BottomNav.css";
 
 interface Props {
@@ -15,6 +18,11 @@ const BottomNav = ({ session }: Props) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const timer = useRef<number | undefined>(undefined);
+  const chatUnread = useChatUnread(session);
+  // Читається при кожному рендері: після відкриття «Оновлень» перехід змінює pathname
+  const lastSeen = Number(localStorage.getItem("changelog_last_seen_id")) || 0;
+  const hasNews =
+    chatUnread > 0 || CHANGELOG.some((entry) => entry.id > lastSeen);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -37,15 +45,27 @@ const BottomNav = ({ session }: Props) => {
       el.focus({ preventScroll: true });
     });
 
+  // Додано: значок пошуку у верху меню просить цю панель сфокусувати пошук на головній
+  useEffect(() => {
+    window.addEventListener("mobile-search", openSearch);
+    return () => window.removeEventListener("mobile-search", openSearch);
+  });
+
   const openCalculators = () =>
     onHome(CALC_SECTION_ID, (el) => {
-      el.querySelector<HTMLButtonElement>('button[aria-expanded="false"]')?.click();
-      el.scrollIntoView({ block: "start" });
+      // Замінено: було відкриття акордеону; тепер el — назва у стрічці розділів
+      el.click();
+      document
+        .getElementById("section-strip")
+        ?.scrollIntoView({ block: "start" });
     });
 
   const current = (path: string) => (pathname === path ? "page" : undefined);
-  const accountPath = session ? "/registry" : "/how-accounting-works";
-  const profilePath = session ? "/cabinet" : "/auth";
+  // Змінено: гостя вело на /how-accounting-works, тепер на реєстрацію
+  const accountPath = session ? "/registry" : "/auth?mode=register";
+  // Замінено: кнопка «Профіль» (посилання) стала кнопкою «Меню», що відкриває/закриває
+  // повноекранне меню з Header (бургер зверху на телефоні сховано)
+  const openMenu = () => window.dispatchEvent(new Event("toggle-mobile-menu"));
 
   return (
     <nav className="bottom-nav" aria-label="Нижнє меню">
@@ -65,10 +85,13 @@ const BottomNav = ({ session }: Props) => {
         <Calculator size={22} aria-hidden="true" />
         Калькулятори
       </button>
-      <Link to={profilePath} aria-current={current(profilePath)}>
-        <User size={22} aria-hidden="true" />
-        Профіль
-      </Link>
+      <button type="button" className="bottom-nav-menu" onClick={openMenu}>
+        <Menu size={22} aria-hidden="true" />
+        Меню
+        {hasNews && (
+          <span className="bottom-nav-dot" role="img" aria-label="Є новини" />
+        )}
+      </button>
     </nav>
   );
 };

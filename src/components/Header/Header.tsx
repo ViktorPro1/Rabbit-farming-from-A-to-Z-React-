@@ -28,12 +28,11 @@ import {
   ChevronDown,
   Image,
   MessagesSquare,
+  Search,
   Settings,
   Workflow,
   // Зміна 2026-11-29: іконки для нового пункту і груп-акордеонів у drawer
   Link2,
-  CircleUser,
-  Info,
   Gift,
   Store,
 } from "lucide-react";
@@ -51,22 +50,9 @@ const Header = ({ session }: Props) => {
   const [showMore, setShowMore] = useState(false); // дропдаун "Ще"
   const [showUserMenu, setShowUserMenu] = useState(false); // дропдаун аватара
   const [menuOpen, setMenuOpen] = useState(false); // мобільний drawer
-  // Зміна 2026-11-29: у drawer пункти зібрано в дві групи-акордеони, щоб меню
-  // вміщалось на екрані без прокрутки. Відкрита група — одна, або жодної.
+  // Замінено: тут був стан акордеонів drawer (groupOfPath, openGroup, toggleGroup).
+  // Меню стало повноекранним з картками, акордеони більше не потрібні.
   const { pathname } = useLocation();
-  const groupOfPath = (p: string): "profile" | "about" | null => {
-    if (["/registry", "/admin", "/chat"].includes(p)) return "profile";
-    if (
-      ["/reviews", "/vizytka", "/how-accounting-works", "/nps-survey"].includes(
-        p,
-      )
-    )
-      return "about";
-    return null;
-  };
-  const [openGroup, setOpenGroup] = useState<"profile" | "about" | null>(null);
-  const toggleGroup = (g: "profile" | "about") =>
-    setOpenGroup((prev) => (prev === g ? null : g));
   // Видалено: стан спливаючого вікна налаштувань (тепер сторінка /cabinet).
   // Було: const [showSettings, setShowSettings] = useState(false);
   const [unreadCount, setUnreadCount] = useState(() => {
@@ -125,6 +111,26 @@ const Header = ({ session }: Props) => {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  // Додано: нижня панель телефона відкриває/закриває це меню подією toggle-mobile-menu
+  useEffect(() => {
+    const toggle = () => setMenuOpen((prev) => !prev);
+    window.addEventListener("toggle-mobile-menu", toggle);
+    return () => window.removeEventListener("toggle-mobile-menu", toggle);
+  }, []);
+
+  // Додано: клас на body, щоб кнопка «Меню» внизу підсвічувалась, поки меню відкрите
+  useEffect(() => {
+    document.body.classList.toggle("mobile-menu-open", menuOpen);
+    return () => document.body.classList.remove("mobile-menu-open");
+  }, [menuOpen]);
+
+  useEffect(() => {}, []);
+
+  // Додано: меню закривається при переході на іншу сторінку
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
   // Блокування скролу коли меню відкрите
   useEffect(() => {
@@ -424,9 +430,6 @@ const Header = ({ session }: Props) => {
           <button
             className="burger-btn"
             onClick={() => {
-              // Зміна 2026-11-29: при відкритті меню розкриваємо групу, в якій
-              // знаходиться поточна сторінка
-              if (!menuOpen) setOpenGroup(groupOfPath(pathname));
               setMenuOpen((prev) => !prev);
             }}
             aria-label="Меню"
@@ -464,8 +467,23 @@ const Header = ({ session }: Props) => {
           swipeStartX.current = null;
         }}
       >
+        {/* Замінено: був вузький зелений drawer з акордеонами. Тепер повноекранне
+            світле меню, зеленою лишилась тільки верхня смужка. */}
         <div className="drawer-header">
-          <span className="drawer-logo">🐇 Меню</span>
+          <span className="drawer-user-avatar drawer-user-avatar--sm">
+            {session ? (
+              avatarUrl ? (
+                <img className="drawer-user-img" src={avatarUrl} alt="" />
+              ) : (
+                userInitial
+              )
+            ) : (
+              "🐇"
+            )}
+          </span>
+          <span className="drawer-logo drawer-user-email">
+            {session ? userLabel : "Меню"}
+          </span>
           <button
             className="drawer-close"
             onClick={closeMenu}
@@ -475,171 +493,156 @@ const Header = ({ session }: Props) => {
           </button>
         </div>
 
-        {/* Додано: фото (або літера) і email користувача у мобільному меню.
-            В мобільній шапці місця для аватара немає, тому він живе тут. */}
-        {session && (
-          <div className="drawer-user">
-            <span className="drawer-user-avatar">
-              {avatarUrl ? (
-                <img className="drawer-user-img" src={avatarUrl} alt="" />
-              ) : (
-                userInitial
-              )}
-            </span>
-            {/* Змінено: замість {session.user.email} — userLabel, тобто
-                відображуване ім'я з налаштувань, а без нього email */}
-            <span className="drawer-user-email">{userLabel}</span>
-          </div>
-        )}
-
-        <div className="drawer-links">
-          {/* «Відгуки», «Візитка», «Як працює облік» і
-              «Оцінка» зібрано в акордеон «Про платформу» (доступний і гостю).
-              Стоїть першою в меню, вище за «Мій профіль». */}
-          <div className="drawer-group">
+        <div className="drawer-body">
+          {/* Верх меню як у Facebook: заголовок, пошук, налаштування, картка профілю */}
+          <div className="drawer-top">
+            <h2 className="drawer-top-title">Меню</h2>
             <button
-              className="drawer-group-trigger"
-              onClick={() => toggleGroup("about")}
-              aria-expanded={openGroup === "about"}
-              aria-controls="drawer-group-about"
+              type="button"
+              className="drawer-top-btn"
+              aria-label="Пошук по довіднику"
+              onClick={() => {
+                closeMenu();
+                window.dispatchEvent(new Event("mobile-search"));
+              }}
             >
-              <Info size={18} />
-              Про платформу
-              <ChevronDown
-                size={16}
-                className={`drawer-group-chevron ${openGroup === "about" ? "drawer-group-chevron--open" : ""}`}
-              />
+              <Search size={22} />
             </button>
-            <div
-              id="drawer-group-about"
-              className={`drawer-group-panel ${openGroup === "about" ? "drawer-group-panel--open" : ""}`}
-              inert={openGroup !== "about"}
+            <NavLink
+              to={session ? "/cabinet" : "/auth"}
+              className="drawer-top-btn"
+              aria-label={session ? "Кабінет" : "Вхід"}
+              onClick={closeMenu}
             >
-              <div className="drawer-group-inner">
-                <NavLink to="/reviews" onClick={closeMenu}>
-                  <Star size={18} />
-                  Відгуки
-                </NavLink>
-                <NavLink to="/vizytka" onClick={closeMenu}>
-                  <Image size={18} />
-                  Візитка
-                </NavLink>
-                <NavLink to="/how-accounting-works" onClick={closeMenu}>
-                  <Workflow size={18} />
-                  Як працює облік
-                </NavLink>
-                <NavLink to="/nps-survey" onClick={closeMenu}>
-                  <MessageSquareHeart size={18} />
-                  Оцінка
-                </NavLink>
-              </div>
-            </div>
+              <Settings size={22} />
+            </NavLink>
           </div>
 
-          {/* Зміна 2026-11-29: пункти «Кабінет», «Мої кролики», «Чат» і «Адмін»
-              зібрано в акордеон «Мій профіль» (тільки для залогінених). Раніше
-              вони йшли окремими рядками, у цьому ж файлі й з тими самими
-              умовами показу (session, isAdmin). Нічого не видалено. */}
           {session && (
-            <div className="drawer-group">
-              <button
-                className="drawer-group-trigger"
-                onClick={() => toggleGroup("profile")}
-                aria-expanded={openGroup === "profile"}
-                aria-controls="drawer-group-profile"
-              >
-                <CircleUser size={18} />
-                Мій профіль
-                {openGroup !== "profile" && (
-                  <ChatUnreadBadge count={chatUnread} variant="dot" />
+            <NavLink
+              to="/cabinet"
+              className="drawer-profile"
+              onClick={closeMenu}
+            >
+              <span className="drawer-user-avatar">
+                {avatarUrl ? (
+                  <img className="drawer-user-img" src={avatarUrl} alt="" />
+                ) : (
+                  userInitial
                 )}
-                <ChevronDown
-                  size={16}
-                  className={`drawer-group-chevron ${openGroup === "profile" ? "drawer-group-chevron--open" : ""}`}
-                />
-              </button>
-              <div
-                id="drawer-group-profile"
-                className={`drawer-group-panel ${openGroup === "profile" ? "drawer-group-panel--open" : ""}`}
-                inert={openGroup !== "profile"}
-              >
-                <div className="drawer-group-inner">
-                  {/* Змінено: було кнопка .drawer-settings, що відкривала
-                      спливаюче вікно. Тепер веде на сторінку /cabinet. */}
-                  <NavLink to="/cabinet" onClick={closeMenu}>
-                    <Settings size={18} />
-                    Кабінет
-                  </NavLink>
-                  <NavLink to="/registry" onClick={closeMenu}>
-                    <Rabbit size={18} />
-                    Мої кролики
-                  </NavLink>
-                  <NavLink to="/chat" onClick={closeMenu}>
-                    <MessagesSquare size={18} />
-                    Чат
-                    <ChatUnreadBadge count={chatUnread} />
-                  </NavLink>
-                  {isAdmin && (
-                    <NavLink to="/admin" onClick={closeMenu}>
-                      <ShieldCheck size={18} />
-                      Адмін
-                    </NavLink>
-                  )}
-                </div>
-              </div>
-            </div>
+              </span>
+              <span className="drawer-profile-text">
+                <strong>{userLabel}</strong>
+                <small>Відкрити кабінет</small>
+              </span>
+              <ChatUnreadBadge count={chatUnread} />
+              <ChevronDown size={20} className="drawer-profile-arrow" />
+            </NavLink>
           )}
 
-          <NavLink to="/market" onClick={closeMenu}>
-            <Store size={18} />
-            Ярмарок
-          </NavLink>
-          <NavLink to="/community" onClick={closeMenu}>
-            <Users size={18} />
-            Спільноти
-          </NavLink>
-          <NavLink to="/partnership" onClick={closeMenu}>
-            <Handshake size={18} />
-            Партнерство
-          </NavLink>
-          {/* Зміна 2026-11-29: додано «Дружні платформи» під «Партнерством» */}
-          <NavLink to="/platforms" onClick={closeMenu}>
-            <Link2 size={18} />
-            Дружні платформи
-          </NavLink>
+          {!session && (
+            <NavLink to="/auth" className="drawer-login" onClick={closeMenu}>
+              <LogIn size={20} />
+              Увійти або зареєструватись
+            </NavLink>
+          )}
 
-          <NavLink
-            to="/changelog"
-            onClick={() => {
-              markChangelogSeen();
-              closeMenu();
-            }}
-          >
-            <Bell size={18} />
-            Оновлення
-            {unreadCount > 0 && (
-              <span className="changelog-badge">{unreadCount}</span>
-            )}
-          </NavLink>
-          <NavLink to="/subscription" onClick={closeMenu}>
-            <CreditCard size={18} />
-            Підписка
-          </NavLink>
-          {/* пункт «Подарунковий сертифікат» під «Підпискою» */}
-          <NavLink to="/gift-certificate" onClick={closeMenu}>
-            <Gift size={18} />
-            Подарунковий сертифікат
-          </NavLink>
-          {session ? (
+          {/* Як «Ваші ярлики» у Facebook: рядок плиток, що гортається вбік */}
+          <section className="drawer-block">
+            <div className="drawer-section-title">Про платформу</div>
+            <div className="drawer-shortcuts">
+              <NavLink to="/reviews" onClick={closeMenu}>
+                <Star size={22} />
+                Відгуки
+              </NavLink>
+              <NavLink to="/vizytka" onClick={closeMenu}>
+                <Image size={22} />
+                Візитка
+              </NavLink>
+              <NavLink to="/how-accounting-works" onClick={closeMenu}>
+                <Workflow size={22} />
+                Як працює облік
+              </NavLink>
+              <NavLink to="/nps-survey" onClick={closeMenu}>
+                <MessageSquareHeart size={22} />
+                Оцінка
+              </NavLink>
+            </div>
+          </section>
+
+          {session && (
+            <section className="drawer-block">
+              <div className="drawer-section-title">Мій профіль</div>
+              <div className="drawer-shortcuts">
+                <NavLink to="/cabinet" onClick={closeMenu}>
+                  <Settings size={22} />
+                  Кабінет
+                </NavLink>
+                <NavLink to="/registry" onClick={closeMenu}>
+                  <Rabbit size={22} />
+                  Мої кролики
+                </NavLink>
+                <NavLink to="/chat" onClick={closeMenu}>
+                  <MessagesSquare size={22} />
+                  Чат
+                  <ChatUnreadBadge count={chatUnread} />
+                </NavLink>
+                {isAdmin && (
+                  <NavLink to="/admin" onClick={closeMenu}>
+                    <ShieldCheck size={22} />
+                    Адмін
+                  </NavLink>
+                )}
+              </div>
+            </section>
+          )}
+
+          {/* Решта пунктів: картки по дві в ряд */}
+          <div className="drawer-cards">
+            <NavLink to="/market" onClick={closeMenu}>
+              <Store size={24} />
+              Ярмарок
+            </NavLink>
+            <NavLink to="/community" onClick={closeMenu}>
+              <Users size={24} />
+              Спільноти
+            </NavLink>
+            <NavLink to="/partnership" onClick={closeMenu}>
+              <Handshake size={24} />
+              Партнерство
+            </NavLink>
+            <NavLink to="/platforms" onClick={closeMenu}>
+              <Link2 size={24} />
+              Дружні платформи
+            </NavLink>
+            <NavLink
+              to="/changelog"
+              onClick={() => {
+                markChangelogSeen();
+                closeMenu();
+              }}
+            >
+              <Bell size={24} />
+              Оновлення
+              {unreadCount > 0 && (
+                <span className="changelog-badge">{unreadCount}</span>
+              )}
+            </NavLink>
+            <NavLink to="/subscription" onClick={closeMenu}>
+              <CreditCard size={24} />
+              Підписка
+            </NavLink>
+            <NavLink to="/gift-certificate" onClick={closeMenu}>
+              <Gift size={24} />
+              Подарунковий сертифікат
+            </NavLink>
+          </div>
+
+          {session && (
             <button className="drawer-logout" onClick={handleLogout}>
               <LogOut size={18} />
               Вийти
             </button>
-          ) : (
-            <NavLink to="/auth" onClick={closeMenu}>
-              <LogIn size={18} />
-              Увійти
-            </NavLink>
           )}
         </div>
       </nav>

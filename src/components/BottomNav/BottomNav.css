@@ -33,6 +33,30 @@
     line-height: 1.2;
   }
 
+  /* Додано: червона крапка-індикатор біля значка */
+  .bottom-nav a,
+  .bottom-nav button {
+    position: relative;
+  }
+
+  .bottom-nav-dot {
+    position: absolute;
+    top: 8px;
+    left: calc(50% + 6px);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d93025;
+    border: 2px solid var(--cream);
+    box-sizing: content-box;
+  }
+
+  /* Кнопка «Меню» підсвічується, поки меню відкрите */
+  body.mobile-menu-open .bottom-nav-menu {
+    color: var(--green-mid);
+    font-weight: 700;
+  }
+
   .bottom-nav [aria-current="page"] {
     color: var(--green-mid);
     font-weight: 700;
