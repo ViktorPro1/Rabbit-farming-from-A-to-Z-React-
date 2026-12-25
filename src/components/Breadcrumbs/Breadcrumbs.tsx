@@ -304,6 +304,8 @@ const ROUTE_LABELS: Record<string, string> = {
   "/behind-the-scenes": "За лаштунками",
   "/android-app": "Застосунок для Android",
   "/security-ai": "Безпека та ШІ",
+  // Додано: хлібні крихти для сторінки «Захист від шахрайства та Self-XSS»
+  "/anti-fraud": "Захист від шахрайства",
   "/international": "Інтернаціонал",
 };
 

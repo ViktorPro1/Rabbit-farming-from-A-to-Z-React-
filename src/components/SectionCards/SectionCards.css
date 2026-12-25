@@ -422,3 +422,111 @@
 .section-group-preview {
     color: var(--gray);
 }
+
+/* Додано: горизонтальна стрічка назв розділів (замість акордеону) */
+.section-strip-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+    scroll-margin-top: 72px;
+}
+
+.section-strip {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 4px 2px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+}
+
+.section-strip::-webkit-scrollbar {
+    display: none;
+}
+
+.section-chip {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 18px 6px 8px;
+    border: 1px solid var(--gray-light);
+    border-radius: 999px;
+    background: var(--cream);
+    color: var(--green-dark);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    scroll-snap-align: center;
+}
+
+.section-chip[aria-pressed="true"] {
+    background: linear-gradient(135deg, #4d8a14, #27500a);
+    border-color: transparent;
+    color: #fff;
+}
+
+.section-strip-arrow {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--gray-light);
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--green-dark);
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* На телефоні гортають пальцем, стрілки не потрібні */
+@media (max-width: 768px) {
+    .section-strip-arrow {
+        display: none;
+    }
+}
+
+/* Додано: на телефоні правий край стрічки розмито, щоб було видно, що її можна гортати;
+   чипи трохи компактніші, тому на екрані видно більше сусідніх */
+@media (max-width: 768px) {
+    .section-strip {
+        padding-right: 28px;
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+        mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+    }
+
+    .section-chip {
+        gap: 6px;
+        padding: 5px 14px 5px 6px;
+        font-size: 13px;
+    }
+}
+
+/* Додано: виразніша рамка карток розділів (як у блоках меню на телефоні) і темніший опис.
+   Змінено: рамка 0.5px var(--gray-light) -> 2px зеленкувата; опис var(--gray) -> темніший,
+   13px замість 12px, щоб краще читався. Старі правила вище не видалено, а перекрито. */
+.section-card {
+    border: 2px solid rgba(59, 109, 17, 0.45);
+}
+
+.section-card:hover {
+    border-color: var(--green-accent);
+}
+
+.section-card-desc {
+    font-size: 13px;
+    color: #4a5547;
+}
+
+[data-theme="dark"] .section-card {
+    border-color: rgba(184, 196, 176, 0.35);
+}
+
+[data-theme="dark"] .section-card-desc {
+    color: #b8c4b0;
+}

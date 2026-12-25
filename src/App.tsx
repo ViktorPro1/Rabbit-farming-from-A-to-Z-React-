@@ -21,6 +21,8 @@ const WelcomePopup = lazy(
 );
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
+// Додано: нижня панель для телефонів
+import BottomNav from "./components/BottomNav/BottomNav";
 import { UpdatePrompt } from "./components/UpdatePrompt/UpdatePrompt";
 import Breadcrumbs from "./components/Breadcrumbs/Breadcrumbs";
 import AppRoutes from "./routes/AppRoutes";
@@ -334,6 +336,8 @@ function App() {
           <PrintButton />
           <ScrollToTop />
           <Footer />
+          {/* Додано: нижня панель (видно лише на телефонах) */}
+          <BottomNav session={session} />
           <UpdatePrompt />
         </BrowserRouter>
       </ErrorBoundary>

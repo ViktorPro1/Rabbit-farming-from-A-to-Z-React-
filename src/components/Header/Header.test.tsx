@@ -339,7 +339,8 @@ describe("Header: вікно кабінету", () => {
   it("мобільне меню: пункт 'Кабінет' веде на /cabinet", async () => {
     await renderSettled();
     const link = document.querySelector(
-      '.drawer-group-inner a[href="/cabinet"]',
+      // Змінено: було .drawer-group-inner (акордеон), тепер ряд плиток .drawer-shortcuts
+      '.drawer-shortcuts a[href="/cabinet"]',
     ) as HTMLElement;
     expect(link).not.toBeNull();
     fireEvent.click(link);

@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import "./Hero.css";
-import rabbitPhoto from "../../assets/my-breed.webp";
-import rabbitFestivePhoto from "../../assets/my-breed-festive.webp";
+// Замінено: було my-breed.webp і my-breed-festive.webp (кролик без фону).
+// Тепер фото на всю ширину; старі файли залишені в assets.
+import rabbitPhoto from "../../assets/hero-rabbit.webp";
+import rabbitFestivePhoto from "../../assets/hero-rabbit-festive.webp";
+// Додано: пошук на фото
+import SiteSearch from "../SiteSearch/SiteSearch";
 import TempWarningPopup from "../TempWarningPopup/TempWarningPopup";
 import RunningTicker from "../RunningTicker/RunningTicker";
 // Додано: святкова гірлянда під рядком тем
@@ -102,21 +106,26 @@ const Hero = () => {
       <span className="hero-bokeh hero-bokeh--4" />
       <span className="hero-bokeh hero-bokeh--5" />
 
-      <div className="hero-content">
-        <div className="hero-text">
-          <span className="hero-badge">🌿 Господарський довідник</span>
+      {/* Замінено: було дві колонки .hero-content (.hero-text і .hero-image).
+          Тепер заголовок і пошук лежать поверх фото. */}
+      <div className="hero-photo">
+        <img
+          className="hero-photo-img"
+          src={festive ? rabbitFestivePhoto : rabbitPhoto}
+          alt="Мій кролик"
+          width={1600}
+          height={1200}
+          fetchPriority="high"
+          decoding="async"
+        />
+        <div className="hero-photo-content">
+          {/* Замінено: було "🌿 Господарський довідник" */}
+          <span className="hero-eyebrow">
+            Екосистема для кролівників України
+          </span>
           <h1>Все про кролів — від народження до догляду</h1>
           <p>Повний посібник для початківців і досвідчених кролівників.</p>
-        </div>
-        <div className="hero-image">
-          <img
-            src={festive ? rabbitFestivePhoto : rabbitPhoto}
-            alt="Мій кролик"
-            width={408}
-            height={612}
-            fetchPriority="high"
-            decoding="async"
-          />
+          <SiteSearch />
         </div>
       </div>
       <GreetingTicker />

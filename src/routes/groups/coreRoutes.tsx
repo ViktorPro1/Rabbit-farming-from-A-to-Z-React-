@@ -92,7 +92,8 @@ export function getCoreRoutes(session: Session | null) {
       <Route path="/history" element={<History />} />
       <Route path="/rabbit-handling" element={<RabbitHandling />} />
       {/* — ГОЛОВНА — */}
-      <Route path="/" element={<Home />} />
+      {/* Змінено: було <Home />; session потрібна плитці обліку */}
+      <Route path="/" element={<Home session={session} />} />
       <Route path="/auth" element={<Auth />} />
       <Route path="/subscription" element={<Subscription />} />
       <Route path="/community" element={<Community />} />

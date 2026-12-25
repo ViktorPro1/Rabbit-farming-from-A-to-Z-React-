@@ -48,7 +48,7 @@
 .footer-brand-sub {
     color: var(--green-pale);
     font-size: 12px;
-    opacity: 0.6;
+    opacity: 0.85;
     margin-top: 2px;
 }
 
@@ -172,6 +172,9 @@
         margin-left: 0;
     }
 
+    .footer-text {
+        margin-top: 12px;
+    }
 }
 
 @media (max-width: 420px) {
@@ -206,7 +209,7 @@
 .footer-brand-origin {
     color: var(--green-pale);
     font-size: 11px;
-    opacity: 0.45;
+    opacity: 0.75;
     margin-top: 2px;
 }
 
@@ -232,25 +235,6 @@
 
 .footer-dev-label {
     letter-spacing: 0.01em;
-}
-
-.footer-dev-pulse {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #39ff6a;
-    box-shadow: 0 0 6px rgba(57, 255, 106, 0.9);
-    flex-shrink: 0;
-    position: relative;
-}
-
-.footer-dev-pulse::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: #39ff6a;
-    animation: footer-dev-ping 1.8s ease-out infinite;
 }
 
 @keyframes footer-dev-ping {
@@ -304,4 +288,242 @@
     font-size: 12px;
     line-height: 1.4;
     opacity: 0.7;
+}
+
+/* Додано: кнопки футера розкладені по групах.
+   Старі правила .footer-links і .footer-right вище не видалені, але більше не використовуються. */
+.footer-groups {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: 16px 40px;
+    flex: 1;
+    max-width: 660px;
+}
+
+.footer-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+}
+
+.footer-group-title {
+    color: #f0b98a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.footer-link {
+    color: var(--green-pale);
+    text-decoration: none;
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.footer-link:hover {
+    opacity: 1;
+}
+
+.footer-group .footer-cookie-btn {
+    padding: 0;
+    opacity: 0.8;
+    text-align: left;
+}
+
+.footer-group .footer-dev-link {
+    text-decoration: none;
+}
+
+/* Вузький екран: бренд зверху, групи під ним */
+@media (max-width: 900px) {
+    .footer-top {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .footer-groups {
+        width: 100%;
+    }
+}
+
+/* Телефон: дві колонки, зв'язок окремим рядом на всю ширину */
+@media (max-width: 640px) {
+    .footer-groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 16px;
+    }
+
+    .footer-group {
+        gap: 12px;
+    }
+
+    .footer-group--contact {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        text-align: center;
+    }
+
+    .footer-group--contact .footer-group-title {
+        grid-column: 1 / -1;
+    }
+
+    .footer-group--contact .footer-feedback-btn,
+    .footer-group--contact .footer-apk-btn {
+        justify-content: center;
+        padding: 10px 6px;
+    }
+}
+
+/* Однакова висота рядків і кнопок у групах */
+.footer-group .footer-link,
+.footer-group .footer-cookie-btn {
+    line-height: 20px;
+}
+
+.footer-group .footer-feedback-btn,
+.footer-group .footer-apk-btn {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 36px;
+}
+
+@media (max-width: 640px) {
+
+    .footer-group--contact .footer-feedback-btn,
+    .footer-group--contact .footer-apk-btn {
+        height: 44px;
+        margin: 0;
+    }
+}
+
+/* Комп'ютер і планшет: усі пункти груп виглядають однаково (без рамок різної ширини),
+   назва сайту стоїть на рівні заголовків груп */
+@media (min-width: 641px) {
+    .footer-top {
+        align-items: flex-start;
+    }
+
+    .footer-group {
+        gap: 10px;
+    }
+
+    .footer-group-title {
+        line-height: 20px;
+        margin-bottom: 2px;
+    }
+
+    .footer-group .footer-link,
+    .footer-group .footer-cookie-btn,
+    .footer-group .footer-dev-link,
+    .footer-group .footer-feedback-btn,
+    .footer-group .footer-apk-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 20px;
+        height: 20px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        font-size: 13px;
+        line-height: 20px;
+        opacity: 0.8;
+    }
+
+    .footer-group .footer-link:hover,
+    .footer-group .footer-cookie-btn:hover,
+    .footer-group .footer-dev-link:hover,
+    .footer-group .footer-feedback-btn:hover,
+    .footer-group .footer-apk-btn:hover {
+        opacity: 1;
+        text-decoration: underline;
+    }
+}
+
+/* Додано: на всіх екранах (включно з мобільним <= 640px) усі пункти футера
+   («За лаштунками», «Зворотний зв'язок», «Android») виглядають однаково — без рамок,
+   заокруглень і зайвих відступів. Попередні правила рамок і висоти вище не видалено,
+   а перекрито цим блоком для узгодженого вигляду. */
+.footer-group .footer-link,
+.footer-group .footer-cookie-btn,
+.footer-group .footer-dev-link,
+.footer-group .footer-feedback-btn,
+.footer-group .footer-apk-btn,
+.footer-group--contact .footer-feedback-btn,
+.footer-group--contact .footer-apk-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    font-size: 13px;
+    line-height: 20px;
+    opacity: 0.8;
+}
+
+.footer-group .footer-link:hover,
+.footer-group .footer-cookie-btn:hover,
+.footer-group .footer-dev-link:hover,
+.footer-group .footer-feedback-btn:hover,
+.footer-group .footer-apk-btn:hover,
+.footer-group--contact .footer-feedback-btn:hover,
+.footer-group--contact .footer-apk-btn:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+/* Додано: симетрія футера на мобільному (<= 640px).
+   Замінено попередній варіант із лівою сіткою на запит користувача:
+   - текст бренду поруч із логотипом — ліворуч;
+   - «ПРО САЙТ» — ліворуч, «ПРАВОВЕ» (:nth-child(2)) — по правому краю;
+   - «Зв'язок і застосунок» — по центру парою (flex замість 50/50 grid), із тонкою
+     лінією зверху, щоб відділити від нерівних за висотою колонок.
+   Попередні правила вище не видалено, а перекрито цим блоком. */
+@media (max-width: 640px) {
+    .footer-brand {
+        text-align: left;
+    }
+
+    .footer-group:nth-child(2) {
+        align-items: flex-end;
+        text-align: right;
+    }
+
+    .footer-group:nth-child(2) .footer-cookie-btn {
+        text-align: right;
+    }
+
+    .footer-group--contact {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 12px 24px;
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 16px;
+    }
+
+    .footer-group--contact .footer-group-title {
+        flex-basis: 100%;
+        text-align: center;
+    }
+
+    .footer-group--contact .footer-feedback-btn,
+    .footer-group--contact .footer-apk-btn {
+        justify-content: center;
+    }
 }
