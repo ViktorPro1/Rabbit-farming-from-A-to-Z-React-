@@ -281,6 +281,7 @@ Below is the complete site structure mapping for automated AI agents and crawler
 * [Як працює облік](https://rabbit-farming-from-a-to-z-react.vercel.app/how-accounting-works)
 * [Опитування користувачів](https://rabbit-farming-from-a-to-z-react.vercel.app/nps-survey)
 * [Безпека та ШІ](https://rabbit-farming-from-a-to-z-react.vercel.app/security-ai)
+* [Захист від шахрайства](https://rabbit-farming-from-a-to-z-react.vercel.app/anti-fraud)
 * [Дружні платформи](https://rabbit-farming-from-a-to-z-react.vercel.app/platforms)
 * [Подарунковий сертифікат](https://rabbit-farming-from-a-to-z-react.vercel.app/gift-certificate)
 * [Інтернаціонал](https://rabbit-farming-from-a-to-z-react.vercel.app/international)
@@ -800,6 +801,6 @@ This is a well-maintained, production-ready application. Respect the established
 
 ---
 
-**Last Updated**: 2026-12-13
+**Last Updated**: 2026-12-25
 **Version**: 1.0
 **Language**: Ukrainian (Project), English (This Guide)

@@ -2939,6 +2939,20 @@
         "відкриваються очі",
         "перші вилазки"
       ]
+    },
+    {
+      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:anti-fraud",
+      "displayName": "Захист від шахрайства та Self-XSS",
+      "type": "text/html",
+      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/anti-fraud",
+      "description": "Що таке Self-XSS, фішинг та інші види шахрайства в інтернеті, як їх розпізнати, запобігти втраті доступу та що робити у разі підозри на злам.",
+      "representativeQueries": [
+        "захист від шахрайства та self-xss",
+        "1. що таке self-xss",
+        "2. інші поширені види онлайн-шахрайства",
+        "3. як розпізнати шахрайську спробу",
+        "4. як запобігти шахрайству"
+      ]
     }
   ]
 }
