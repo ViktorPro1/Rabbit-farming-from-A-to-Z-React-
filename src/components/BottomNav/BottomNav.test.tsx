@@ -55,6 +55,19 @@ describe("BottomNav", () => {
     expect(href("Облік")).toBe("/auth?mode=register");
   });
 
+  // Додано: другий пункт різний для гостя і залогіненого
+  it("гостю показує «Підписка»", () => {
+    renderNav(null);
+    expect(href("Підписка")).toBe("/subscription");
+    expect(screen.queryByRole("link", { name: "Календар" })).toBeNull();
+  });
+
+  it("залогіненому показує «Календар»", () => {
+    renderNav({} as Session);
+    expect(href("Календар")).toBe("/my-calendar");
+    expect(screen.queryByRole("link", { name: "Підписка" })).toBeNull();
+  });
+
   it("веде залогіненого в реєстр", () => {
     renderNav({} as Session);
     expect(href("Облік")).toBe("/registry");

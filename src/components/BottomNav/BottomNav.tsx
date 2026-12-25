@@ -2,7 +2,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import type { Session } from "@supabase/supabase-js";
-import { BookOpen, Search, Briefcase, Calculator, Menu } from "lucide-react";
+// Замінено: замість іконки Search тепер CalendarDays (залогінені) і CreditCard (гості)
+import {
+  BookOpen,
+  CalendarDays,
+  CreditCard,
+  Briefcase,
+  Calculator,
+  Menu,
+} from "lucide-react";
 // Додано: крапка-індикатор на «Меню» (нові оновлення сайту або повідомлення чату)
 import { CHANGELOG } from "../../data/changelog";
 import { useChatUnread } from "../../hooks/useChatUnread";
@@ -20,7 +28,7 @@ const BottomNav = ({ session }: Props) => {
   const timer = useRef<number | undefined>(undefined);
   // Додано: який пункт підсвічено на головній. Раніше завжди світився «Довідник»,
   // навіть після натискання «Пошук» чи «Калькулятори». null = звичайний «Довідник».
-  const [tab, setTab] = useState<"search" | "calc" | null>(null);
+  const [tab, setTab] = useState<"calc" | null>(null);
   useEffect(() => setTab(null), [pathname]);
   const chatUnread = useChatUnread(session);
   // Читається при кожному рендері: після відкриття «Оновлень» перехід змінює pathname
@@ -43,13 +51,8 @@ const BottomNav = ({ session }: Props) => {
     run();
   };
 
-  const openSearch = () => {
-    setTab("search");
-    onHome("search", (el) => {
-      el.scrollIntoView({ block: "center" });
-      el.focus({ preventScroll: true });
-    });
-  };
+  // Прибрано openSearch: кнопку «Пошук» замінено на «Календар» / «Підписка»,
+  // а поле пошуку й так є зверху на головній.
 
   const openCalculators = () => {
     setTab("calc");
@@ -65,6 +68,9 @@ const BottomNav = ({ session }: Props) => {
   const current = (path: string) => (pathname === path ? "page" : undefined);
   // Змінено: гостя вело на /how-accounting-works, тепер на реєстрацію
   const accountPath = session ? "/registry" : "/auth?mode=register";
+  // Додано: другий пункт залежить від того, чи людина увійшла
+  const secondPath = session ? "/my-calendar" : "/subscription";
+  const SecondIcon = session ? CalendarDays : CreditCard;
   // Замінено: кнопка «Профіль» (посилання) стала кнопкою «Меню», що відкриває/закриває
   // повноекранне меню з Header (бургер зверху на телефоні сховано)
   const openMenu = () => window.dispatchEvent(new Event("toggle-mobile-menu"));
@@ -79,14 +85,11 @@ const BottomNav = ({ session }: Props) => {
         <BookOpen size={22} aria-hidden="true" />
         Довідник
       </Link>
-      <button
-        type="button"
-        onClick={openSearch}
-        className={tab === "search" ? "is-active" : undefined}
-      >
-        <Search size={22} aria-hidden="true" />
-        Пошук
-      </button>
+      {/* Замінено: була кнопка «Пошук». Залогінений бачить «Календар», гість — «Підписка» */}
+      <Link to={secondPath} aria-current={current(secondPath)}>
+        <SecondIcon size={22} aria-hidden="true" />
+        {session ? "Календар" : "Підписка"}
+      </Link>
       <Link to={accountPath} aria-current={current(accountPath)}>
         <Briefcase size={22} aria-hidden="true" />
         Облік
