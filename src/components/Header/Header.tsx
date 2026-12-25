@@ -62,7 +62,8 @@ const Header = ({ session }: Props) => {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const moreRef = useRef<HTMLDivElement>(null);
   const userMenuRef = useRef<HTMLDivElement>(null);
-  const swipeStartX = useRef<number | null>(null);
+  // Закоментовано: свайп вправо закривав повноекранне меню і заважав гортати ряди ярликів.
+  // const swipeStartX = useRef<number | null>(null);
 
   useEffect(() => {
     if (!session) return;
@@ -456,15 +457,17 @@ const Header = ({ session }: Props) => {
       <nav
         className={`drawer ${menuOpen ? "drawer--open" : ""}`}
         aria-label="Мобільне меню"
-        onTouchStart={(e) => {
-          swipeStartX.current = e.touches[0].clientX;
-        }}
-        onTouchEnd={(e) => {
-          if (swipeStartX.current === null) return;
-          const diff = swipeStartX.current - e.changedTouches[0].clientX;
-          if (diff < -60) closeMenu();
-          swipeStartX.current = null;
-        }}
+        // Закоментовано: закриття меню свайпом вправо. У повноекранному меню ряди ярликів
+        // гортаються вбік, тож свайп випадково закривав меню. Закривається кнопкою «Меню» внизу.
+        // onTouchStart={(e) => {
+        //   swipeStartX.current = e.touches[0].clientX;
+        // }}
+        // onTouchEnd={(e) => {
+        //   if (swipeStartX.current === null) return;
+        //   const diff = swipeStartX.current - e.changedTouches[0].clientX;
+        //   if (diff < -60) closeMenu();
+        //   swipeStartX.current = null;
+        // }}
       >
         {/* Замінено: був вузький зелений drawer з акордеонами. Тепер повноекранне
             світле меню, зеленою лишилась тільки верхня смужка. */}
@@ -486,7 +489,9 @@ const Header = ({ session }: Props) => {
                   userInitial
                 )}
               </span>
-              <strong className="drawer-profile-name drawer-user-email">{userLabel}</strong>
+              <strong className="drawer-profile-name drawer-user-email">
+                {userLabel}
+              </strong>
             </div>
           )}
 
