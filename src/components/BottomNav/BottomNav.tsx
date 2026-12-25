@@ -75,12 +75,32 @@ const BottomNav = ({ session }: Props) => {
   // повноекранне меню з Header (бургер зверху на телефоні сховано)
   const openMenu = () => window.dispatchEvent(new Event("toggle-mobile-menu"));
 
+  // Додано: якщо відкрите повноекранне меню, натискання будь-якого пункту панелі, крім
+  // «Меню», спершу закриває його. Раніше меню закривалось лише зміною адреси, тож
+  // «Довідник» на головній (адреса та сама) здавався неробочим.
+  const closeMenuOnNav = (e: React.MouseEvent<HTMLElement>) => {
+    const item = (e.target as HTMLElement).closest("a, button");
+    if (!item || item.classList.contains("bottom-nav-menu")) return;
+    if (document.body.classList.contains("mobile-menu-open")) {
+      window.dispatchEvent(new Event("toggle-mobile-menu"));
+    }
+  };
+
   return (
-    <nav className="bottom-nav" aria-label="Нижнє меню">
+    <nav
+      className="bottom-nav"
+      aria-label="Нижнє меню"
+      onClickCapture={closeMenuOnNav}
+    >
       <Link
         to="/"
         aria-current={tab === null ? current("/") : undefined}
-        onClick={() => setTab(null)}
+        onClick={() => {
+          setTab(null);
+          // Додано: на головній адреса не змінюється, тож без цього сторінка лишалась
+          // на розділі «Калькулятори». Тепер «Довідник» повертає на початок головної.
+          if (pathname === "/") window.scrollTo({ top: 0, behavior: "smooth" });
+        }}
       >
         <BookOpen size={22} aria-hidden="true" />
         Довідник
