@@ -553,3 +553,89 @@
         white-space: nowrap;
     }
 }
+
+/* Додано: ряд посилань на офіційні спільноти під слоганом у блоці бренду.
+   Змінено: вертикальна композиція — кругла кольорова іконка зверху, короткий підпис під нею. */
+.footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px 18px;
+    margin-top: 10px;
+}
+
+.footer-social-link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: var(--green-pale);
+    text-decoration: none;
+    font-size: 11px;
+    line-height: 1.2;
+    opacity: 0.85;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+}
+
+.footer-social-link:hover {
+    opacity: 1;
+}
+
+.footer-social-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    transition: transform 0.2s, filter 0.2s, box-shadow 0.2s;
+}
+
+.footer-social-icon--tg {
+    background: linear-gradient(180deg, #37aee2 0%, #1e96c8 100%);
+}
+
+.footer-social-icon--tg svg {
+    transform: translateX(-1px);
+}
+
+.footer-social-icon--fb {
+    background: linear-gradient(180deg, #3b82f6 0%, #1877f2 100%);
+}
+
+.footer-social-link:hover .footer-social-icon {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.footer-social-label {
+    letter-spacing: 0.01em;
+}
+
+.footer-social-link svg {
+    flex-shrink: 0;
+    display: block;
+}
+
+/* Додано: вирівнювання іконок для техпідтримки та пошти в колонці «Зв'язок і застосунок» */
+.footer-contact-icon {
+    flex-shrink: 0;
+    display: block;
+}
+
+@media (max-width: 640px) {
+    .footer-socials {
+        gap: 8px 16px;
+    }
+}
+
+/* Додано: на вузькому десктопі залишаємо зручний відступ без перенесення на два рядки */
+@media (min-width: 901px) and (max-width: 1100px) {
+    .footer-socials {
+        gap: 8px 14px;
+    }
+}

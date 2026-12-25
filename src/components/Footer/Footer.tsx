@@ -9,6 +9,14 @@ import { logError } from "../../lib/logError";
 import logo from "../../assets/logo-footer.webp";
 import "./Footer.css";
 
+// Додано: константи посилань на офіційні спільноти, техпідтримку та пошту
+const TG_COMMUNITY_URL = "https://t.me/rabbit_farming_from_a_to_z";
+const FB_GROUP_URL = "https://www.facebook.com/groups/998532079304207";
+const FB_PAGE_URL =
+  "https://www.facebook.com/profile.php?id=61592878103464&locale=uk_UA";
+const SUPPORT_BOT_URL = "https://telegram.me/krolivnytstvo_support_bot";
+const CONTACT_EMAIL = "rabbit.farming.ua@gmail.com";
+
 const Footer = () => {
   const [feedbackOpen, setFeedbackOpen] = useState(false);
 
@@ -44,6 +52,80 @@ const Footer = () => {
               <div className="footer-brand-origin">Хмельниччина</div>
               <div className="footer-brand-origin">
                 Продумано до найменших дрібниць.
+              </div>
+              {/* Змінено: замість рядкових підписів «TG-спільнота», «FB-група», «FB-сторінка»
+                  тепер кольорові круглі іконки з короткими підписами під ними («Спільнота», «Група», «Сторінка»). */}
+              <div
+                className="footer-socials"
+                role="group"
+                aria-label="Наші спільноти"
+              >
+                <a
+                  href={TG_COMMUNITY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-social-link"
+                  aria-label="Офіційна спільнота у Telegram"
+                  title="Офіційна спільнота у Telegram"
+                >
+                  <span className="footer-social-icon footer-social-icon--tg">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      width="18"
+                      height="18"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M9.04 15.5 8.9 19.1c.4 0 .6-.2.8-.4l2-1.9 4.2 3.1c.8.4 1.4.2 1.6-.8l3-14c.3-1.3-.5-1.8-1.3-1.5L2.6 9.7c-1.3.5-1.3 1.2-.2 1.5l4.6 1.4L17.5 6.7c.5-.3.9-.1.5.3" />
+                    </svg>
+                  </span>
+                  <span className="footer-social-label">Спільнота</span>
+                </a>
+                <a
+                  href={FB_GROUP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-social-link"
+                  aria-label="Основна спільнота у Facebook"
+                  title="Основна спільнота у Facebook"
+                >
+                  <span className="footer-social-icon footer-social-icon--fb">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      width="18"
+                      height="18"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M13.7 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6H17V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7.2v3.2H10V21z" />
+                    </svg>
+                  </span>
+                  <span className="footer-social-label">Група</span>
+                </a>
+                <a
+                  href={FB_PAGE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-social-link"
+                  aria-label="Наша сторінка у Facebook"
+                  title="Наша сторінка у Facebook"
+                >
+                  <span className="footer-social-icon footer-social-icon--fb">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      width="18"
+                      height="18"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M13.7 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6H17V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7.2v3.2H10V21z" />
+                    </svg>
+                  </span>
+                  <span className="footer-social-label">Сторінка</span>
+                </a>
               </div>
             </div>
           </div>
@@ -110,6 +192,25 @@ const Footer = () => {
               >
                 Зворотний зв'язок
               </button>
+              {/* Додано: посилання на Telegram-бот техпідтримки та електронну пошту */}
+              <a
+                href={SUPPORT_BOT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-link footer-contact-link"
+                aria-label="Техпідтримка в Telegram-боті"
+                title="Техпідтримка в Telegram-боті"
+              >
+                <span>Техпідтримка</span>
+              </a>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="footer-link footer-contact-link"
+                aria-label={`Написати на пошту ${CONTACT_EMAIL}`}
+                title={CONTACT_EMAIL}
+              >
+                <span>Пошта</span>
+              </a>
               <NavLink to="/android-app" className="footer-apk-btn">
                 Android
               </NavLink>
