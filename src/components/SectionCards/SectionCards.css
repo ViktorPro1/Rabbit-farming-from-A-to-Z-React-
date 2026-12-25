@@ -1,5 +1,5 @@
 .section-cards {
-    padding: 2.5rem 2rem;
+    padding: 0.75rem 2rem 2.5rem;
     background: var(--cream);
 }
 
@@ -275,7 +275,7 @@
 
 @media (max-width: 420px) {
     .section-cards {
-        padding: 1.5rem 1rem;
+        padding: 0.75rem 1rem 1.5rem;
     }
 
     .section-cards-grid {

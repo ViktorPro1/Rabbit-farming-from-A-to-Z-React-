@@ -50,6 +50,7 @@
     from {
         transform: translateX(0);
     }
+
     to {
         transform: translateX(-50%);
     }
@@ -60,6 +61,7 @@
         font-size: 14px;
         padding-left: 20px;
     }
+
     .greeting-sep {
         margin-left: 20px;
     }
@@ -72,22 +74,66 @@
         width: 100%;
         justify-content: center;
     }
+
     .greeting-group {
         flex-shrink: 1;
         justify-content: center;
     }
+
     .greeting-group[aria-hidden="true"] {
         display: none;
     }
+
     .greeting-item:not(:first-child) {
         display: none;
     }
+
     .greeting-item {
         white-space: normal;
         text-align: center;
         padding: 6px 12px;
     }
+
     .greeting-sep {
         display: none;
     }
+}
+
+/* Змінено: нейтральна стрічка оголошень, що однаково пасує і привітанням, і сумним повідомленням.
+   Було: напівпрозора темна смуга на всю ширину з білим текстом (на телефоні виглядала сіро-брудно).
+   Стало: світла «пігулка» з рамкою, вирівняна по краях фото, темно-зелений текст.
+   Старі правила вище не видалено, а перекрито. */
+.greeting-ticker {
+    left: 12px;
+    right: 12px;
+    bottom: 2px;
+    border-radius: 14px;
+    background: #e8f1dc;
+    border: 2px solid rgba(59, 109, 17, 0.45);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+}
+
+.greeting-item {
+    color: #27500a;
+    text-shadow: none;
+}
+
+.greeting-sep {
+    color: #5f8f2f;
+}
+
+[data-theme="dark"] .greeting-ticker {
+    background: #1f3314;
+    border-color: rgba(184, 196, 176, 0.35);
+}
+
+[data-theme="dark"] .greeting-item {
+    color: #e6f0d8;
+}
+
+[data-theme="dark"] .greeting-sep {
+    color: #9fc46a;
 }

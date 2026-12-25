@@ -29,8 +29,14 @@ export default function GreetingTicker() {
     </div>
   );
 
+  // Змінено: aria-label був «Привітання»; стрічка показує й інші оголошення
   return (
-    <div className="greeting-ticker" role="region" aria-label="Привітання" style={style}>
+    <div
+      className="greeting-ticker"
+      role="region"
+      aria-label="Оголошення"
+      style={style}
+    >
       <div className="greeting-track">
         {group(false)}
         {group(true)}
