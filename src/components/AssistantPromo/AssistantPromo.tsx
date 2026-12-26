@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { supabase } from "../../lib/supabase";
+import { isPromoOff, setPromoOff } from "../../utils/promoSettings";
 import "./AssistantPromo.css";
 
 type Stage =
@@ -20,6 +22,15 @@ export default function AssistantPromo() {
     setStage("hidden");
   }
 
+  // Додано: вибір з акаунта переносимо в браузер (для інших пристроїв)
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      const off = session?.user.user_metadata?.promo_off;
+      if (typeof off === "boolean") setPromoOff(off);
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
+
   useEffect(() => {
     const go = (next: Stage) => () => setStage(next);
 
@@ -35,7 +46,8 @@ export default function AssistantPromo() {
     return () => timers.forEach(clearTimeout);
   }, []);
 
-  if (stage === "hidden") return null;
+  // Додано: у кабінеті повідомлення можна вимкнути (utils/promoSettings.ts)
+  if (stage === "hidden" || isPromoOff()) return null;
 
   return (
     <div className="apromo">

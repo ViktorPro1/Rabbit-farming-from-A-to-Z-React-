@@ -12,6 +12,7 @@ import HerdSection from "./components/HerdSection";
 import ProfileSection from "./components/ProfileSection";
 import PushSection from "./components/PushSection";
 import QuickLinks from "./components/QuickLinks";
+import PromoSection from "./components/PromoSection";
 import "./Cabinet.css";
 
 interface Props {
@@ -122,6 +123,8 @@ export default function Cabinet({ session }: Props) {
         )}
         <ProfileSection session={session} />
         <PushSection userId={session.user.id} />
+        {/* Додано: вимкнення повідомлень про спільноти */}
+        <PromoSection session={session} />
         {!loading && data && !expired && <QuickLinks />}
       </div>
     </main>
