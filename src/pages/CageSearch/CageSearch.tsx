@@ -112,6 +112,8 @@ export default function CageSearch({ session }: Props) {
       paddockFemalesRes,
       paddockMatingsRes,
       paddockLittersRes,
+      // ДОДАНО: журнал переміщень між клітками
+      cageMovesRes,
     ] = await Promise.all([
       supabase.from("rabbits").select("*").eq("user_id", session.user.id),
       supabase
@@ -145,6 +147,8 @@ export default function CageSearch({ session }: Props) {
           "id, paddock_mating_id, birth_date, total_born, alive, weaned_date",
         )
         .eq("user_id", session.user.id),
+      // ДОДАНО: записи журналу створює тригер у базі при зміні клітки кроля
+      supabase.from("cage_moves").select("*").eq("user_id", session.user.id),
     ]);
 
     const list: CageEvent[] = [];
@@ -359,6 +363,21 @@ export default function CageSearch({ session }: Props) {
         });
       });
 
+    // ДОДАНО: переміщення видно в історії обох кліток — старої та нової
+    (cageMovesRes.data || []).forEach((m) => {
+      const movedIn = cageMatches(m.to_cage, num);
+      const movedOut = cageMatches(m.from_cage, num);
+      if (!movedIn && !movedOut) return;
+      list.push({
+        date: m.moved_at,
+        type: "Переміщення",
+        icon: "🔁",
+        description: `${m.rabbit_name || "Тварина"}: з клітки ${
+          m.from_cage || "—"
+        } в клітку ${m.to_cage || "—"}`,
+      });
+    });
+
     list.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
 
     setEvents(list);
@@ -377,9 +396,11 @@ export default function CageSearch({ session }: Props) {
         </button>
       </div>
       <p className="cage-search-hint">
+        {/* ДОПОВНЕНО: у переліку з'явилися переміщення */}
         {/* ЗАМІНЕНО: "Введи номер клітки — покажемо" -> звертання на "Ви" */}
         Введіть номер клітки — покажемо всю історію: злучки, окроли, вакцинації,
-        лікування, дезінфекцію, відгодівлю, карантин, продажі та вольєри.
+        лікування, дезінфекцію, відгодівлю, карантин, продажі, вольєри та
+        переміщення.
       </p>
 
       <div className="cage-search-form">

@@ -72,6 +72,8 @@ export const BACKUP_TABLES: BackupTable[] = [
   { name: "vaccinations" },
   { name: "treatments" },
   { name: "cage_disinfections" },
+  // ДОДАНО: журнал переміщень між клітками
+  { name: "cage_moves", refs: { rabbit_id: "rabbits" } },
   { name: "grain_recipes" },
   { name: "other_income" },
 ];

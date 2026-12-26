@@ -50,6 +50,8 @@ export async function exportAllCSV(uid: string): Promise<void> {
     expensesRes,
     otherIncomeRes,
     grainRecipesRes,
+    // ДОДАНО: журнал переміщень
+    cageMovesRes,
   ] = await Promise.all([
     sel("rabbits").order("cage_number", { ascending: true }),
     sel("matings").order("mating_date", { ascending: true }),
@@ -72,6 +74,7 @@ export async function exportAllCSV(uid: string): Promise<void> {
     sel("expenses").order("expense_date", { ascending: true }),
     sel("other_income").order("income_date", { ascending: true }),
     sel("grain_recipes").order("created_at", { ascending: true }),
+    sel("cage_moves").order("moved_at", { ascending: true }),
   ]);
 
   const firstError = [
@@ -93,6 +96,7 @@ export async function exportAllCSV(uid: string): Promise<void> {
     expensesRes,
     otherIncomeRes,
     grainRecipesRes,
+    cageMovesRes,
   ].find((r) => r.error)?.error;
   if (firstError) throw firstError;
 
@@ -114,6 +118,7 @@ export async function exportAllCSV(uid: string): Promise<void> {
   const expenses = expensesRes.data || [];
   const otherIncome = otherIncomeRes.data || [];
   const grainRecipes = grainRecipesRes.data || [];
+  const cageMoves = cageMovesRes.data || [];
 
   // ── Довідники для читабельних імен замість id ──
   const rabbitName = new Map(
@@ -350,6 +355,17 @@ export async function exportAllCSV(uid: string): Promise<void> {
         d.product || "",
         d.next_date || "",
         d.notes || "",
+      ]),
+    ),
+    // ДОДАНО: переміщення між клітками
+    csvSection(
+      "ПЕРЕМІЩЕННЯ",
+      ["Дата", "Тварина", "З клітки", "В клітку"],
+      cageMoves.map((m) => [
+        m.moved_at ? new Date(m.moved_at).toLocaleDateString("uk-UA") : "",
+        m.rabbit_name || "",
+        m.from_cage || "",
+        m.to_cage || "",
       ]),
     ),
     csvSection(
