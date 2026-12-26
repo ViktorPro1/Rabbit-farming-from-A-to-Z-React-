@@ -122,9 +122,13 @@ export default function Cabinet({ session }: Props) {
           </>
         )}
         <ProfileSection session={session} />
-        <PushSection userId={session.user.id} />
-        {/* Додано: вимкнення повідомлень про спільноти */}
-        <PromoSection session={session} />
+        {/* Додано: обгортка, щоб на десктопі блок повідомлень стояв
+            під push-сповіщеннями в правій колонці */}
+        <div className="cabinet-stack">
+          <PushSection userId={session.user.id} />
+          {/* Додано: вимкнення повідомлень про спільноти */}
+          <PromoSection session={session} />
+        </div>
         {!loading && data && !expired && <QuickLinks />}
       </div>
     </main>
