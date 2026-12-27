@@ -1,0 +1,14 @@
+# Налаштування Cloudflare Pages. Vercel цей файл не використовує.
+# Паролі та секретні ключі сюди НЕ вписувати: вони залишаються в панелі Cloudflare.
+name = "krolivnytstvo-ua"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-26"
+compatibility_flags = ["nodejs_compat"]
+
+# Скопіюйте значення змінних типу Text із панелі Cloudflare між лапками.
+[vars]
+VITE_SUPABASE_URL = "https://eicynishruafrbfyhcqy.supabase.co"
+VITE_SUPABASE_ANON_KEY = "sb_publishable_H9Yd7H82SxgYU4hXUXeL4Q_Bsrfta6k"
+VITE_VAPID_PUBLIC_KEY = "BJI5lr1OedY1zTFxTbwrbMH-tie9FFUtBUnMr_MnN4HqxTHHnDU7u2B9jqIwRQZjhqlYTH3Lfn6RUzoyXeyWJdM"
+SUBSCRIPTION_PRICE = "150 грн/міс"
+SUBSCRIPTION_PRICE_LARGE = "250 грн/міс"
