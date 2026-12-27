@@ -14,7 +14,7 @@ if (!description) {
 }
 
 const secret = process.env.SEND_EMAIL_SECRET;
-const url = process.env.ANNOUNCE_URL ?? 'https://rabbit-farming-from-a-to-z-react.vercel.app/api/send-feature-announcement';
+const url = process.env.ANNOUNCE_URL ?? 'https://krolivnytstvo-ua.pages.dev/api/send-feature-announcement';
 
 if (!secret) {
     console.error('Задайте SEND_EMAIL_SECRET у середовищі перед запуском.');

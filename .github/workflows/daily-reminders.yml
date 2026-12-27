@@ -11,6 +11,6 @@ jobs:
         steps:
             - name: Call reminders endpoint
               run: |
-                  curl -X POST https://rabbit-farming-from-a-to-z-react.vercel.app/api/daily-reminders \
+                  curl -X POST https://krolivnytstvo-ua.pages.dev/api/daily-reminders \
                     -H "x-push-secret: ${{ secrets.PUSH_SEND_SECRET }}" \
                     -f

@@ -7,7 +7,7 @@
 //   node scripts/test-send-email.mjs lyst-pidpyska_aktyvovana.html "Тест верстки" rabbit.farming.ua@gmail.com
 //
 // Секрет і URL береться з env, щоб не хардкодити в коді:
-//   SEND_EMAIL_SECRET=... SEND_EMAIL_URL=https://rabbit-farming-from-a-to-z-react.vercel.app/api/send-email node scripts/test-send-email.mjs ...
+//   SEND_EMAIL_SECRET=... SEND_EMAIL_URL=https://krolivnytstvo-ua.pages.dev/api/send-email node scripts/test-send-email.mjs ...
 
 import { readFileSync } from 'node:fs';
 
@@ -19,7 +19,7 @@ if (!filePath || !subject || !to) {
 }
 
 const secret = process.env.SEND_EMAIL_SECRET;
-const url = process.env.SEND_EMAIL_URL ?? 'https://rabbit-farming-from-a-to-z-react.vercel.app/api/send-email';
+const url = process.env.SEND_EMAIL_URL ?? 'https://krolivnytstvo-ua.pages.dev/api/send-email';
 
 if (!secret) {
     console.error('Задайте SEND_EMAIL_SECRET у середовищі перед запуском.');
