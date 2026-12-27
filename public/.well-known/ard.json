@@ -2,15 +2,15 @@
   "specVersion": "1.0",
   "host": {
     "displayName": "Кролівництво — довідковий каталог",
-    "identifier": "did:web:rabbit-farming-from-a-to-z-react.vercel.app",
-    "documentationUrl": "https://rabbit-farming-from-a-to-z-react.vercel.app"
+    "identifier": "did:web:krolivnytstvo-ua.pages.dev",
+    "documentationUrl": "https://krolivnytstvo-ua.pages.dev"
   },
   "entries": [
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:resource:llms",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:resource:llms",
       "displayName": "LLMs Довідник (llms.txt)",
       "type": "text/plain",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/llms.txt",
+      "url": "https://krolivnytstvo-ua.pages.dev/llms.txt",
       "description": "Компактний індекс структури сайту, тем і навігаційних посилань для мовних моделей",
       "representativeQueries": [
         "довідник кролівництва для штучного інтелекту",
@@ -19,10 +19,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:resource:llms-full",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:resource:llms-full",
       "displayName": "Повний LLMs Довідник (llms-full.txt)",
       "type": "text/plain",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/llms-full.txt",
+      "url": "https://krolivnytstvo-ua.pages.dev/llms-full.txt",
       "description": "Повний текстовий масив усіх статей та матеріалів сайту для аналізу мовними моделями",
       "representativeQueries": [
         "повна база знань про кролівництво",
@@ -31,10 +31,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:biology",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:biology",
       "displayName": "Біологія та анатомія",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/biology",
+      "url": "https://krolivnytstvo-ua.pages.dev/biology",
       "description": "Будова тіла, фізіологія, поведінка",
       "representativeQueries": [
         "норма температури кролика",
@@ -45,10 +45,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:breeds",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:breeds",
       "displayName": "Породи",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/breeds",
+      "url": "https://krolivnytstvo-ua.pages.dev/breeds",
       "description": "Огляд популярних порід",
       "representativeQueries": [
         "яку породу кролів обрати",
@@ -59,10 +59,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:breeding",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:breeding",
       "displayName": "Схрещування",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/breeding",
+      "url": "https://krolivnytstvo-ua.pages.dev/breeding",
       "description": "Які породи з якими схрещувати",
       "representativeQueries": [
         "яких кролів схрещувати",
@@ -73,10 +73,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:artificial-insemination",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:artificial-insemination",
       "displayName": "Штучне осіменіння",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/artificial-insemination",
+      "url": "https://krolivnytstvo-ua.pages.dev/artificial-insemination",
       "description": "Технологія, обладнання, підготовка самців і самок",
       "representativeQueries": [
         "технологія штучного осіменіння кролів",
@@ -87,10 +87,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:selection",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:selection",
       "displayName": "Селекція",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/selection",
+      "url": "https://krolivnytstvo-ua.pages.dev/selection",
       "description": "Відбір та покращення породних якостей",
       "representativeQueries": [
         "як покращити породу кролів",
@@ -101,10 +101,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:genetics",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:genetics",
       "displayName": "Генетика забарвлення",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/genetics",
+      "url": "https://krolivnytstvo-ua.pages.dev/genetics",
       "description": "Гени, локуси, спадковість кольору",
       "representativeQueries": [
         "локуси забарвлення кролів",
@@ -115,10 +115,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:color-genetics-example",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:color-genetics-example",
       "displayName": "Практичний калькулятор кольору",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/color-genetics-example",
+      "url": "https://krolivnytstvo-ua.pages.dev/color-genetics-example",
       "description": "Покроковий приклад: від генотипів батьків до ймовірності забарвлення",
       "representativeQueries": [
         "калькулятор кольору кролика приклад",
@@ -129,10 +129,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbit-whiskers",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbit-whiskers",
       "displayName": "Вуса (вібриси)",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbit-whiskers",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbit-whiskers",
       "description": "Будова, функції, анатомія та роль вусів у житті кроля",
       "representativeQueries": [
         "догляд за вусами",
@@ -143,10 +143,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:lethal-color-genes",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:lethal-color-genes",
       "displayName": "Небезпечні поєднання генів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/lethal-color-genes",
+      "url": "https://krolivnytstvo-ua.pages.dev/lethal-color-genes",
       "description": "Ген карликовості та ген плямистості — коли подвоєння шкодить потомству",
       "representativeQueries": [
         "летальний ген кролик",
@@ -157,7 +157,7 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:from-newbie-to-farmer-netlify-app",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:from-newbie-to-farmer-netlify-app",
       "displayName": "Від новачка до фермера",
       "type": "text/html",
       "url": "https://from-newbie-to-farmer.netlify.app",
@@ -165,7 +165,7 @@
       "representativeQueries": ["новачок", "фермер", "стаття"]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:iodine-in-kingdom-from-a-to-i-netlify-app",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:iodine-in-kingdom-from-a-to-i-netlify-app",
       "displayName": "Йод у кролівництві",
       "type": "text/html",
       "url": "https://iodine-in-kingdom-from-a-to-i.netlify.app/",
@@ -173,7 +173,7 @@
       "representativeQueries": ["йод", "дозування йоду", "стаття"]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:polyn-dlya-krolykiv-netlify-app",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:polyn-dlya-krolykiv-netlify-app",
       "displayName": "Полин для кролів",
       "type": "text/html",
       "url": "https://polyn-dlya-krolykiv.netlify.app/",
@@ -187,7 +187,7 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbit-round-lines-netlify-app",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbit-round-lines-netlify-app",
       "displayName": "Строки окролу",
       "type": "text/html",
       "url": "https://rabbit-round-lines.netlify.app/",
@@ -201,7 +201,7 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:mint-and-melissa-in-the-diet-netlify-app",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:mint-and-melissa-in-the-diet-netlify-app",
       "displayName": "М'ята та меліса для кролів",
       "type": "text/html",
       "url": "https://mint-and-melissa-in-the-diet.netlify.app/",
@@ -215,7 +215,7 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:everything-that-trezants-say-about-vercel-app",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:everything-that-trezants-say-about-vercel-app",
       "displayName": "Все про сіно для кролів",
       "type": "text/html",
       "url": "https://everything-that-trezants-say-about.vercel.app/",
@@ -223,7 +223,7 @@
       "representativeQueries": ["сіно", "кролі", "годівля", "раціон", "корм"]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:pododermatitis-in-a-rabbit-vercel-app",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:pododermatitis-in-a-rabbit-vercel-app",
       "displayName": "Пододерматит у кролів",
       "type": "text/html",
       "url": "https://pododermatitis-in-a-rabbit.vercel.app/",
@@ -237,7 +237,7 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:nest-box-in-the-rabbit-hutch-vercel-app",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:nest-box-in-the-rabbit-hutch-vercel-app",
       "displayName": "Маточник у клітці: коли ставити, коли забирати",
       "type": "text/html",
       "url": "https://nest-box-in-the-rabbit-hutch.vercel.app/",
@@ -251,7 +251,7 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:chy-sypaty-popil-v-klitkakh-netlify-app",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:chy-sypaty-popil-v-klitkakh-netlify-app",
       "displayName": "Попіл у клітці кролів — користь чи ризик",
       "type": "text/html",
       "url": "https://chy-sypaty-popil-v-klitkakh.netlify.app/",
@@ -265,7 +265,7 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:svizho-skoshena-chy-pryvyalena-trava-netlify-app",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:svizho-skoshena-chy-pryvyalena-trava-netlify-app",
       "displayName": "Свіжа чи прив'яла трава для кролів",
       "type": "text/html",
       "url": "https://svizho-skoshena-chy-pryvyalena-trava.netlify.app/",
@@ -279,7 +279,7 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:chy-mozhna-davaty-svizho-zibrane-zern-netlify-app",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:chy-mozhna-davaty-svizho-zibrane-zern-netlify-app",
       "displayName": "Чи можна давати кролям свіжозібране зерно",
       "type": "text/html",
       "url": "https://chy-mozhna-davaty-svizho-zibrane-zern.netlify.app/",
@@ -293,7 +293,7 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:yak-my-robymo-hranulu-netlify-app",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:yak-my-robymo-hranulu-netlify-app",
       "displayName": "Як ми виготовляємо гранулу для кроликів",
       "type": "text/html",
       "url": "https://yak-my-robymo-hranulu.netlify.app/",
@@ -307,10 +307,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:buying-rabbit",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:buying-rabbit",
       "displayName": "Купівля кроля",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/buying-rabbit",
+      "url": "https://krolivnytstvo-ua.pages.dev/buying-rabbit",
       "description": "Як вибрати здорового кроля та не помилитися при покупці",
       "representativeQueries": [
         "як вибрати кроля",
@@ -321,10 +321,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbit-allergy",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbit-allergy",
       "displayName": "Алергія на кролів у людей",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbit-allergy",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbit-allergy",
       "description": "Симптоми, джерела алергену та що робити перед покупкою кролика",
       "representativeQueries": [
         "алергія на кролика",
@@ -335,10 +335,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbit-handling",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbit-handling",
       "displayName": "Правильне утримання кроля на руках",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbit-handling",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbit-handling",
       "description": "Найпоширеніша помилка новачків і головна причина переломів хребта",
       "representativeQueries": [
         "як правильно тримати кролика",
@@ -349,10 +349,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:beginner-guide",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:beginner-guide",
       "displayName": "Маршрут новачка",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/beginner-guide",
+      "url": "https://krolivnytstvo-ua.pages.dev/beginner-guide",
       "description": "Купив першого кроля — починай тут",
       "representativeQueries": [
         "перший день кролика вдома",
@@ -363,10 +363,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:beginner-mistakes",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:beginner-mistakes",
       "displayName": "Типові помилки новачків",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/beginner-mistakes",
+      "url": "https://krolivnytstvo-ua.pages.dev/beginner-mistakes",
       "description": "26 помилок що вбивають кролів — і як їх уникнути",
       "representativeQueries": [
         "різка зміна корму",
@@ -377,10 +377,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbit-myths",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbit-myths",
       "displayName": "Міфи про кролів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbit-myths",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbit-myths",
       "description": "25 хибних переконань що шкодять тваринам",
       "representativeQueries": [
         "міфи про кролів",
@@ -391,10 +391,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:glossary",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:glossary",
       "displayName": "Словник кролівника",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/glossary",
+      "url": "https://krolivnytstvo-ua.pages.dev/glossary",
       "description": "Терміни, пояснення та професійні поняття простими словами",
       "representativeQueries": [
         "терміни кролівництва пояснення",
@@ -405,10 +405,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:history",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:history",
       "displayName": "Історія обліку кролів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/history",
+      "url": "https://krolivnytstvo-ua.pages.dev/history",
       "description": "Від римських вольєрів до сучасної електронної племінної картки",
       "representativeQueries": [
         "історія обліку кролів",
@@ -419,10 +419,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:faq",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:faq",
       "displayName": "Часті запитання",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/faq",
+      "url": "https://krolivnytstvo-ua.pages.dev/faq",
       "description": "15 питань які гуглять найчастіше",
       "representativeQueries": [
         "чому кролик кусається",
@@ -433,10 +433,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbit-sounds",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbit-sounds",
       "displayName": "Звуки кролів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbit-sounds",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbit-sounds",
       "description": "Що означає кожен звук — від муркотіння до крику",
       "representativeQueries": [
         "кролик видає звуки",
@@ -447,10 +447,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbit-behavior-problems",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbit-behavior-problems",
       "displayName": "Проблемна поведінка",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbit-behavior-problems",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbit-behavior-problems",
       "description": "Гризе прути, б'є лапами, агресія — причини та рішення",
       "representativeQueries": [
         "кролик гризе клітку причина",
@@ -461,10 +461,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbit-body-language",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbit-body-language",
       "displayName": "Мова тіла кроля",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbit-body-language",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbit-body-language",
       "description": "Пози, жести та сигнали настрою кроля",
       "representativeQueries": [
         "пози кролика що означають",
@@ -475,10 +475,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbit-stress",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbit-stress",
       "displayName": "Стрес та переляк",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbit-stress",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbit-stress",
       "description": "Причини стресу, наслідки та профілактика",
       "representativeQueries": [
         "стрес у кролів",
@@ -489,10 +489,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:group-housing",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:group-housing",
       "displayName": "Групове утримання та ієрархія",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/group-housing",
+      "url": "https://krolivnytstvo-ua.pages.dev/group-housing",
       "description": "Домінування, барберинг, знайомство нового кроля та коли розсаджувати",
       "representativeQueries": [
         "агресія в групі",
@@ -503,10 +503,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:mating-frequency",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:mating-frequency",
       "displayName": "Частота злучування",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/mating-frequency",
+      "url": "https://krolivnytstvo-ua.pages.dev/mating-frequency",
       "description": "Інтенсивна, напівінтенсивна, екстенсивна схеми",
       "representativeQueries": [
         "окроли на рік",
@@ -517,10 +517,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:doe-preparation",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:doe-preparation",
       "displayName": "Підготовка самки до злучки",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/doe-preparation",
+      "url": "https://krolivnytstvo-ua.pages.dev/doe-preparation",
       "description": "Кондиція BCS, відпочинок, флашинг, чек-ліст",
       "representativeQueries": [
         "кондиція тіла кролиці перед злучкою",
@@ -531,10 +531,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbit-body-condition",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbit-body-condition",
       "displayName": "Кондиція тіла (BCS)",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbit-body-condition",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbit-body-condition",
       "description": "Шкала 1–5: як оцінити вагу та стан тіла кроля",
       "representativeQueries": [
         "body condition score",
@@ -545,10 +545,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:mating-behavior",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:mating-behavior",
       "displayName": "Поведінка при злучці",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/mating-behavior",
+      "url": "https://krolivnytstvo-ua.pages.dev/mating-behavior",
       "description": "Злучка, агресія, хибна вагітність та проблеми самця",
       "representativeQueries": [
         "самка не криється",
@@ -559,10 +559,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:pregnancy-toxemia",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:pregnancy-toxemia",
       "displayName": "Токсикоз тільності (кетоз)",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/pregnancy-toxemia",
+      "url": "https://krolivnytstvo-ua.pages.dev/pregnancy-toxemia",
       "description": "Раптова відмова від їжі перед окролом — стан, що загрожує життю самки",
       "representativeQueries": [
         "самка не їсть перед окролом",
@@ -573,10 +573,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:okril",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:okril",
       "displayName": "Окріл",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/okril",
+      "url": "https://krolivnytstvo-ua.pages.dev/okril",
       "description": "Розмноження та догляд за молодняком",
       "representativeQueries": [
         "підготовка до окролу",
@@ -587,10 +587,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:winter-litter",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:winter-litter",
       "displayName": "Зимовий окріл",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/winter-litter",
+      "url": "https://krolivnytstvo-ua.pages.dev/winter-litter",
       "description": "Обігрів маточника, виживаність при морозі",
       "representativeQueries": [
         "пух у гнізді",
@@ -601,10 +601,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:conveyor",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:conveyor",
       "displayName": "Конвеєр окролів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/conveyor",
+      "url": "https://krolivnytstvo-ua.pages.dev/conveyor",
       "description": "Розрахунок графіка злучок по групах для рівномірного виходу м'яса цілий рік",
       "representativeQueries": [
         "безперервне виробництво м'яса",
@@ -615,10 +615,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:postpartum-care",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:postpartum-care",
       "displayName": "Догляд за самкою після окролу",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/postpartum-care",
+      "url": "https://krolivnytstvo-ua.pages.dev/postpartum-care",
       "description": "Перші 48 годин — норма і тривожні ознаки",
       "representativeQueries": [
         "догляд самка після окролу",
@@ -627,10 +627,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:dystocia",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:dystocia",
       "displayName": "Дистоція (важкі пологи)",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/dystocia",
+      "url": "https://krolivnytstvo-ua.pages.dev/dystocia",
       "description": "Коли окрол не завершується за звичні 30 хвилин — невідкладна ситуація",
       "representativeQueries": [
         "важкі пологи кролиця",
@@ -641,10 +641,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:false-pregnancy",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:false-pregnancy",
       "displayName": "Хибна вагітність",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/false-pregnancy",
+      "url": "https://krolivnytstvo-ua.pages.dev/false-pregnancy",
       "description": "Наносила сіно, вищипала пух — але окролу немає. Від А до Я",
       "representativeQueries": [
         "наносила сіно не народила",
@@ -655,10 +655,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:okril-control",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:okril-control",
       "displayName": "Контроль дат",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/okril-control",
+      "url": "https://krolivnytstvo-ua.pages.dev/okril-control",
       "description": "Контрольна злучка, терміни пологів, ранній та пізній окріл",
       "representativeQueries": [
         "двороговий тип матки",
@@ -669,10 +669,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:splay-leg",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:splay-leg",
       "displayName": "Розведені лапки у кроленят",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/splay-leg",
+      "url": "https://krolivnytstvo-ua.pages.dev/splay-leg",
       "description": "Вроджена вада чи наслідок слизької підлоги — критичне вікно до 8–10 тижнів",
       "representativeQueries": [
         "розведені лапки кроленя",
@@ -683,10 +683,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:artificial-feeding",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:artificial-feeding",
       "displayName": "Штучне вигодовування",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/artificial-feeding",
+      "url": "https://krolivnytstvo-ua.pages.dev/artificial-feeding",
       "description": "Вигодовування кроленят без самки",
       "representativeQueries": [
         "перехід на корм",
@@ -697,10 +697,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:fostering",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:fostering",
       "displayName": "Фостеринг",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/fostering",
+      "url": "https://krolivnytstvo-ua.pages.dev/fostering",
       "description": "Підкладання кроленят до іншої самки — техніка й терміни",
       "representativeQueries": [
         "маскування запаху кроленят",
@@ -711,10 +711,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:mastitis",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:mastitis",
       "displayName": "Мастит у кролиць",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/mastitis",
+      "url": "https://krolivnytstvo-ua.pages.dev/mastitis",
       "description": "\"Синя грудь\" — рідкісна, але швидко смертельна інфекція молочних залоз",
       "representativeQueries": [
         "синя грудь кролиця",
@@ -725,10 +725,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:weaning",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:weaning",
       "displayName": "Відлучення та дорощування",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/weaning",
+      "url": "https://krolivnytstvo-ua.pages.dev/weaning",
       "description": "Від народження до 90 днів — критичний період",
       "representativeQueries": [
         "норми ваги молодняку",
@@ -739,10 +739,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:telegony",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:telegony",
       "displayName": "Телегонія",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/telegony",
+      "url": "https://krolivnytstvo-ua.pages.dev/telegony",
       "description": "Міф про \"пам'ять\" від попереднього самця. Наукове пояснення",
       "representativeQueries": [
         "передається від попереднього самця",
@@ -753,10 +753,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:half-siblings",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:half-siblings",
       "displayName": "Напівсибси",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/half-siblings",
+      "url": "https://krolivnytstvo-ua.pages.dev/half-siblings",
       "description": "Спорідненість, коефіцієнт інбридингу та практика розведення",
       "representativeQueries": [
         "рідні брати сестри кролі",
@@ -767,10 +767,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:buck-management",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:buck-management",
       "displayName": "Утримання плідника",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/buck-management",
+      "url": "https://krolivnytstvo-ua.pages.dev/buck-management",
       "description": "Оцінка, норми навантаження, тепловий стрес, вибраковка",
       "representativeQueries": [
         "норма злучок на тиждень",
@@ -781,10 +781,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:care",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:care",
       "displayName": "Догляд",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/care",
+      "url": "https://krolivnytstvo-ua.pages.dev/care",
       "description": "Чистота та гігієна",
       "representativeQueries": [
         "основи догляду за кроликом",
@@ -795,10 +795,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:grooming",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:grooming",
       "displayName": "Кігті та зуби",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/grooming",
+      "url": "https://krolivnytstvo-ua.pages.dev/grooming",
       "description": "Як підстригти кігті і що робити з зубами",
       "representativeQueries": [
         "як підстригти кігті кролику",
@@ -809,10 +809,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:seasonal-molting",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:seasonal-molting",
       "displayName": "Линька: норма та патологія",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/seasonal-molting",
+      "url": "https://krolivnytstvo-ua.pages.dev/seasonal-molting",
       "description": "Сезонна линька vs хворобне випадіння шерсті — як розрізнити",
       "representativeQueries": [
         "сезонна линька чи хвороба",
@@ -823,10 +823,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:wool-block",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:wool-block",
       "displayName": "Вовняна пробка в ангорських порід",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/wool-block",
+      "url": "https://krolivnytstvo-ua.pages.dev/wool-block",
       "description": "Волосяний безоар — наслідок сповільненого травлення, а не причина",
       "representativeQueries": [
         "вовняна пробка кролик",
@@ -837,10 +837,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:disinfection",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:disinfection",
       "displayName": "Дезінфекція",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/disinfection",
+      "url": "https://krolivnytstvo-ua.pages.dev/disinfection",
       "description": "Препарати, пропорції, схеми обробки",
       "representativeQueries": [
         "як розвести бровадез для кролів",
@@ -851,10 +851,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:biosecurity",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:biosecurity",
       "displayName": "Біобезпека та карантин",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/biosecurity",
+      "url": "https://krolivnytstvo-ua.pages.dev/biosecurity",
       "description": "Карантин, ізолятор, введення нових тварин",
       "representativeQueries": [
         "введення в стадо",
@@ -865,10 +865,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:predators",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:predators",
       "displayName": "Хижаки та шкідники",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/predators",
+      "url": "https://krolivnytstvo-ua.pages.dev/predators",
       "description": "Тхір, ласка, лисиця, куниця, щури — захист кроляника",
       "representativeQueries": [
         "захист кліток від хижаків",
@@ -879,10 +879,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:transport",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:transport",
       "displayName": "Транспортування",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/transport",
+      "url": "https://krolivnytstvo-ua.pages.dev/transport",
       "description": "Переїзд, ветклініка, ярмарок — без стресу і небезпеки",
       "representativeQueries": [
         "як перевезти кролика в авто",
@@ -893,10 +893,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbits-and-children",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbits-and-children",
       "displayName": "Кролі та діти",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbits-and-children",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbits-and-children",
       "description": "Як правильно брати кроля дитині, ризики укусів і подряпин, навчання поводженню",
       "representativeQueries": [
         "кролик і дитина",
@@ -907,10 +907,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbit-vs-hare",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbit-vs-hare",
       "displayName": "Кролик vs Заєць",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbit-vs-hare",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbit-vs-hare",
       "description": "Головні відмінності, анатомія, поведінка, розмноження та способи життя",
       "representativeQueries": [
         "кролик чи заєць",
@@ -921,10 +921,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbits-and-guinea-pigs",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbits-and-guinea-pigs",
       "displayName": "Кролі та морські свинки",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbits-and-guinea-pigs",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbits-and-guinea-pigs",
       "description": "Чи можна тримати разом — ризики, хвороби, правила",
       "representativeQueries": [
         "кролі і свинки разом",
@@ -935,10 +935,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbits-and-predators",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbits-and-predators",
       "displayName": "Кролі, коти та собаки",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbits-and-predators",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbits-and-predators",
       "description": "Хижак і жертва: стрес, Pasteurella, правила безпечного співіснування",
       "representativeQueries": [
         "кіт і кролик",
@@ -949,10 +949,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbits-and-chickens",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbits-and-chickens",
       "displayName": "Кролі та кури",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbits-and-chickens",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbits-and-chickens",
       "description": "Salmonella, Pasteurella, кокцидіоз — що реальна загроза, а що міф",
       "representativeQueries": [
         "кролі і кури разом",
@@ -963,10 +963,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:verified-crosses",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:verified-crosses",
       "displayName": "Перевірені поєднання порід",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/verified-crosses",
+      "url": "https://krolivnytstvo-ua.pages.dev/verified-crosses",
       "description": "Які поєднання порід дійсно виправдовують себе на практиці",
       "representativeQueries": [
         "яку породу з якою схрещувати",
@@ -977,10 +977,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:meat-crosses",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:meat-crosses",
       "displayName": "Помісі для м'яса",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/meat-crosses",
+      "url": "https://krolivnytstvo-ua.pages.dev/meat-crosses",
       "description": "Перевірені схеми схрещування з найкращим виходом м'яса",
       "representativeQueries": [
         "помісь на м'ясо",
@@ -991,10 +991,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:outdoor-crosses",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:outdoor-crosses",
       "displayName": "Помісі для вуличного утримання",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/outdoor-crosses",
+      "url": "https://krolivnytstvo-ua.pages.dev/outdoor-crosses",
       "description": "Перевірені морозостійкі поєднання порід",
       "representativeQueries": [
         "морозостійка помісь кролів",
@@ -1005,10 +1005,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:home-crosses",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:home-crosses",
       "displayName": "Помісі для домашнього утримання",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/home-crosses",
+      "url": "https://krolivnytstvo-ua.pages.dev/home-crosses",
       "description": "Особливості домашніх помісей: характер, розмір і догляд",
       "representativeQueries": [
         "помісі для домашнього утримання",
@@ -1019,10 +1019,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:incompatible-crosses",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:incompatible-crosses",
       "displayName": "Несумісні поєднання",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/incompatible-crosses",
+      "url": "https://krolivnytstvo-ua.pages.dev/incompatible-crosses",
       "description": "Які схрещування краще не робити — і чому",
       "representativeQueries": [
         "несумісні породи кролів",
@@ -1033,10 +1033,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:breed-signs",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:breed-signs",
       "displayName": "Визначення породи за зовнішніми ознаками",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/breed-signs",
+      "url": "https://krolivnytstvo-ua.pages.dev/breed-signs",
       "description": "Польовий визначник для помісних кролів",
       "representativeQueries": [
         "як визначити породу кролика",
@@ -1047,10 +1047,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:crossbreeding-schemes",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:crossbreeding-schemes",
       "displayName": "Схеми поєднання порід",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/crossbreeding-schemes",
+      "url": "https://krolivnytstvo-ua.pages.dev/crossbreeding-schemes",
       "description": "Двопородне, трипородне й ротаційне — як поєднувати породи системно",
       "representativeQueries": [
         "схеми поєднання порід кролів",
@@ -1061,10 +1061,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:first-cross-plan",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:first-cross-plan",
       "displayName": "План першого поєднання порід",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/first-cross-plan",
+      "url": "https://krolivnytstvo-ua.pages.dev/first-cross-plan",
       "description": "Покроковий план для тих, хто ще ніколи не пробував отримати помісь",
       "representativeQueries": [
         "план першої помісі кролів",
@@ -1075,10 +1075,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:owner-experience",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:owner-experience",
       "displayName": "Досвід власників",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/owner-experience",
+      "url": "https://krolivnytstvo-ua.pages.dev/owner-experience",
       "description": "Узагальнені спостереження з практики схрещування",
       "representativeQueries": [
         "досвід власників кролів",
@@ -1089,10 +1089,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:feeding",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:feeding",
       "displayName": "Годування",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/feeding",
+      "url": "https://krolivnytstvo-ua.pages.dev/feeding",
       "description": "Раціон та харчування",
       "representativeQueries": [
         "що можна їсти кролику",
@@ -1103,10 +1103,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:special-feeds",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:special-feeds",
       "displayName": "Соковиті корми",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/special-feeds",
+      "url": "https://krolivnytstvo-ua.pages.dev/special-feeds",
       "description": "Топінамбур, буряк, морква, гарбуз, кабачок — норми та застереження",
       "representativeQueries": [
         "насіння гарбуза глисти",
@@ -1117,10 +1117,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:new-food",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:new-food",
       "displayName": "Введення нового корму",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/new-food",
+      "url": "https://krolivnytstvo-ua.pages.dev/new-food",
       "description": "Як змінити раціон без ризику для здоров'я",
       "representativeQueries": [
         "перехід на корм",
@@ -1131,10 +1131,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:compound-feed",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:compound-feed",
       "displayName": "Комбікорм для кролів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/compound-feed",
+      "url": "https://krolivnytstvo-ua.pages.dev/compound-feed",
       "description": "ПК-90, гранула, старт, фініш, склад і норми годівлі",
       "representativeQueries": [
         "комбікорм своїми руками",
@@ -1145,10 +1145,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:pelleting-problems",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:pelleting-problems",
       "displayName": "Проблеми з грануляцією",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/pelleting-problems",
+      "url": "https://krolivnytstvo-ua.pages.dev/pelleting-problems",
       "description": "Рецептура, вологість, матриця, пил і твердість гранули",
       "representativeQueries": [
         "зазор матриця ролик",
@@ -1159,10 +1159,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:water",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:water",
       "displayName": "Водопостачання",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/water",
+      "url": "https://krolivnytstvo-ua.pages.dev/water",
       "description": "Якість води, норми, криниця vs водопровід",
       "representativeQueries": [
         "скільки води п'є кролик",
@@ -1173,10 +1173,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:leaves",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:leaves",
       "displayName": "Листя та гілки",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/leaves",
+      "url": "https://krolivnytstvo-ua.pages.dev/leaves",
       "description": "Які листя та гілки можна давати",
       "representativeQueries": [
         "які гілки можна кролику",
@@ -1187,10 +1187,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:crops",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:crops",
       "displayName": "Кормові культури",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/crops",
+      "url": "https://krolivnytstvo-ua.pages.dev/crops",
       "description": "Що посіяти для кроликів на ділянці",
       "representativeQueries": [
         "що посіяти для кролів",
@@ -1201,10 +1201,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:feeders",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:feeders",
       "displayName": "Годівниці та сінники",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/feeders",
+      "url": "https://krolivnytstvo-ua.pages.dev/feeders",
       "description": "Типи, розміри, виготовлення своїми руками",
       "representativeQueries": [
         "як зробити бункерну годівницю",
@@ -1215,10 +1215,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:droppings",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:droppings",
       "displayName": "Послід: норма та відхилення",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/droppings",
+      "url": "https://krolivnytstvo-ua.pages.dev/droppings",
       "description": "Щоденний індикатор здоров'я — як виглядає норма і що означають зміни",
       "representativeQueries": [
         "цекотрофи на підлозі",
@@ -1229,10 +1229,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:weight-control",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:weight-control",
       "displayName": "Контроль ваги",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/weight-control",
+      "url": "https://krolivnytstvo-ua.pages.dev/weight-control",
       "description": "Норми приросту, зважування",
       "representativeQueries": [
         "норма ваги кролика по тижнях",
@@ -1243,10 +1243,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbit-obesity",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbit-obesity",
       "displayName": "Ожиріння у кролів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbit-obesity",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbit-obesity",
       "description": "Як безпечно оцінити й знизити вагу",
       "representativeQueries": [
         "зайва вага кролик",
@@ -1256,10 +1256,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:symptoms",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:symptoms",
       "displayName": "Симптоматичний пошук",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/symptoms",
+      "url": "https://krolivnytstvo-ua.pages.dev/symptoms",
       "description": "Кролик не їсть, хилить голову, тремтить — швидкі дії",
       "representativeQueries": [
         "болячки на лапах",
@@ -1270,10 +1270,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:diseases",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:diseases",
       "displayName": "Хвороби",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/diseases",
+      "url": "https://krolivnytstvo-ua.pages.dev/diseases",
       "description": "Хвороби та лікування",
       "representativeQueries": [
         "симптом діагноз кролика таблиця",
@@ -1284,10 +1284,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:parasites",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:parasites",
       "displayName": "Паразити",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/parasites",
+      "url": "https://krolivnytstvo-ua.pages.dev/parasites",
       "description": "Профілактика та лікування",
       "representativeQueries": [
         "в кролика глисти",
@@ -1298,10 +1298,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:poisoning",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:poisoning",
       "displayName": "Отруєння кролів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/poisoning",
+      "url": "https://krolivnytstvo-ua.pages.dev/poisoning",
       "description": "Чистотіл, картоплиння, пестициди, нітрати — симптоми та перша допомога",
       "representativeQueries": [
         "отруйні рослини кролі",
@@ -1312,10 +1312,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:zoonoses",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:zoonoses",
       "displayName": "Зоонози",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/zoonoses",
+      "url": "https://krolivnytstvo-ua.pages.dev/zoonoses",
       "description": "Хвороби кроликів небезпечні для людини",
       "representativeQueries": [
         "небезпека для людини",
@@ -1326,10 +1326,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbit-abscesses",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbit-abscesses",
       "displayName": "Абсцеси у кролів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbit-abscesses",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbit-abscesses",
       "description": "Чому просте розкриття не працює і що допомагає насправді",
       "representativeQueries": [
         "припухлість у кролика",
@@ -1340,10 +1340,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbit-eye-diseases",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbit-eye-diseases",
       "displayName": "Хвороби очей",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbit-eye-diseases",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbit-eye-diseases",
       "description": "Виразка рогівки, катаракта, глаукома — не тільки кон'юнктивіт",
       "representativeQueries": [
         "виразка рогівки кролик",
@@ -1354,10 +1354,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbit-urolithiasis",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbit-urolithiasis",
       "displayName": "Сечокам'яна хвороба / пісок у сечі",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbit-urolithiasis",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbit-urolithiasis",
       "description": "Гіперкальціурія — унікальна особливість обміну кальцію у кролів",
       "representativeQueries": [
         "сечокам'яна хвороба кролик",
@@ -1368,10 +1368,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:urine-scald",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:urine-scald",
       "displayName": "Опік сечею",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/urine-scald",
+      "url": "https://krolivnytstvo-ua.pages.dev/urine-scald",
       "description": "Не хвороба сама по собі, а сигнал про приховану проблему",
       "representativeQueries": [
         "опік сечею кролик",
@@ -1382,10 +1382,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:encephalitozoon-cuniculi",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:encephalitozoon-cuniculi",
       "displayName": "Енцефалітозооноз (E. cuniculi)",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/encephalitozoon-cuniculi",
+      "url": "https://krolivnytstvo-ua.pages.dev/encephalitozoon-cuniculi",
       "description": "Прихована інфекція у 50–75% домашніх кролів — коли й як лікувати",
       "representativeQueries": [
         "e cuniculi кролик",
@@ -1396,10 +1396,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:uterine-adenocarcinoma",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:uterine-adenocarcinoma",
       "displayName": "Аденокарцинома матки",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/uterine-adenocarcinoma",
+      "url": "https://krolivnytstvo-ua.pages.dev/uterine-adenocarcinoma",
       "description": "Найпоширеніша пухлина у непокастрованих самок з віком",
       "representativeQueries": [
         "рак матки кролиця",
@@ -1410,10 +1410,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:chronic-kidney-disease",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:chronic-kidney-disease",
       "displayName": "Хронічна ниркова недостатність",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/chronic-kidney-disease",
+      "url": "https://krolivnytstvo-ua.pages.dev/chronic-kidney-disease",
       "description": "Поступова втрата функції нирок у літніх кролів",
       "representativeQueries": [
         "ниркова недостатність кролик",
@@ -1423,10 +1423,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:treponematosis",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:treponematosis",
       "displayName": "Трепонематоз (сифіліс кролів)",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/treponematosis",
+      "url": "https://krolivnytstvo-ua.pages.dev/treponematosis",
       "description": "Венерична хвороба, що передається при паруванні",
       "representativeQueries": [
         "виразки статеві органи кролик",
@@ -1436,10 +1436,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:otitis-media-interna",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:otitis-media-interna",
       "displayName": "Отит середнього та внутрішнього вуха",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/otitis-media-interna",
+      "url": "https://krolivnytstvo-ua.pages.dev/otitis-media-interna",
       "description": "Друга за частотою причина нахилу голови",
       "representativeQueries": [
         "нахил голови причина",
@@ -1449,10 +1449,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:umbilical-hernia",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:umbilical-hernia",
       "displayName": "Пупкова грижа у кроленят",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/umbilical-hernia",
+      "url": "https://krolivnytstvo-ua.pages.dev/umbilical-hernia",
       "description": "Вроджений дефект черевної стінки — коли спостерігати, а коли оперувати",
       "representativeQueries": [
         "пупкова грижа кроленя",
@@ -1461,10 +1461,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:cryptorchidism",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:cryptorchidism",
       "displayName": "Крипторхізм у кролів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/cryptorchidism",
+      "url": "https://krolivnytstvo-ua.pages.dev/cryptorchidism",
       "description": "Неопущення яєчок — ризики та значення для розведення",
       "representativeQueries": [
         "яєчко не опустилось",
@@ -1473,10 +1473,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:senior-sensory-loss",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:senior-sensory-loss",
       "displayName": "Втрата зору й слуху у старих кролів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/senior-sensory-loss",
+      "url": "https://krolivnytstvo-ua.pages.dev/senior-sensory-loss",
       "description": "Адаптація утримання при вікових сенсорних змінах",
       "representativeQueries": [
         "сліпота кролик старий",
@@ -1485,10 +1485,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:pyometra",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:pyometra",
       "displayName": "Пієметра",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/pyometra",
+      "url": "https://krolivnytstvo-ua.pages.dev/pyometra",
       "description": "Гнійне запалення матки — невідкладний стан",
       "representativeQueries": [
         "гнійна матка кролик",
@@ -1498,10 +1498,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:megaesophagus",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:megaesophagus",
       "displayName": "Мегаезофагус",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/megaesophagus",
+      "url": "https://krolivnytstvo-ua.pages.dev/megaesophagus",
       "description": "Надзвичайно рідкісний стан — розширення стравоходу",
       "representativeQueries": [
         "мегаезофагус кролик",
@@ -1510,10 +1510,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:pyoderma",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:pyoderma",
       "displayName": "Піодермія",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/pyoderma",
+      "url": "https://krolivnytstvo-ua.pages.dev/pyoderma",
       "description": "Гнійничкові ураження шкіри — майже завжди вторинна проблема",
       "representativeQueries": [
         "бактеріальна інфекція шкіри кролика",
@@ -1523,10 +1523,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:secondary-hyperparathyroidism",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:secondary-hyperparathyroidism",
       "displayName": "Вторинний гіперпаратиреоз",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/secondary-hyperparathyroidism",
+      "url": "https://krolivnytstvo-ua.pages.dev/secondary-hyperparathyroidism",
       "description": "Коли кальцію замало — протилежність сечокам'яної хвороби",
       "representativeQueries": [
         "дефіцит кальцію кролик",
@@ -1536,10 +1536,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:ringworm",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:ringworm",
       "displayName": "Стригучий лишай (дерматофітоз)",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/ringworm",
+      "url": "https://krolivnytstvo-ua.pages.dev/ringworm",
       "description": "Грибкова, а не паразитарна інфекція — заразна для людини",
       "representativeQueries": [
         "стригучий лишай кролик",
@@ -1549,10 +1549,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:heart-disease",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:heart-disease",
       "displayName": "Кардіоміопатія та хвороби серця",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/heart-disease",
+      "url": "https://krolivnytstvo-ua.pages.dev/heart-disease",
       "description": "Рідкісна проблема, часто виявляється випадково",
       "representativeQueries": [
         "хвороба серця кролик",
@@ -1562,10 +1562,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:thymoma",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:thymoma",
       "displayName": "Тимома",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/thymoma",
+      "url": "https://krolivnytstvo-ua.pages.dev/thymoma",
       "description": "Пухлина загрудинної залози, маскується під серцеву хворобу",
       "representativeQueries": [
         "пухлина грудної клітки кролик",
@@ -1574,10 +1574,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:enclosure",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:enclosure",
       "displayName": "Клітки",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/enclosure",
+      "url": "https://krolivnytstvo-ua.pages.dev/enclosure",
       "description": "Облаштування житла",
       "representativeQueries": [
         "розміри клітки для кролика",
@@ -1588,10 +1588,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:floor-care",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:floor-care",
       "displayName": "Підлогове утримання",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/floor-care",
+      "url": "https://krolivnytstvo-ua.pages.dev/floor-care",
       "description": "Утримання на підлозі",
       "representativeQueries": [
         "аміак у кролятнику",
@@ -1602,10 +1602,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:pit-keeping",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:pit-keeping",
       "displayName": "Ямове утримання",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/pit-keeping",
+      "url": "https://krolivnytstvo-ua.pages.dev/pit-keeping",
       "description": "Будівництво, догляд, нюанси",
       "representativeQueries": [
         "вирощування кролів у ямах",
@@ -1616,10 +1616,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:microclimate",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:microclimate",
       "displayName": "Мікроклімат",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/microclimate",
+      "url": "https://krolivnytstvo-ua.pages.dev/microclimate",
       "description": "Температура, вологість, вентиляція",
       "representativeQueries": [
         "тепловий удар у кролів",
@@ -1630,10 +1630,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbit-housing-diy",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbit-housing-diy",
       "displayName": "Клітки своїми руками",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbit-housing-diy",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbit-housing-diy",
       "description": "Креслення, розміри, специфікації та покрокове збирання кліток",
       "representativeQueries": [
         "клітка своїми руками",
@@ -1644,10 +1644,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:economics",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:economics",
       "displayName": "Економіка господарства",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/economics",
+      "url": "https://krolivnytstvo-ua.pages.dev/economics",
       "description": "Собівартість, рентабельність, розрахунки",
       "representativeQueries": [
         "ціна м'яса кролика 2026",
@@ -1658,10 +1658,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:insurance-grants",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:insurance-grants",
       "displayName": "Страхування та грантова підтримка ОСГ",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/insurance-grants",
+      "url": "https://krolivnytstvo-ua.pages.dev/insurance-grants",
       "description": "Дотації, пільгові кредити, гранти та страхування від воєнних ризиків",
       "representativeQueries": [
         "гранти для осг",
@@ -1672,10 +1672,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:legal",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:legal",
       "displayName": "Юридичний куточок",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/legal",
+      "url": "https://krolivnytstvo-ua.pages.dev/legal",
       "description": "ОСГ vs ФОП, податки, дозволи на продаж",
       "representativeQueries": [
         "дозвіл на забій",
@@ -1686,10 +1686,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbit-cooperatives",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbit-cooperatives",
       "displayName": "Кооперативи та об'єднання кролівників",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbit-cooperatives",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbit-cooperatives",
       "description": "Спільний збут, закупівля кормів та юридичні основи кооперації",
       "representativeQueries": [
         "об'єднання фермерів кролі",
@@ -1700,10 +1700,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:import-export-rabbits",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:import-export-rabbits",
       "displayName": "Імпорт та експорт племінних кролів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/import-export-rabbits",
+      "url": "https://krolivnytstvo-ua.pages.dev/import-export-rabbits",
       "description": "Митні й ветеринарні вимоги при перетині кордону України",
       "representativeQueries": [
         "ввезення кролів україна",
@@ -1714,10 +1714,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:sales",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:sales",
       "displayName": "Збут кролятини",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/sales",
+      "url": "https://krolivnytstvo-ua.pages.dev/sales",
       "description": "Канали продажу, ціни, документи, помилки",
       "representativeQueries": [
         "де продати кролів",
@@ -1728,10 +1728,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:profit-calculator",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:profit-calculator",
       "displayName": "Калькулятор рентабельності",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/profit-calculator",
+      "url": "https://krolivnytstvo-ua.pages.dev/profit-calculator",
       "description": "Розрахуй прибуток під свої параметри",
       "representativeQueries": [
         "скільки заробити на кролях",
@@ -1742,10 +1742,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:culling",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:culling",
       "displayName": "Вибраковка",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/culling",
+      "url": "https://krolivnytstvo-ua.pages.dev/culling",
       "description": "Критерії браковки молодняку, самок і самців",
       "representativeQueries": [
         "відставання в рості",
@@ -1756,10 +1756,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:composting",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:composting",
       "displayName": "Переробка гною",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/composting",
+      "url": "https://krolivnytstvo-ua.pages.dev/composting",
       "description": "Компост, вермікомпост, гнойовий чай — методи і норми внесення",
       "representativeQueries": [
         "як компостувати гній кролів",
@@ -1770,10 +1770,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:apartment-proofing",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:apartment-proofing",
       "displayName": "Кролик-пруфінг квартири",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/apartment-proofing",
+      "url": "https://krolivnytstvo-ua.pages.dev/apartment-proofing",
       "description": "Дроти, меблі, кімнатні рослини — як зробити простір безпечним",
       "representativeQueries": [
         "кролик гризе дроти",
@@ -1784,10 +1784,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:litter-training",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:litter-training",
       "displayName": "Привчання до лотка",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/litter-training",
+      "url": "https://krolivnytstvo-ua.pages.dev/litter-training",
       "description": "Техніка, помилки та чому кролик все одно мітить",
       "representativeQueries": [
         "привчання до лотка",
@@ -1798,10 +1798,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:enrichment",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:enrichment",
       "displayName": "Збагачення середовища",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/enrichment",
+      "url": "https://krolivnytstvo-ua.pages.dev/enrichment",
       "description": "Іграшки, нудьга та стимуляція для кролика вдома",
       "representativeQueries": [
         "іграшки для кролика",
@@ -1812,10 +1812,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:companion-bonding",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:companion-bonding",
       "displayName": "Один чи два кролики",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/companion-bonding",
+      "url": "https://krolivnytstvo-ua.pages.dev/companion-bonding",
       "description": "Соціальна природа кролика та знайомство пари вдома",
       "representativeQueries": [
         "один кролик чи два",
@@ -1826,10 +1826,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:pet-travel",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:pet-travel",
       "displayName": "Кролик у подорожі",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/pet-travel",
+      "url": "https://krolivnytstvo-ua.pages.dev/pet-travel",
       "description": "Переліт, готель, переїзд з улюбленцем без стресу",
       "representativeQueries": [
         "подорож з кроликом",
@@ -1840,10 +1840,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:senior-rabbit",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:senior-rabbit",
       "displayName": "Кролик похилого віку",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/senior-rabbit",
+      "url": "https://krolivnytstvo-ua.pages.dev/senior-rabbit",
       "description": "Артрит, вікові зміни, якість життя та складні рішення",
       "representativeQueries": [
         "кролик похилого віку",
@@ -1854,10 +1854,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:calendar",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:calendar",
       "displayName": "Сезонний календар",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/calendar",
+      "url": "https://krolivnytstvo-ua.pages.dev/calendar",
       "description": "Що робити по місяцях",
       "representativeQueries": [
         "тепла вода взимку",
@@ -1868,10 +1868,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:tips",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:tips",
       "displayName": "Поради",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/tips",
+      "url": "https://krolivnytstvo-ua.pages.dev/tips",
       "description": "Практичні поради господаря",
       "representativeQueries": [
         "йод для кролів",
@@ -1882,10 +1882,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:breeding-herd",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:breeding-herd",
       "displayName": "Маточне поголів'я",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/breeding-herd",
+      "url": "https://krolivnytstvo-ua.pages.dev/breeding-herd",
       "description": "Скільки самок потрібно для вашої цілі",
       "representativeQueries": [
         "починати з скількох самок",
@@ -1896,10 +1896,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:seasonal-spring",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:seasonal-spring",
       "displayName": "Весна: кокцидіоз",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/seasonal-spring",
+      "url": "https://krolivnytstvo-ua.pages.dev/seasonal-spring",
       "description": "Сплеск кокцидіозу після зими — молодняк у зоні ризику",
       "representativeQueries": [
         "пропойка молодняк весна",
@@ -1910,10 +1910,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:seasonal-summer",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:seasonal-summer",
       "displayName": "Літо: міаз (личинки мух)",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/seasonal-summer",
+      "url": "https://krolivnytstvo-ua.pages.dev/seasonal-summer",
       "description": "Зелена муха — смерть за 24 години без лікування",
       "representativeQueries": [
         "зелена муха кролик",
@@ -1924,10 +1924,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:heat-stroke",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:heat-stroke",
       "displayName": "Спека",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/heat-stroke",
+      "url": "https://krolivnytstvo-ua.pages.dev/heat-stroke",
       "description": "Перегрів, симптоми та швидка допомога при спеці",
       "representativeQueries": [
         "кролик важко дихає",
@@ -1938,10 +1938,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:sun-protection",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:sun-protection",
       "displayName": "Захист від сонця та затінення",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/sun-protection",
+      "url": "https://krolivnytstvo-ua.pages.dev/sun-protection",
       "description": "Тінь — перший крок захисту, ще до вентиляції й води",
       "representativeQueries": [
         "тінь для кролика",
@@ -1952,10 +1952,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:seasonal-autumn",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:seasonal-autumn",
       "displayName": "Осінь: підготовка до зими",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/seasonal-autumn",
+      "url": "https://krolivnytstvo-ua.pages.dev/seasonal-autumn",
       "description": "Чеклист: вакцинація, утеплення, поїлки, корм",
       "representativeQueries": [
         "підготовка до зими",
@@ -1966,10 +1966,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:ear-frostbite",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:ear-frostbite",
       "displayName": "Обмороження вух",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/ear-frostbite",
+      "url": "https://krolivnytstvo-ua.pages.dev/ear-frostbite",
       "description": "Волога + мороз — головна причина обмороження у дорослих кролів",
       "representativeQueries": [
         "обмороження вух кролик",
@@ -1980,10 +1980,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:breed-standards",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:breed-standards",
       "displayName": "Стандарти порід",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/breed-standards",
+      "url": "https://krolivnytstvo-ua.pages.dev/breed-standards",
       "description": "Офіційні стандарти, породні ознаки та вимоги до кролів",
       "representativeQueries": [
         "полтавське срібло стандарт",
@@ -1994,10 +1994,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbit-conformation",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbit-conformation",
       "displayName": "Екстер'єр кроля",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbit-conformation",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbit-conformation",
       "description": "Будова тіла, оцінка голови, корпусу, лап та вух",
       "representativeQueries": [
         "оцінка будови тіла кроля",
@@ -2008,10 +2008,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:breeding-evaluation",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:breeding-evaluation",
       "displayName": "Племінна оцінка",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/breeding-evaluation",
+      "url": "https://krolivnytstvo-ua.pages.dev/breeding-evaluation",
       "description": "Вага, розвиток, продуктивність та відбір у плем'я",
       "representativeQueries": [
         "відбір у плем'я",
@@ -2022,10 +2022,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:coat-colors-evaluation",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:coat-colors-evaluation",
       "displayName": "Оцінка забарвлення",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/coat-colors-evaluation",
+      "url": "https://krolivnytstvo-ua.pages.dev/coat-colors-evaluation",
       "description": "Породні кольори, малюнки та дефекти забарвлення",
       "representativeQueries": [
         "дефекти забарвлення шерсті кролів",
@@ -2036,10 +2036,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:fur-evaluation",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:fur-evaluation",
       "displayName": "Оцінка хутра",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/fur-evaluation",
+      "url": "https://krolivnytstvo-ua.pages.dev/fur-evaluation",
       "description": "Густота, структура, довжина та якість хутра",
       "representativeQueries": [
         "як оцінити якість хутра",
@@ -2050,10 +2050,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:replacement-stock",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:replacement-stock",
       "displayName": "Відбір ремонтного молодняку",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/replacement-stock",
+      "url": "https://krolivnytstvo-ua.pages.dev/replacement-stock",
       "description": "Як правильно залишати молодняк для племінної роботи",
       "representativeQueries": [
         "як обрати ремонтний молодняк",
@@ -2064,10 +2064,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:dna-testing",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:dna-testing",
       "displayName": "ДНК-тест на породність і батьківство",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/dna-testing",
+      "url": "https://krolivnytstvo-ua.pages.dev/dna-testing",
       "description": "Коли паперовий родовід варто підкріпити генетичним підтвердженням",
       "representativeQueries": [
         "днк тест кролик",
@@ -2078,10 +2078,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:disqualifying-faults",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:disqualifying-faults",
       "displayName": "Дискваліфікаційні вади",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/disqualifying-faults",
+      "url": "https://krolivnytstvo-ua.pages.dev/disqualifying-faults",
       "description": "Причини вибраковки та недопуску до виставок",
       "representativeQueries": [
         "причини дискваліфікації кроля на виставці",
@@ -2092,10 +2092,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:pedigree-records",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:pedigree-records",
       "displayName": "Родоводи та племінний облік",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/pedigree-records",
+      "url": "https://krolivnytstvo-ua.pages.dev/pedigree-records",
       "description": "Ведення родоводів, карток та племінної документації",
       "representativeQueries": [
         "на що дивитись при купівлі плідника",
@@ -2106,10 +2106,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:select-buck",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:select-buck",
       "displayName": "Вибір племінного самця",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/select-buck",
+      "url": "https://krolivnytstvo-ua.pages.dev/select-buck",
       "description": "На що звертати увагу при купівлі плідника",
       "representativeQueries": [
         "на що дивитись при купівлі плідника",
@@ -2120,10 +2120,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:select-doe",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:select-doe",
       "displayName": "Вибір племінної самки",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/select-doe",
+      "url": "https://krolivnytstvo-ua.pages.dev/select-doe",
       "description": "Оцінка продуктивності та материнських якостей",
       "representativeQueries": [
         "самка для розведення",
@@ -2134,10 +2134,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:show-preparation",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:show-preparation",
       "displayName": "Підготовка до виставки",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/show-preparation",
+      "url": "https://krolivnytstvo-ua.pages.dev/show-preparation",
       "description": "Документи, догляд та транспортування виставкових кролів",
       "representativeQueries": [
         "підготовка до виставки",
@@ -2148,10 +2148,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:show-scoring",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:show-scoring",
       "displayName": "Система оцінювання",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/show-scoring",
+      "url": "https://krolivnytstvo-ua.pages.dev/show-scoring",
       "description": "Бали, критерії та робота експертів на виставках",
       "representativeQueries": [
         "як нараховуються бали на виставці",
@@ -2162,10 +2162,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:show-judging",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:show-judging",
       "displayName": "Суддівство на виставках",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/show-judging",
+      "url": "https://krolivnytstvo-ua.pages.dev/show-judging",
       "description": "Порядок оцінки кролів, класи, нагороди та картка судді",
       "representativeQueries": [
         "best in show",
@@ -2176,10 +2176,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:slaughter",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:slaughter",
       "displayName": "Забій та переробка",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/slaughter",
+      "url": "https://krolivnytstvo-ua.pages.dev/slaughter",
       "description": "Підготовка, технологія, зберігання",
       "representativeQueries": [
         "дієтичне м'ясо кролика",
@@ -2190,10 +2190,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:fur-processing",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:fur-processing",
       "displayName": "Шкура та пух",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/fur-processing",
+      "url": "https://krolivnytstvo-ua.pages.dev/fur-processing",
       "description": "Знімання, виправка, вичинення та збір пуху",
       "representativeQueries": [
         "забійний вихід шкурки",
@@ -2204,10 +2204,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:recipes",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:recipes",
       "displayName": "Рецепти",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/recipes",
+      "url": "https://krolivnytstvo-ua.pages.dev/recipes",
       "description": "Тушонка, копчення, смаження кролика",
       "representativeQueries": [
         "кролик в автоклаві",
@@ -2218,10 +2218,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:feeding-automation",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:feeding-automation",
       "displayName": "Автоматизація годівлі та напування",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/feeding-automation",
+      "url": "https://krolivnytstvo-ua.pages.dev/feeding-automation",
       "description": "Бункерні годівниці з таймером, ніпельні системи, дозатори комбікорму",
       "representativeQueries": [
         "бункерна годівниця з таймером",
@@ -2232,10 +2232,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:climate-automation",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:climate-automation",
       "displayName": "Автоматичний контроль мікроклімату",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/climate-automation",
+      "url": "https://krolivnytstvo-ua.pages.dev/climate-automation",
       "description": "Датчики температури, вологості й аміаку зі сповіщеннями та автовентиляцією",
       "representativeQueries": [
         "датчик температури кролятник",
@@ -2246,10 +2246,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:farm-management-software",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:farm-management-software",
       "displayName": "Програми обліку господарства",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/farm-management-software",
+      "url": "https://krolivnytstvo-ua.pages.dev/farm-management-software",
       "description": "Цифровий журнал замість паперового: окроли, вакцинації, вага, родоводи",
       "representativeQueries": [
         "програма обліку кролів",
@@ -2260,10 +2260,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:farm-monitoring",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:farm-monitoring",
       "displayName": "Відеоспостереження та моніторинг",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/farm-monitoring",
+      "url": "https://krolivnytstvo-ua.pages.dev/farm-monitoring",
       "description": "Камери для контролю окролу вночі та віддаленого нагляду за молодняком",
       "representativeQueries": [
         "камера для окролу",
@@ -2274,10 +2274,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:smart-farm",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:smart-farm",
       "displayName": "Смарт-ферма: інтеграція систем",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/smart-farm",
+      "url": "https://krolivnytstvo-ua.pages.dev/smart-farm",
       "description": "Коли годівля, мікроклімат і облік працюють як єдина система",
       "representativeQueries": [
         "інтеграція систем ферми",
@@ -2288,10 +2288,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:equipment",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:equipment",
       "displayName": "Обладнання",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/equipment",
+      "url": "https://krolivnytstvo-ua.pages.dev/equipment",
       "description": "Гранулятор, екструдер, траворізка, змішувач",
       "representativeQueries": [
         "рецепт притирочної суміші",
@@ -2302,10 +2302,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:tools",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:tools",
       "displayName": "Інструменти",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/tools",
+      "url": "https://krolivnytstvo-ua.pages.dev/tools",
       "description": "Що потрібно кролівнику в господарстві",
       "representativeQueries": [
         "інструменти для кролівництва",
@@ -2316,10 +2316,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rabbit-identification",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rabbit-identification",
       "displayName": "Ідентифікація: татуювання чи мікрочіп",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rabbit-identification",
+      "url": "https://krolivnytstvo-ua.pages.dev/rabbit-identification",
       "description": "Два способи назавжди позначити тварину",
       "representativeQueries": [
         "татуювання вухо кролик",
@@ -2329,10 +2329,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:vaccinations",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:vaccinations",
       "displayName": "Вакцинація",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/vaccinations",
+      "url": "https://krolivnytstvo-ua.pages.dev/vaccinations",
       "description": "Щеплення та графік",
       "representativeQueries": [
         "графік вакцинації кролів",
@@ -2343,10 +2343,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:water-medication",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:water-medication",
       "displayName": "Пропойка",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/water-medication",
+      "url": "https://krolivnytstvo-ua.pages.dev/water-medication",
       "description": "Дозування препаратів, вітаміни, йод, схеми пропойки",
       "representativeQueries": [
         "байкокс доза на літр води",
@@ -2357,10 +2357,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:medicines",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:medicines",
       "displayName": "Препарати",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/medicines",
+      "url": "https://krolivnytstvo-ua.pages.dev/medicines",
       "description": "Ліки, уколи, мазі та дозування",
       "representativeQueries": [
         "йод для кролів",
@@ -2371,10 +2371,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:med-storage",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:med-storage",
       "displayName": "Зберігання ліків",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/med-storage",
+      "url": "https://krolivnytstvo-ua.pages.dev/med-storage",
       "description": "Де і як правильно зберігати: холодильник, кімнатна температура, нюанси",
       "representativeQueries": [
         "холодильник ліки кролі",
@@ -2385,10 +2385,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:drug-compatibility",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:drug-compatibility",
       "displayName": "Сумісність препаратів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/drug-compatibility",
+      "url": "https://krolivnytstvo-ua.pages.dev/drug-compatibility",
       "description": "Що можна разом, що заборонено, небезпечні ліки",
       "representativeQueries": [
         "дисбактеріоз від антибіотиків",
@@ -2399,10 +2399,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:pain-management",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:pain-management",
       "displayName": "Знеболення та аналгезія",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/pain-management",
+      "url": "https://krolivnytstvo-ua.pages.dev/pain-management",
       "description": "Шкала гримаси болю, препарати, ознаки болю",
       "representativeQueries": [
         "кролик не їсть біль",
@@ -2413,10 +2413,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:dosage-calculator",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:dosage-calculator",
       "displayName": "Калькулятор дозування",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/dosage-calculator",
+      "url": "https://krolivnytstvo-ua.pages.dev/dosage-calculator",
       "description": "Розрахунок дози препарату за вагою кроля",
       "representativeQueries": [
         "розрахунок дози за вагою кроля",
@@ -2427,10 +2427,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:treatment",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:treatment",
       "displayName": "Схеми лікування",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/treatment",
+      "url": "https://krolivnytstvo-ua.pages.dev/treatment",
       "description": "Покрокові схеми при хворобах",
       "representativeQueries": [
         "перша допомога кролику",
@@ -2441,10 +2441,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:first-aid",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:first-aid",
       "displayName": "Перша допомога",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/first-aid",
+      "url": "https://krolivnytstvo-ua.pages.dev/first-aid",
       "description": "Екстрені ситуації та аптечка",
       "representativeQueries": [
         "еспумізан для кролів",
@@ -2455,10 +2455,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:diet-therapy",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:diet-therapy",
       "displayName": "Дієтична терапія",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/diet-therapy",
+      "url": "https://krolivnytstvo-ua.pages.dev/diet-therapy",
       "description": "Лікувальний раціон при хворобах ШКТ та реабілітація після лікування",
       "representativeQueries": [
         "лікувальний раціон кролів",
@@ -2469,10 +2469,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:anesthesia-care",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:anesthesia-care",
       "displayName": "Премедикація, анестезія, післяопераційний догляд",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/anesthesia-care",
+      "url": "https://krolivnytstvo-ua.pages.dev/anesthesia-care",
       "description": "Підготовка до операції, що відбувається під наркозом, догляд удома",
       "representativeQueries": [
         "післяопераційний догляд кролика",
@@ -2483,10 +2483,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:antibiotic-therapy",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:antibiotic-therapy",
       "displayName": "Антибіотикотерапія",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/antibiotic-therapy",
+      "url": "https://krolivnytstvo-ua.pages.dev/antibiotic-therapy",
       "description": "Відповідальне застосування антибіотиків: вибір препарату, протипоказання, резистентність",
       "representativeQueries": [
         "небезпечні антибіотики кролів",
@@ -2497,10 +2497,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:necropsy",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:necropsy",
       "displayName": "Некропсія / розтин",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/necropsy",
+      "url": "https://krolivnytstvo-ua.pages.dev/necropsy",
       "description": "Як провести розтин і що шукати",
       "representativeQueries": [
         "як провести розтин кролика вдома",
@@ -2511,10 +2511,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:neutering",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:neutering",
       "displayName": "Кастрація та стерилізація",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/neutering",
+      "url": "https://krolivnytstvo-ua.pages.dev/neutering",
       "description": "Операції, ризики, рак матки, догляд після стерилізації",
       "representativeQueries": [
         "стерилізація декоративного кроля",
@@ -2525,10 +2525,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:lab-diagnostics",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:lab-diagnostics",
       "displayName": "Лабораторна діагностика",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/lab-diagnostics",
+      "url": "https://krolivnytstvo-ua.pages.dev/lab-diagnostics",
       "description": "Лабораторії, аналізи, як відібрати зразки",
       "representativeQueries": [
         "аналіз калу кролика на кокцидії",
@@ -2539,10 +2539,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:treatment-log",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:treatment-log",
       "displayName": "Журнал лікувань та документація",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/treatment-log",
+      "url": "https://krolivnytstvo-ua.pages.dev/treatment-log",
       "description": "Як вести записи вакцинацій, дегельмінтизації, лікувань і звернень до ветлікаря",
       "representativeQueries": [
         "історія хвороб кролика",
@@ -2553,10 +2553,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:vaccine-reactions",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:vaccine-reactions",
       "displayName": "Побічні реакції на вакцинацію",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/vaccine-reactions",
+      "url": "https://krolivnytstvo-ua.pages.dev/vaccine-reactions",
       "description": "Коли норма, а коли невідкладна допомога",
       "representativeQueries": [
         "реакція на вакцину кролик",
@@ -2566,10 +2566,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:bite-wound-care",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:bite-wound-care",
       "displayName": "Перша допомога при укушених ранах",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/bite-wound-care",
+      "url": "https://krolivnytstvo-ua.pages.dev/bite-wound-care",
       "description": "Чому укуси небезпечні саме прихованою інфекцією",
       "representativeQueries": [
         "укус кролика лікування",
@@ -2578,10 +2578,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:palliative-care",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:palliative-care",
       "displayName": "Паліативний догляд і хронічний біль",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/palliative-care",
+      "url": "https://krolivnytstvo-ua.pages.dev/palliative-care",
       "description": "Коли вилікувати вже не можна, але можна підтримати якість життя",
       "representativeQueries": [
         "хронічний біль кролик",
@@ -2590,10 +2590,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:rhdv-strains",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:rhdv-strains",
       "displayName": "RHDV1 проти RHDV2",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/rhdv-strains",
+      "url": "https://krolivnytstvo-ua.pages.dev/rhdv-strains",
       "description": "Два штами ВГХК з мінімальним перехресним захистом вакцин",
       "representativeQueries": [
         "rhdv1 rhdv2 різниця",
@@ -2603,10 +2603,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:sexing",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:sexing",
       "displayName": "Визначення статі",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/sexing",
+      "url": "https://krolivnytstvo-ua.pages.dev/sexing",
       "description": "Від новонароджених до дорослих — техніка, помилки, терміни",
       "representativeQueries": [
         "як визначити стать кролика самому",
@@ -2617,10 +2617,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:vet-injections",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:vet-injections",
       "displayName": "Ін'єкції",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/vet-injections",
+      "url": "https://krolivnytstvo-ua.pages.dev/vet-injections",
       "description": "Підшкірно та внутрішньом'язово — місця, голки, техніка",
       "representativeQueries": [
         "сідничний нерв кролик",
@@ -2631,10 +2631,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:vet-oral-meds",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:vet-oral-meds",
       "displayName": "Таблетки та суспензії",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/vet-oral-meds",
+      "url": "https://krolivnytstvo-ua.pages.dev/vet-oral-meds",
       "description": "Як дати ліки кролю без стресу та втрат дози",
       "representativeQueries": [
         "дати ліки кролю",
@@ -2645,10 +2645,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:vet-temperature",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:vet-temperature",
       "displayName": "Вимірювання температури",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/vet-temperature",
+      "url": "https://krolivnytstvo-ua.pages.dev/vet-temperature",
       "description": "Ректальний термометр, норми, тривожні значення",
       "representativeQueries": [
         "норма температури кролика",
@@ -2659,10 +2659,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:vet-fecal-sample",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:vet-fecal-sample",
       "displayName": "Збір калу на аналіз",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/vet-fecal-sample",
+      "url": "https://krolivnytstvo-ua.pages.dev/vet-fecal-sample",
       "description": "Як правильно взяти зразок для лабораторії",
       "representativeQueries": [
         "аналіз калу кролик",
@@ -2673,10 +2673,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:blood-test-reference",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:blood-test-reference",
       "displayName": "Аналіз крові кролика",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/blood-test-reference",
+      "url": "https://krolivnytstvo-ua.pages.dev/blood-test-reference",
       "description": "Норми показників гематології та біохімії — щоб розуміти висновок лабораторії",
       "representativeQueries": [
         "аналіз крові кролика",
@@ -2687,10 +2687,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:farm-brand",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:farm-brand",
       "displayName": "Бренд господарства",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/farm-brand",
+      "url": "https://krolivnytstvo-ua.pages.dev/farm-brand",
       "description": "Як створити бренд кролівницького господарства: назва, логотип, історія, торговельна марка, права на логотип та чесні слова в назві й оголошеннях.",
       "representativeQueries": [
         "бренд господарства",
@@ -2701,10 +2701,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:animal-photo-video",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:animal-photo-video",
       "displayName": "Фото і відео кролів для продажу",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/animal-photo-video",
+      "url": "https://krolivnytstvo-ua.pages.dev/animal-photo-video",
       "description": "Як знімати кролів для оголошення: які кадри потрібні, світло без спалаху, безпечне тримання тварини, сценарій відео та чесність фото.",
       "representativeQueries": [
         "фото і відео кролів для продажу",
@@ -2715,10 +2715,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:social-media",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:social-media",
       "displayName": "Соцмережі та Telegram-канал господарства",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/social-media",
+      "url": "https://krolivnytstvo-ua.pages.dev/social-media",
       "description": "Як вести Telegram-канал і сторінки кролівницького господарства: запуск, типи постів, план публікацій, шаблони та правила Meta щодо продажу тварин.",
       "representativeQueries": [
         "соцмережі та telegram-канал господарства",
@@ -2729,10 +2729,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:sale-listings",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:sale-listings",
       "displayName": "Оголошення про продаж кролів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/sale-listings",
+      "url": "https://krolivnytstvo-ua.pages.dev/sale-listings",
       "description": "Що писати в оголошенні про продаж кролів: заголовок, обов'язкові дані, конструктор тексту, де публікувати, захист від шахраїв і що каже закон.",
       "representativeQueries": [
         "оголошення про продаж кролів",
@@ -2743,10 +2743,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:after-sale-support",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:after-sale-support",
       "displayName": "Супровід покупця після продажу кролика",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/after-sale-support",
+      "url": "https://krolivnytstvo-ua.pages.dev/after-sale-support",
       "description": "Що передати новому власнику кролика, як пройти перші дні, перейти на інший корм, які ознаки тривоги та як підтримувати зв'язок після продажу.",
       "representativeQueries": [
         "супровід покупця після продажу кролика",
@@ -2757,10 +2757,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:breeding-stock-pricing",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:breeding-stock-pricing",
       "displayName": "Ціноутворення племінних кролів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/breeding-stock-pricing",
+      "url": "https://krolivnytstvo-ua.pages.dev/breeding-stock-pricing",
       "description": "Від чого залежить ціна племінного кролика: чинники ціни, три рівні тварин, калькулятор собівартості, ринок, торг та різниця між авансом і завдатком.",
       "representativeQueries": [
         "ціноутворення племінних кролів",
@@ -2771,10 +2771,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:reviews-reputation",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:reviews-reputation",
       "displayName": "Відгуки, репутація і скарги покупців",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/reviews-reputation",
+      "url": "https://krolivnytstvo-ua.pages.dev/reviews-reputation",
       "description": "Як збирати відгуки та відповідати на скарги й неправдиві відгуки покупців кролів: порядок дій, шаблони відповідей і права споживачів.",
       "representativeQueries": [
         "відгуки, репутація і скарги покупців",
@@ -2785,10 +2785,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:craft-meat",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:craft-meat",
       "displayName": "Кролівництво від А до Я — облік, догляд та лікування кролів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/craft-meat",
+      "url": "https://krolivnytstvo-ua.pages.dev/craft-meat",
       "description": "Сучасна платформа для кролівників: облік поголів'я, годівля, вакцинація, лікування, розведення та ведення домашнього господарства крок за кроком.",
       "representativeQueries": [
         "кролівництво від а до я — облік, догляд та лікування кролів",
@@ -2799,10 +2799,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:craft-fur",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:craft-fur",
       "displayName": "Кролівництво від А до Я — облік, догляд та лікування кролів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/craft-fur",
+      "url": "https://krolivnytstvo-ua.pages.dev/craft-fur",
       "description": "Сучасна платформа для кролівників: облік поголів'я, годівля, вакцинація, лікування, розведення та ведення домашнього господарства крок за кроком.",
       "representativeQueries": [
         "кролівництво від а до я — облік, догляд та лікування кролів",
@@ -2813,10 +2813,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:craft-angora",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:craft-angora",
       "displayName": "Кролівництво від А до Я — облік, догляд та лікування кролів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/craft-angora",
+      "url": "https://krolivnytstvo-ua.pages.dev/craft-angora",
       "description": "Сучасна платформа для кролівників: облік поголів'я, годівля, вакцинація, лікування, розведення та ведення домашнього господарства крок за кроком.",
       "representativeQueries": [
         "кролівництво від а до я — облік, догляд та лікування кролів",
@@ -2827,10 +2827,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:craft-selling",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:craft-selling",
       "displayName": "Кролівництво від А до Я — облік, догляд та лікування кролів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/craft-selling",
+      "url": "https://krolivnytstvo-ua.pages.dev/craft-selling",
       "description": "Сучасна платформа для кролівників: облік поголів'я, годівля, вакцинація, лікування, розведення та ведення домашнього господарства крок за кроком.",
       "representativeQueries": [
         "кролівництво від а до я — облік, догляд та лікування кролів",
@@ -2841,10 +2841,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:dates-calculator",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:dates-calculator",
       "displayName": "Кролівництво від А до Я — облік, догляд та лікування кролів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/dates-calculator",
+      "url": "https://krolivnytstvo-ua.pages.dev/dates-calculator",
       "description": "Сучасна платформа для кролівників: облік поголів'я, годівля, вакцинація, лікування, розведення та ведення домашнього господарства крок за кроком.",
       "representativeQueries": [
         "кролівництво від а до я — облік, догляд та лікування кролів",
@@ -2854,20 +2854,20 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:how-accounting-works",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:how-accounting-works",
       "displayName": "Як працює облік",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/how-accounting-works",
+      "url": "https://krolivnytstvo-ua.pages.dev/how-accounting-works",
       "description": "Наочна схема того, як у кабінеті кролівника дані рухаються між розділами: підбір пар, парування, відлучення, відгодівля, продаж, фінанси, історія клітки та статистика.",
       "representativeQueries": [
         "як працює облік"
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:security-ai",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:security-ai",
       "displayName": "Безпека та ШІ",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/security-ai",
+      "url": "https://krolivnytstvo-ua.pages.dev/security-ai",
       "description": "Як самостійно перевірити платформу «Кролівництво від А до Я» на сервісах безпеки та як матеріали сайту підготовлені для систем штучного інтелекту.",
       "representativeQueries": [
         "безпека та ші",
@@ -2877,20 +2877,20 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:platforms",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:platforms",
       "displayName": "Дружні платформи",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/platforms",
+      "url": "https://krolivnytstvo-ua.pages.dev/platforms",
       "description": "Інші платформи про кролівництво, з якими ми обмінялися посиланнями: застосунки для обліку ферми та корисні сервіси для кролівників.",
       "representativeQueries": [
         "дружні платформи"
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:gift-certificate",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:gift-certificate",
       "displayName": "Подарунковий сертифікат",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/gift-certificate",
+      "url": "https://krolivnytstvo-ua.pages.dev/gift-certificate",
       "description": "Подарунковий сертифікат на доступ до кабінету обліку кролівника на 1, 3 або 6 місяців: з інвайт-кодом і привітанням для близької людини.",
       "representativeQueries": [
         "подарунковий сертифікат",
@@ -2901,10 +2901,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:market",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:market",
       "displayName": "Кролівництво від А до Я — облік, догляд та лікування кролів",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/market",
+      "url": "https://krolivnytstvo-ua.pages.dev/market",
       "description": "Сучасна платформа для кролівників: облік поголів'я, годівля, вакцинація, лікування, розведення та ведення домашнього господарства крок за кроком.",
       "representativeQueries": [
         "кролівництво від а до я — облік, догляд та лікування кролів",
@@ -2913,10 +2913,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:international",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:international",
       "displayName": "Інтернаціонал (EN, PL, CS, DE, FR, IT, ES)",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/international",
+      "url": "https://krolivnytstvo-ua.pages.dev/international",
       "description": "Коротке представлення платформи «Кролівництво від А до Я» для закордонних партнерів сімома мовами, пояснення чому сайт ведеться лише українською та контакти для співпраці.",
       "representativeQueries": [
         "інтернаціонал (en, pl, cs, de, fr, it, es)",
@@ -2927,10 +2927,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:nest-exit",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:nest-exit",
       "displayName": "Коли кроленята вилазять із гнізда",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/nest-exit",
+      "url": "https://krolivnytstvo-ua.pages.dev/nest-exit",
       "description": "У якому віці кроленята виходять із маточника, великий і малий окріл, причини раннього виходу та що робити.",
       "representativeQueries": [
         "коли кроленята вилазять із гнізда",
@@ -2941,10 +2941,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rabbit-farming-from-a-to-z-react.vercel.app:page:anti-fraud",
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:anti-fraud",
       "displayName": "Захист від шахрайства та Self-XSS",
       "type": "text/html",
-      "url": "https://rabbit-farming-from-a-to-z-react.vercel.app/anti-fraud",
+      "url": "https://krolivnytstvo-ua.pages.dev/anti-fraud",
       "description": "Що таке Self-XSS, фішинг та інші види шахрайства в інтернеті, як їх розпізнати, запобігти втраті доступу та що робити у разі підозри на злам.",
       "representativeQueries": [
         "захист від шахрайства та self-xss",

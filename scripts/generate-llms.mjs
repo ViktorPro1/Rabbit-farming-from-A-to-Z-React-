@@ -22,7 +22,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-const BASE_URL = "https://rabbit-farming-from-a-to-z-react.vercel.app";
+const BASE_URL = "https://krolivnytstvo-ua.pages.dev";
 const ROUTES_FILE = resolve(ROOT, "src/prerender-routes.ts");
 const LLMS_FILE = resolve(ROOT, "public/llms.txt");
 const TITLES_FILE = resolve(ROOT, "scripts/llms-titles.json");

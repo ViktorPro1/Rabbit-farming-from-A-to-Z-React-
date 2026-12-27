@@ -21,7 +21,7 @@ jobs:
     steps:
       - name: Завантажити sitemap.xml з живого сайту
         run: |
-          SITE_URL="https://rabbit-farming-from-a-to-z-react.vercel.app"
+          SITE_URL="https://krolivnytstvo-ua.pages.dev"
           curl -s "$SITE_URL/sitemap.xml" -o sitemap.xml
           echo "Sitemap завантажено, розмір: $(wc -c < sitemap.xml) байт"
 
@@ -130,9 +130,9 @@ jobs:
           fi
 
           jq -n \
-            --arg host "rabbit-farming-from-a-to-z-react.vercel.app" \
+            --arg host "krolivnytstvo-ua.pages.dev" \
             --arg key "df415ffabd8e42d9b8b01b173c87739e" \
-            --arg keyLocation "https://rabbit-farming-from-a-to-z-react.vercel.app/df415ffabd8e42d9b8b01b173c87739e.txt" \
+            --arg keyLocation "https://krolivnytstvo-ua.pages.dev/df415ffabd8e42d9b8b01b173c87739e.txt" \
             --argjson urlList "$(cat changed-urls.json)" \
             '{host: $host, key: $key, keyLocation: $keyLocation, urlList: $urlList}' \
             > payload.json

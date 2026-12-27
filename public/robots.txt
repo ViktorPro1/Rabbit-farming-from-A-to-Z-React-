@@ -2,8 +2,8 @@ User-agent: *
 Allow: /
 
 # AI/LLM context reference
-# llms.txt: https://rabbit-farming-from-a-to-z-react.vercel.app/llms.txt
-# llms-full.txt: https://rabbit-farming-from-a-to-z-react.vercel.app/llms-full.txt
+# llms.txt: https://krolivnytstvo-ua.pages.dev/llms.txt
+# llms-full.txt: https://krolivnytstvo-ua.pages.dev/llms-full.txt
 
 # AI-пошук, RAG та цитування в реальному часі
 User-agent: OAI-SearchBot
@@ -64,6 +64,6 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-Sitemap: https://rabbit-farming-from-a-to-z-react.vercel.app/sitemap.xml
+Sitemap: https://krolivnytstvo-ua.pages.dev/sitemap.xml
 
-Agentmap: https://rabbit-farming-from-a-to-z-react.vercel.app/.well-known/ard.json
+Agentmap: https://krolivnytstvo-ua.pages.dev/.well-known/ard.json

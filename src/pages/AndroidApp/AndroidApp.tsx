@@ -63,7 +63,7 @@ const AndroidApp = () => {
             <strong>Це безпечно?</strong>
             <p>
               Так. Застосунок підписаний цифровим ключем і є точною копією сайту
-              rabbit-farming-from-a-to-z-react.vercel.app — жодного стороннього
+              krolivnytstvo-ua.pages.dev — жодного стороннього
               коду.
             </p>
           </div>

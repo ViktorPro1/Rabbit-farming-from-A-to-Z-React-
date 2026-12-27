@@ -136,12 +136,12 @@ const CopyProtection = () => {
         <div className="cp-preview">"{preview}"</div>
         <p className="cp-link-text">Повний матеріал на платформі:</p>
         <a
-          href="https://rabbit-farming-from-a-to-z-react.vercel.app/"
+          href="https://krolivnytstvo-ua.pages.dev/"
           target="_blank"
           rel="noopener noreferrer"
           className="cp-link"
         >
-          🌐 rabbit-farming-from-a-to-z-react.vercel.app
+          🌐 krolivnytstvo-ua.pages.dev
         </a>
         <div className="cp-buttons">
           <button className="cp-btn-allow" onClick={handleAllowCopy}>

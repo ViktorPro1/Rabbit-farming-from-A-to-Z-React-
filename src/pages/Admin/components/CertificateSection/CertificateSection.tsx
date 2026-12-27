@@ -11,7 +11,7 @@ const WIDTH = 1200;
 const HEIGHT = 850;
 const FONT = '"Segoe UI", "Helvetica Neue", Arial, sans-serif';
 
-const PLATFORM_URL = "https://rabbit-farming-from-a-to-z-react.vercel.app";
+const PLATFORM_URL = "https://krolivnytstvo-ua.pages.dev";
 
 function termLabel(m: Months): string {
   if (m === 1) return "1 місяць";

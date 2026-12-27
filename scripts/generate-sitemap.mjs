@@ -3,7 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const BASE_URL = 'https://rabbit-farming-from-a-to-z-react.vercel.app';
+const BASE_URL = 'https://krolivnytstvo-ua.pages.dev';
 
 // Джерело правди — той самий масив, що й для prerender
 const routesFilePath = path.resolve(__dirname, '../src/prerender-routes.ts');

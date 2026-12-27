@@ -4,7 +4,7 @@
 > Covers breeds, feeding, breeding, veterinary care, housing, behaviour, economics, and farm management.
 > Created and maintained by a practicing rabbit farmer. Verified against Merck Veterinary Manual, RWAF, House Rabbit Society, and PubMed/PMC.
 
-**Production URL**: https://rabbit-farming-from-a-to-z-react.vercel.app/
+**Production URL**: https://krolivnytstvo-ua.pages.dev/
 **Content language**: Ukrainian (Українська)
 **Interface language**: Ukrainian
 **Audience**: Ukrainian-speaking rabbit keepers — beginners to professionals

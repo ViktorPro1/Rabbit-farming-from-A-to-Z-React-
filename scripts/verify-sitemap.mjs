@@ -15,7 +15,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const SITEMAP_URL =
     process.env.SITEMAP_URL ||
-    'https://rabbit-farming-from-a-to-z-react.vercel.app/sitemap.xml';
+    'https://krolivnytstvo-ua.pages.dev/sitemap.xml';
 
 // Дозволена похибка: якщо реальних URL менше, ніж
 // (очікувана кількість * MIN_RATIO), вважаємо це проблемою.
