@@ -29,6 +29,6 @@ export async function onRequestPost({ request }: { request: Request }): Promise<
         return Response.json({ success: true, id: info.messageId });
     } catch (err) {
         console.error('[send-email]', err);
-        return Response.json({ error: 'Failed to send email' }, { status: 502 });
+        return Response.json({ error: 'Failed to send email', reason: String(err) }, { status: 502 });
     }
 }
