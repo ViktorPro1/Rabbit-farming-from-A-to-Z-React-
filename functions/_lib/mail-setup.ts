@@ -1,5 +1,6 @@
 // Налаштування листів для Cloudflare: з'єднання з Gmail і вбудовані шаблони.
 import { connect } from 'node:tls';
+import nodemailer from 'nodemailer';
 import { transporter } from '../../api/_lib/email.js';
 import { registerTemplate } from '../../api/_lib/email-templates.js';
 import t1 from '../../api/_lib/email-templates/lyst-anons_novogo_funktsionalu.html';
@@ -43,15 +44,25 @@ registerTemplate('lyst-vidguk_pislya_probnogo.html', t18);
 registerTemplate('lyst-vitannya_pislya_reyestratsii.html', t19);
 
 // Cloudflare не дозволяє з'єднуватися з Gmail за IP-адресою, тому відкриваємо з'єднання за іменем сервера.
-type SocketCallback = (err: Error | null, options: false | { connection: unknown; secured: boolean }) => void;
+// Це той самий спосіб, з яким лист уже доходив із Cloudflare.
+const gmail = nodemailer.createTransport({
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true,
+    auth: {
+        user: process.env.GMAIL_USER,
+        pass: process.env.GMAIL_APP_PASSWORD,
+    },
+    getSocket(_options, callback) {
+        const socket = connect({ host: 'smtp.gmail.com', port: 465, servername: 'smtp.gmail.com' });
+        const onError = (err: Error) => callback(err, false);
+        socket.once('error', onError);
+        socket.once('secureConnect', () => {
+            socket.removeListener('error', onError);
+            callback(null, { connection: socket, secured: true });
+        });
+    },
+});
 
-const smtp = (transporter as unknown as { transporter: { getSocket: unknown } }).transporter;
-smtp.getSocket = (_options: unknown, callback: SocketCallback) => {
-    const socket = connect({ host: 'smtp.gmail.com', port: 465, servername: 'smtp.gmail.com' });
-    const onError = (err: Error) => callback(err, false);
-    socket.once('error', onError);
-    socket.once('secureConnect', () => {
-        socket.removeListener('error', onError);
-        callback(null, { connection: socket, secured: true });
-    });
-};
+// Листи з api/_lib надсилаються через це з'єднання.
+transporter.sendMail = gmail.sendMail.bind(gmail);

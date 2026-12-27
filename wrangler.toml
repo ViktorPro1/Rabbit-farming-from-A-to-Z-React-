@@ -3,7 +3,7 @@
 name = "krolivnytstvo-ua"
 pages_build_output_dir = "./dist"
 compatibility_date = "2026-12-26"
-compatibility_flags = ["nodejs_compat_v2", "nodejs_compat_populate_process_env"]
+compatibility_flags = ["nodejs_compat"]
 
 # Скопіюйте значення змінних типу Text із панелі Cloudflare між лапками.
 [vars]
