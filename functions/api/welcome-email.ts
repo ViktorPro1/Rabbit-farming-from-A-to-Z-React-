@@ -18,5 +18,10 @@ export async function onRequestPost({ request }: { request: Request }): Promise<
         subject: 'Вітаємо в «Кролівництво від А до Я»!',
         html,
     });
-    return Response.json(result, { status: result.success ? 200 : 502 });
+    // Змінено 2026-12-28: прибрано тимчасові діагностичні поля steps і reason із HTTP-відповіді
+    // (діагностика більше не потрібна після переходу на cloudflare:sockets; логи лишаються в консолі Cloudflare через sendWithTrace).
+    if (!result.success) {
+        return Response.json({ error: 'Failed to send welcome email' }, { status: 502 });
+    }
+    return Response.json({ success: true }, { status: 200 });
 }
