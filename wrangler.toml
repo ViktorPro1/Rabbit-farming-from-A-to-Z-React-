@@ -2,7 +2,8 @@
 # Паролі та секретні ключі сюди НЕ вписувати: вони залишаються в панелі Cloudflare.
 name = "krolivnytstvo-ua"
 pages_build_output_dir = "./dist"
-compatibility_date = "2024-09-23"
+# 2026-12-28: замінено compatibility_date = "2024-09-23" на "2026-12-26", бо на даті 2024-09-23 сучасні мережеві API Cloudflare (включно з коректною роботою сокетів і node:tls) не підтримувалися або працювали нестабільно.
+compatibility_date = "2026-12-26"
 compatibility_flags = ["nodejs_compat", "nodejs_compat_populate_process_env"]
 
 # Скопіюйте значення змінних типу Text із панелі Cloudflare між лапками.

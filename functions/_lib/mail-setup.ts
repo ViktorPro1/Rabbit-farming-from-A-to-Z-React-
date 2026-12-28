@@ -1,6 +1,7 @@
 // Налаштування листів для Cloudflare: з'єднання з Gmail і вбудовані шаблони.
-import { connect } from 'node:tls';
-import nodemailer from 'nodemailer';
+// 2026-12-28: видалено дубльований імпорт node:tls і nodemailer (createTransport з getSocket),
+// бо в Cloudflare Pages node:tls зависав без відповіді; тепер усі листи йдуть через спільний sendViaSmtp на базі cloudflare:sockets.
+import { sendViaSmtp } from './mailer.js';
 import { transporter } from '../../api/_lib/email.js';
 import { registerTemplate } from '../../api/_lib/email-templates.js';
 import t1 from '../../api/_lib/email-templates/lyst-anons_novogo_funktsionalu.html';
@@ -43,39 +44,8 @@ registerTemplate('lyst-skydannya_parolya.html', t17);
 registerTemplate('lyst-vidguk_pislya_probnogo.html', t18);
 registerTemplate('lyst-vitannya_pislya_reyestratsii.html', t19);
 
-// Cloudflare не дозволяє з'єднуватися з Gmail за IP-адресою, тому відкриваємо з'єднання за іменем сервера.
-// Це той самий спосіб, з яким лист уже доходив із Cloudflare.
-const gmail = nodemailer.createTransport({
-    host: 'smtp.gmail.com',
-    port: 465,
-    secure: true,
-    auth: {
-        user: process.env.GMAIL_USER,
-        pass: process.env.GMAIL_APP_PASSWORD,
-    },
-    getSocket(_options, callback) {
-        const socket = connect({ host: 'smtp.gmail.com', port: 465, servername: 'smtp.gmail.com' });
-        const onError = (err: Error) => callback(err, false);
-        socket.once('error', onError);
-        socket.once('secureConnect', () => {
-            socket.removeListener('error', onError);
-            callback(null, { connection: socket, secured: true });
-        });
-    },
-});
-
-// Листи з api/_lib надсилаються через це з'єднання.
-// Таймер не дає Cloudflare обірвати функцію, поки вона чекає на Gmail.
-transporter.sendMail = (async (mail: Parameters<typeof gmail.sendMail>[0]) => {
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    try {
-        return await Promise.race([
-            gmail.sendMail(mail),
-            new Promise<never>((_resolve, reject) => {
-                timer = setTimeout(() => reject(new Error('Gmail не відповів за 20 секунд')), 20000);
-            }),
-        ]);
-    } finally {
-        clearTimeout(timer);
-    }
-}) as typeof transporter.sendMail;
+// 2026-12-28: замінено власний transport gmail на базі node:tls (connect + getSocket) і окремий Promise.race таймер
+// на спільний sendViaSmtp з ./mailer.ts (нативний cloudflare:sockets із вбудованим таймаутом 20 секунд і закриттям сокета).
+// Листи з api/_lib на Cloudflare надсилаються через це з'єднання (файли api/ для Vercel не змінюються).
+transporter.sendMail = ((mail: Parameters<typeof sendViaSmtp>[0]) =>
+    sendViaSmtp(mail, { timeoutMs: 20000 })) as typeof transporter.sendMail;
