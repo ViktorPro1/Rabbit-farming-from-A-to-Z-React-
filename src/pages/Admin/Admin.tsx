@@ -247,29 +247,28 @@ export default function Admin({ session }: Props) {
       }
     }
 
-    // Змінено 2026-12-28: замість безумовної відправки листа про скасування підписки при кожному переході на "Пробний",
-    // тепер враховуємо наявність дати доступу (target?.access_until):
-    // - якщо дати доступу ще немає (або попередній тип був порожній) — це початок пробного періоду,
-    //   надсилаємо /api/notify-trial-started ("Ваш пробний період розпочато!") без листа про скасування;
-    // - якщо дата доступу вже була встановлена (і попередній тип не "trial" та не "vip") —
-    //   надсилаємо /api/notify-subscription-cancelled, як і раніше.
+    // Змінено 2026-12-28: замість поділу if/else за наявністю access_until (коли надсилався лише один лист),
+    // при переході на "Пробний" тепер:
+    // 1) завжди надсилаємо лист про початок пробного періоду (/api/notify-trial-started);
+    // 2) якщо попередній тип був не порожній і не "vip" (платний/засновник) — додатково надсилаємо
+    //    лист про скасування підписки (/api/notify-subscription-cancelled).
     if (planType === "trial" && previousPlanType !== "trial") {
       if (target?.email && target.email !== "—") {
-        if (!target.access_until || !previousPlanType) {
-          fetch("/api/notify-trial-started", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${session.access_token}`,
-            },
-            body: JSON.stringify({ email: target.email }),
-          }).catch((err) =>
-            console.error(
-              "Не вдалося надіслати лист про початок пробного періоду:",
-              err,
-            ),
-          );
-        } else if (previousPlanType !== "vip") {
+        fetch("/api/notify-trial-started", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${session.access_token}`,
+          },
+          body: JSON.stringify({ email: target.email }),
+        }).catch((err) =>
+          console.error(
+            "Не вдалося надіслати лист про початок пробного періоду:",
+            err,
+          ),
+        );
+
+        if (previousPlanType && previousPlanType !== "vip") {
           fetch("/api/notify-subscription-cancelled", {
             method: "POST",
             headers: {
