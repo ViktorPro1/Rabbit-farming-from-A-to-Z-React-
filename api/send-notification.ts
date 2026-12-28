@@ -89,6 +89,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             )
         );
 
+        // Додано: записуємо в лог причину кожної невдалої відправки (без ключів і адрес пристроїв).
+        for (const r of results) {
+            if (r.status === 'rejected') {
+                console.error('[send-notification] не надіслано:', r.reason?.statusCode, r.reason?.body || String(r.reason));
+            }
+        }
+
         res.status(200).json({
             sent: results.filter((r) => r.status === 'fulfilled').length,
             total: results.length,
