@@ -6,9 +6,11 @@ import type { DeactivatedUser } from "../types";
 interface Props {
   users: DeactivatedUser[];
   onRestore: (user: DeactivatedUser) => void;
+  // Додано: повне видалення користувача з усіма даними
+  onPurge: (user: DeactivatedUser) => void;
 }
 
-export function DeactivatedUsersSection({ users, onRestore }: Props) {
+export function DeactivatedUsersSection({ users, onRestore, onPurge }: Props) {
   if (users.length === 0) return null;
 
   return (
@@ -42,6 +44,14 @@ export function DeactivatedUsersSection({ users, onRestore }: Props) {
                     onClick={() => onRestore(user)}
                   >
                     Відновити
+                  </button>
+                  {/* Додано: видалення назавжди */}
+                  <button
+                    className="admin-btn-delete"
+                    style={{ marginLeft: "0.5rem" }}
+                    onClick={() => onPurge(user)}
+                  >
+                    Видалити
                   </button>
                 </td>
               </tr>

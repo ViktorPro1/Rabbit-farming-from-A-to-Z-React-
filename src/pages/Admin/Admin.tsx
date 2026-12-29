@@ -38,6 +38,8 @@ import { CertificateSection } from "./components/CertificateSection/CertificateS
 import { Bell, LayoutDashboard, Settings, Ticket, Users } from "lucide-react";
 import "./Admin.css";
 import "./AdminShell.css";
+// Додано: бакет фото — для повного видалення користувача
+import { PHOTO_BUCKET } from "../../utils/photoStorage";
 
 // Додано: розділи бічного меню адмінки
 const ADMIN_TABS = [
@@ -670,6 +672,54 @@ export default function Admin({ session }: Props) {
     await fetchDeactivated();
   }
 
+  // Додано: видаляє всі фото з папки користувача. Файли беремо порціями,
+  // поки папка не спорожніє.
+  async function removeUserPhotos(userId: string) {
+    const bucket = supabase.storage.from(PHOTO_BUCKET);
+    for (;;) {
+      const { data: files, error } = await bucket.list(userId, { limit: 100 });
+      if (error) throw error;
+      if (!files || files.length === 0) return;
+      const { data: removed, error: removeError } = await bucket.remove(
+        files.map((f) => `${userId}/${f.name}`),
+      );
+      if (removeError) throw removeError;
+      // заборона політикою RLS не повертає помилки, лише порожній список
+      if (!removed || removed.length === 0) {
+        throw new Error("Фото не видалились");
+      }
+    }
+  }
+
+  // Додано: повне видалення деактивованого користувача з усіма даними
+  async function handlePurgeUser(user: DeactivatedUser) {
+    const confirm = window.confirm(
+      `Назавжди видалити ${user.email}?\nБуде стерто обліковий запис, усі записи та фото. Відновити буде неможливо.`,
+    );
+    if (!confirm) return;
+
+    setPageError("");
+    try {
+      await removeUserPhotos(user.id);
+      const { error } = await supabase.rpc("admin_delete_user", {
+        p_user_id: user.id,
+      });
+      if (error) throw error;
+    } catch (err) {
+      console.error("Не вдалося повністю видалити користувача:", err);
+      const reason = (err as { message?: string }).message ?? "";
+      setPageError(`Не вдалося видалити користувача назавжди. ${reason}`);
+      return;
+    }
+
+    await Promise.all([
+      fetchCodes(),
+      fetchDeactivated(),
+      fetchLeads(),
+      fetchUserUsage(),
+    ]);
+  }
+
   function generateCode() {
     const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     let code = "KROL-";
@@ -744,6 +794,8 @@ export default function Admin({ session }: Props) {
             <DeactivatedUsersSection
               users={deactivated}
               onRestore={handleRestoreUser}
+              // Додано: повне видалення
+              onPurge={handlePurgeUser}
             />
           </div>
 
