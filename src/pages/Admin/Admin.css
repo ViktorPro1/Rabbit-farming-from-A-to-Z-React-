@@ -824,6 +824,7 @@
         transition: none !important;
     }
 }
+
 /* ── Бігучий рядок привітань ──────────────────────────────────────── */
 .admin-greeting-badge {
     display: inline-block;
@@ -875,5 +876,30 @@
 @media (min-width: 640px) {
     .admin-greeting-actions button {
         flex: 0 0 auto;
+    }
+}
+
+/* Кнопки дій у рядку деактивованого користувача */
+.admin-row-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: stretch;
+    gap: 0.5rem;
+}
+
+@media (max-width: 640px) {
+    .admin-row-actions {
+        flex-direction: column;
+        width: 6.5rem;
+        margin-left: auto;
+        gap: 0.35rem;
+    }
+}
+
+/* Довга пошта переноситься, щоб кнопки не виходили за край */
+@media (max-width: 640px) {
+    .admin-table tr:has(.admin-row-actions) td:nth-child(2) {
+        overflow-wrap: anywhere;
+        white-space: normal;
     }
 }

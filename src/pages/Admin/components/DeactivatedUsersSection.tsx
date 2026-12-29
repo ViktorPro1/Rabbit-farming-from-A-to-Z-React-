@@ -39,20 +39,23 @@ export function DeactivatedUsersSection({ users, onRestore, onPurge }: Props) {
                 <td>{i + 1}</td>
                 <td>{user.email}</td>
                 <td>
-                  <button
-                    className="admin-btn-add"
-                    onClick={() => onRestore(user)}
-                  >
-                    Відновити
-                  </button>
-                  {/* Додано: видалення назавжди */}
-                  <button
-                    className="admin-btn-delete"
-                    style={{ marginLeft: "0.5rem" }}
-                    onClick={() => onPurge(user)}
-                  >
-                    Видалити
-                  </button>
+                  {/* Змінено: кнопки в спільному контейнері замість marginLeft,
+                      щоб на телефоні стояли рівно одна під одною */}
+                  <div className="admin-row-actions">
+                    <button
+                      className="admin-btn-add"
+                      onClick={() => onRestore(user)}
+                    >
+                      Відновити
+                    </button>
+                    {/* Додано: видалення назавжди */}
+                    <button
+                      className="admin-btn-delete"
+                      onClick={() => onPurge(user)}
+                    >
+                      Видалити
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))}
