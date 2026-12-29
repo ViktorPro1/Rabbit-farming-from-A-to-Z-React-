@@ -71,8 +71,8 @@
 
 ```text
 # AI/LLM context reference
-# llms.txt: https://rabbit-farming-from-a-to-z-react.vercel.app/llms.txt
-# llms-full.txt: https://rabbit-farming-from-a-to-z-react.vercel.app/llms-full.txt
+# llms.txt: https://krolivnytstvo-ua.pages.dev/llms.txt
+# llms-full.txt: https://krolivnytstvo-ua.pages.dev/llms-full.txt
 ```
 
 і явні дозволи (`Allow: /`) для таких ботів:
@@ -168,3 +168,5 @@ Claude Code не читає `AGENTS.md` напряму, а читає `CLAUDE.md
 
 - [How Claude remembers your project, Claude Code Docs](https://code.claude.com/docs/en/memory)
 - [Rules, Cursor](https://cursor.com/help/customization/rules)
+
+<!-- Зміни 2026-12-29: згадки про хостинг Vercel і стару адресу замінено на Cloudflare Pages. Деталі: docs/Деплой/CLOUDFLARE_MIGRATION.md -->

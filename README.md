@@ -14,7 +14,7 @@
 
 Проєкт розроблений на **React 19 + TypeScript + Vite + Supabase** з акцентом на продуктивність, SEO, офлайн-режим і модульну архітектуру.
 
-**Відкрити застосунок:** https://rabbit-farming-from-a-to-z-react.vercel.app/
+**Відкрити застосунок:** https://krolivnytstvo-ua.pages.dev/
 
 ---
 
@@ -97,7 +97,7 @@
 | Шар         | Інструменти                                                           |
 | ----------- | --------------------------------------------------------------------- |
 | Frontend    | React 19, TypeScript 5, React Router 7, Vite 7                        |
-| Backend     | Supabase (PostgreSQL, Auth, Realtime), Vercel Serverless Functions    |
+| Backend     | Supabase (PostgreSQL, Auth, Realtime), Cloudflare Pages Functions    |
 | Сповіщення  | Web Push (VAPID), Nodemailer (Gmail SMTP), GitHub Actions cron        |
 | Моніторинг  | Sentry, Google Analytics 4, Google Search Console, Meta Pixel         |
 | Оптимізація | PWA, TWA, Service Worker, code splitting, prerender, JSON-LD, sitemap |
@@ -129,7 +129,7 @@ Production-збірка: `npm run build`. Тести: `npm test`. Змінні �
 - [Огляд проєкту та структура](docs/Архітектура/OVERVIEW.md)
 - [Тестування](docs/Тестування/TESTING.md) і [звіти якості](docs/Тестування/QUALITY_REPORTS.md)
 - [Безпека](docs/Розробка/SECURITY.md)
-- [Деплой](docs/Деплой/DEPLOYMENT.md): проєкт автоматично розгортається через Vercel
+- [Деплой](docs/Деплой/DEPLOYMENT.md): проєкт автоматично розгортається через Cloudflare Pages ([історія переїзду](docs/Деплой/CLOUDFLARE_MIGRATION.md))
 - [Roadmap](docs/Планування/ROADMAP.md)
 
 ---
@@ -163,9 +163,9 @@ The platform includes **200 knowledge-base topics and 12 articles** in 24 sectio
 The primary audience is Ukrainian rabbit farmers.
 
 **Live Demo:**  
-https://rabbit-farming-from-a-to-z-react.vercel.app/
+https://krolivnytstvo-ua.pages.dev/
 
-**Main technologies:** React, TypeScript, Vite, Supabase, PostgreSQL, PWA, Web Push, Vercel Serverless Functions, Vitest, Playwright and GitHub Actions.
+**Main technologies:** React, TypeScript, Vite, Supabase, PostgreSQL, PWA, Web Push, Cloudflare Pages Functions, Vitest, Playwright and GitHub Actions.
 
 ---
 
@@ -182,3 +182,5 @@ https://rabbit-farming-from-a-to-z-react.vercel.app/
 Якщо ви використовуєте цей проєкт у своєму продукті чи репозиторії,
 будь ласка, збережіть згадку про автора й додайте посилання на оригінал.
 Це прохання, а не додаткова умова ліцензії.
+
+<!-- Зміни 2026-12-29: згадки про хостинг Vercel і стару адресу замінено на Cloudflare Pages. Деталі: docs/Деплой/CLOUDFLARE_MIGRATION.md -->

@@ -53,8 +53,10 @@ Sentry має план **Developer**, який:
 3. Ініціалізуємо Sentry в `src/main.tsx`.
 4. Оновимо `logError.ts`, щоб він, крім `console.error`, ще й відправляв
    помилку в Sentry.
-5. DSN додамо як environment variable у Vercel (не хардкодимо в коді).
+5. DSN додамо як environment variable у Cloudflare (не хардкодимо в коді).
 
 Після цього кожна помилка, яка трапиться у користувача на сайті,
 з'явиться у тебе в панелі Sentry — з деталями, а не тільки здогадками
 "хтось написав, що щось не працює".
+
+<!-- Зміни 2026-12-29: згадки про хостинг Vercel і стару адресу замінено на Cloudflare Pages. Деталі: docs/Деплой/CLOUDFLARE_MIGRATION.md -->

@@ -33,15 +33,15 @@
 
 ### 1. `scripts/generate-llms.mjs` (Критично)
 * **Чому потрібен:** Зараз `llms.txt` застиг на відмітці 127 сторінок. Понад 60 нових розділів сайту (лікування, аптечка, нові породи, облік) ШІ-системи просто не бачать через `llms.txt`.
-* **Як працює:** Працює під час локальної збірки або на безкоштовному білді Vercel (`npm run build`). Автоматично зчитує `src/prerender-routes.ts` і генерує свіжий `public/llms.txt` перед кожним деплоєм (0$ витрат, без зовнішніх сервісів).
+* **Як працює:** Працює під час локальної збірки або на безкоштовному білді Cloudflare Pages (`npm run build`). Автоматично зчитує `src/prerender-routes.ts` і генерує свіжий `public/llms.txt` перед кожним деплоєм (0$ витрат, без зовнішніх сервісів).
 
 ### 2. Оновлений `public/robots.txt` (Рекомендовано)
 * **Чому потрібен:** Щоб AI-краулери знали, де шукати готовий контекст для швидкого парсингу, і не витрачали зайві запити.
 * **Що додати:**
   ```text
   # AI/LLM Context Reference
-  # llms.txt: https://rabbit-farming-from-a-to-z-react.vercel.app/llms.txt
-  # llms-full.txt: https://rabbit-farming-from-a-to-z-react.vercel.app/llms-full.txt
+  # llms.txt: https://krolivnytstvo-ua.pages.dev/llms.txt
+  # llms-full.txt: https://krolivnytstvo-ua.pages.dev/llms-full.txt
 
   # Дозвіл для AI-краулерів (пошук та цитування)
   User-agent: GPTBot
@@ -84,3 +84,5 @@
 1. Створити скрипт `scripts/generate-llms.mjs` для автоматичної підтримки актуальності `llms.txt` при кожній збірці.
 2. Доповнити `public/robots.txt` блоком для AI-пошуковиків.
 3. Додати `scripts/generate-llms.mjs` у команду збірки у `package.json` (`npm run build`).
+
+<!-- Зміни 2026-12-29: згадки про хостинг Vercel і стару адресу замінено на Cloudflare Pages. Деталі: docs/Деплой/CLOUDFLARE_MIGRATION.md -->

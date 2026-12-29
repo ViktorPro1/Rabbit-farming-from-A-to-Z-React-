@@ -10,10 +10,12 @@
 | PWA                    | `vite-plugin-pwa` генерує manifest і service worker; реєстрація налаштована на автоматичне оновлення.  |
 | Індексація             | Скрипт `scripts/generate-sitemap.mjs` запускається перед TypeScript-перевіркою та збіркою.             |
 | Пререндеринг           | `vite-prerender-plugin` використовує список маршрутів із `src/prerender-routes.ts`.                    |
-| Деплой                 | Vercel; `vercel.json` задає заголовки безпеки та SPA-rewrite.                                          |
+| Деплой                 | Cloudflare Pages; заголовки безпеки в `public/_headers`, функції в `functions/`.                                          |
 | Unit-тести             | Vitest з React Testing Library у JSDOM.                                                                |
 | E2E-тести              | Playwright у Chromium проти production-preview.                                                        |
 
 ## Як фіксувати нове рішення
 
 Додайте рядок до цієї таблиці, коли зміна суттєво впливає на архітектуру, безпеку, збірку, деплой або спосіб тестування. Вкажіть конкретний файл, де реалізовано рішення, і оновіть пов’язану документацію.
+
+<!-- Зміни 2026-12-29: згадки про хостинг Vercel і стару адресу замінено на Cloudflare Pages. Деталі: docs/Деплой/CLOUDFLARE_MIGRATION.md -->

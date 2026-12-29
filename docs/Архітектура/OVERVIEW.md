@@ -43,7 +43,7 @@
 - PostgreSQL
 - Authentication
 - Realtime
-- Vercel Serverless Functions (push-сповіщення, email)
+- Cloudflare Pages Functions (push-сповіщення, email)
 - Nodemailer (Gmail SMTP)
 - GitHub Actions (щоденний cron)
 - Sentry (error tracking)
@@ -117,3 +117,5 @@ api/
 ```
 
 Детальний опис файлів і папок — у [STRUCTURE.md](./STRUCTURE.md), маршрутів — у [approutes-map.md](./approutes-map.md).
+
+<!-- Зміни 2026-12-29: згадки про хостинг Vercel і стару адресу замінено на Cloudflare Pages. Деталі: docs/Деплой/CLOUDFLARE_MIGRATION.md -->

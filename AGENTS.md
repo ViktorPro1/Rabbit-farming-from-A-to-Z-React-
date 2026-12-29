@@ -18,7 +18,7 @@
 - PWA через vite-plugin-pwa
 - vite-prerender-plugin
 - lucide-react, qrcode.react, react-share, vanilla-cookieconsent
-- Деплой на Vercel і на Cloudflare Pages (krolivnytstvo-ua.pages.dev); серверні функції `api/` написані під Vercel
+- Деплой на Cloudflare Pages (krolivnytstvo-ua.pages.dev); Vercel лише перенаправляє стару адресу. Обробники `api/` написані у форматі Vercel і запускаються через перехідники `functions/`
 - Збірка (`npm run build`): генерація sitemap → генерація `llms.txt` → `tsc -b` → build.js; після збірки (`postbuild`): `llms-full.txt` і AI-каталог
 
 ## Структура
@@ -49,3 +49,5 @@
 ## Формат задач
 
 Задачу формулювати коротко і по суті: що зробити, де саме внести зміни. Без зайвих пояснень і розлогих вступів.
+
+<!-- Зміни 2026-12-29: згадки про хостинг Vercel і стару адресу замінено на Cloudflare Pages. Деталі: docs/Деплой/CLOUDFLARE_MIGRATION.md -->

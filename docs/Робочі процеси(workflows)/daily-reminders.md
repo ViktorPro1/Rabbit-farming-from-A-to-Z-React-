@@ -13,9 +13,9 @@
 
 ## Що робить
 
-Один крок: `curl -X POST` на `https://rabbit-farming-from-a-to-z-react.vercel.app/api/daily-reminders` із заголовком `x-push-secret`. Прапорець `-f` робить так, що workflow позначається невдалим, якщо endpoint повернув HTTP-помилку.
+Один крок: `curl -X POST` на `https://krolivnytstvo-ua.pages.dev/api/daily-reminders` із заголовком `x-push-secret`. Прапорець `-f` робить так, що workflow позначається невдалим, якщо endpoint повернув HTTP-помилку.
 
-Значення секрету береться з GitHub Secrets (`PUSH_SEND_SECRET`) і має збігатися зі змінною `PUSH_SEND_SECRET` на Vercel. Без правильного секрету endpoint відповідає `401`, а будь-який метод, крім `POST`, `405`.
+Значення секрету береться з GitHub Secrets (`PUSH_SEND_SECRET`) і має збігатися зі змінною `PUSH_SEND_SECRET` у Cloudflare. Без правильного секрету endpoint відповідає `401`, а будь-який метод, крім `POST`, `405`.
 
 ## Які перевірки виконує endpoint
 
@@ -49,3 +49,5 @@ Endpoint по черзі запускає 15 перевірок із `ALL_CHECKS
 - [Push-сповіщення](../Можливості/PUSH_NOTIFICATIONS.md)
 - [Email-система](../Розробка/EMAIL_SYSTEM.md)
 - [Змінні оточення](../Розробка/ENVIRONMENT.md)
+
+<!-- Зміни 2026-12-29: згадки про хостинг Vercel і стару адресу замінено на Cloudflare Pages. Деталі: docs/Деплой/CLOUDFLARE_MIGRATION.md -->

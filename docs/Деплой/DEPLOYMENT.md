@@ -2,28 +2,23 @@
 
 Цей документ описує варіанти деплою проекту.
 
-## Публікація на Vercel
+## Публікація на Cloudflare Pages
 
-1. Підключіть репозиторій до Vercel.
+1. Підключіть репозиторій до Cloudflare Pages.
 2. Встановіть команди:
 
 - Build command: `npm run build`
 - Output directory: `dist`
 
-3. Додайте змінні оточення:
-
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_ANON_KEY`
-
-Для serverless-функцій у `api/` потрібні ще серверні змінні (service-role ключ, VAPID, секрети, Gmail). Повний перелік — у [ENVIRONMENT.md](../Розробка/ENVIRONMENT.md).
+Налаштування функцій лежать у `wrangler.toml`, самі функції в `functions/`. Історія переїзду: [CLOUDFLARE_MIGRATION.md](./CLOUDFLARE_MIGRATION.md).
 
 ## Налаштування змінних оточення
 
-У Vercel перейдіть до `Settings > Environment Variables` і додайте ті самі значення, які використовуєте локально.
+Відкриті значення (`VITE_*`, ціни) задаються в `wrangler.toml` у розділі `[vars]`. Секрети додаються в панелі Cloudflare: Settings → Variables and Secrets. Повний перелік: [ENVIRONMENT.md](../Розробка/ENVIRONMENT.md).
 
 ## Рекомендації щодо кешу / CDN
 
-- Використовуйте стандартний кеш Vercel для статичних ресурсів.
+- Правила кешу й заголовки безпеки задані в `public/_headers`.
 - Очищуйте кеш при оновленнях, якщо змінюється `service worker`.
 - `robots.txt` та `sitemap.xml` вже присутні в `public/`.
 
@@ -33,10 +28,12 @@
 
 - Build command: `npm run build`
 - Publish directory: `dist`
-- Додайте змінні оточення аналогічно Vercel.
+- Додайте змінні оточення такі самі, як для Cloudflare.
 
 ### Static hosting
 
 - Побудуйте проект: `npm run build`
 - Завантажте вміст `dist/` на сервер.
 - Переконайтеся, що маршрути SPA обробляються сервером коректно (fallback на `index.html`).
+
+<!-- Зміни 2026-12-29: згадки про хостинг Vercel і стару адресу замінено на Cloudflare Pages. Деталі: docs/Деплой/CLOUDFLARE_MIGRATION.md -->
