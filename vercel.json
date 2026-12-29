@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/((?!google372524037521ccac\\.html).*)", "destination": "https://krolivnytstvo-ua.pages.dev/$1", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
