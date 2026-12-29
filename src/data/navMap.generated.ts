@@ -9,6 +9,7 @@ export const PATH_TO_SECTION: Record<string, string> = {
   "/glossary": "З чого почати",
   "/history": "З чого почати",
   "/faq": "З чого почати",
+  "/farming-types": "З чого почати",
   "/biology": "Знайомство з твариною",
   "/breeds": "Знайомство з твариною",
   "/breeding": "Знайомство з твариною",
