@@ -12,6 +12,7 @@ export const prerenderRoutes = [
   // З чого почати
   "/beginner-guide",
   "/buying-rabbit",
+  "/farming-types",
   "/faq",
   "/beginner-mistakes",
   "/rabbit-myths",

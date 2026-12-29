@@ -11,6 +11,10 @@ const Admin = lazy(() => import("../../pages/Admin/Admin"));
 const BeginnerGuide = lazy(
   () => import("../../pages/BeginnerGuide/BeginnerGuide"),
 );
+// Додано: сторінка "Види кролівництва"
+const FarmingTypes = lazy(
+  () => import("../../pages/FarmingTypes/FarmingTypes"),
+);
 const BuyingRabbit = lazy(
   () => import("../../pages/BuyingRabbit/BuyingRabbit"),
 );
@@ -84,6 +88,8 @@ export function getCoreRoutes(session: Session | null) {
       {/* — З ЧОГО ПОЧАТИ — */}
       <Route path="/beginner-guide" element={<BeginnerGuide />} />
       <Route path="/buying-rabbit" element={<BuyingRabbit />} />
+      {/* Додано: сторінка "Види кролівництва" */}
+      <Route path="/farming-types" element={<FarmingTypes />} />
       <Route path="/faq" element={<FAQ />} />
       <Route path="/beginner-mistakes" element={<BeginnerMistakes />} />
       <Route path="/rabbit-myths" element={<RabbitMyths />} />

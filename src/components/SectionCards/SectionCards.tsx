@@ -119,7 +119,7 @@ const SectionCards = ({ session = null }: { session?: Session | null }) => {
             </div>
             <div>
               <div className="sc-stat-num">{topicCards.length}</div>
-              <div className="sc-stat-lbl">тема</div>
+              <div className="sc-stat-lbl">теми</div>
             </div>
           </div>
           <div className="sc-stat-seg">

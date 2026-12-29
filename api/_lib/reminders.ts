@@ -35,14 +35,14 @@ async function activeRepeats<T extends {
     mating_id: string | null;
     mother_id: string | null;
     actual_female_id: string | null;
-}>(litters: T[]): Promise<T[]> {
+}>(litters: T[]): Promise<(T & { matingFemaleCage: string | null })[]> {
     const matingIds = [...new Set(litters.map((l) => l.mating_id).filter(Boolean))];
-    const matingById = new Map<string, { is_archived: boolean; female_id: string | null }>();
+    const matingById = new Map<string, { is_archived: boolean; female_id: string | null; female_cage: string | null }>();
 
     if (matingIds.length > 0) {
         const { data, error } = await supabase
             .from('matings')
-            .select('id, is_archived, female_id')
+            .select('id, is_archived, female_id, female_cage')
             .in('id', matingIds);
 
         if (error) console.error('[daily-reminders] repeatMatings query failed:', error);
@@ -53,9 +53,23 @@ async function activeRepeats<T extends {
         l.actual_female_id || l.mother_id || matingById.get(l.mating_id ?? '')?.female_id;
     const gone = await goneRabbits(litters.map(femaleOf));
 
-    return litters.filter(
-        (l) => !matingById.get(l.mating_id ?? '')?.is_archived && !gone.has(femaleOf(l) ?? ''),
-    );
+    return litters
+        .filter((l) => !matingById.get(l.mating_id ?? '')?.is_archived && !gone.has(femaleOf(l) ?? ''))
+        .map((l) => ({ ...l, matingFemaleCage: matingById.get(l.mating_id ?? '')?.female_cage ?? null }));
+}
+
+// Поточні клітки кроликів за id. Якщо запит не вдався, клітка візьметься зі злучки
+async function rabbitCages(ids: (string | null)[]): Promise<Map<string, string | null>> {
+    const unique = [...new Set(ids.filter((id): id is string => !!id))];
+    if (unique.length === 0) return new Map();
+
+    const { data, error } = await supabase
+        .from('rabbits')
+        .select('id, cage_number')
+        .in('id', unique);
+
+    if (error) console.error('[daily-reminders] rabbitCages query failed:', error);
+    return new Map((data ?? []).map((r) => [r.id, r.cage_number]));
 }
 
 // 1. Контрольна злучка завтра (перша злучка, таблиця matings)
@@ -143,15 +157,8 @@ export async function checkRepeatControls(tomorrow: string): Promise<CheckResult
 export async function checkRepeatBirths(tomorrow: string): Promise<CheckResult> {
     const { data, error } = await supabase
         .from('litters')
-        .select('user_id, mating_id, mother_id, actual_female_id, rabbits!litters_mother_id_fkey(cage_number)')
-        .eq('litter_expected_birth', tomorrow)
-        .overrideTypes<{
-            user_id: string;
-            mating_id: string | null;
-            mother_id: string | null;
-            actual_female_id: string | null;
-            rabbits: { cage_number: string | null } | null;
-        }[]>();
+        .select('user_id, mating_id, mother_id, actual_female_id')
+        .eq('litter_expected_birth', tomorrow);
 
     if (error) {
         console.error('[daily-reminders] repeatBirths query failed:', error);
@@ -160,8 +167,12 @@ export async function checkRepeatBirths(tomorrow: string): Promise<CheckResult> 
 
     const litters = await activeRepeats(data ?? []);
 
+    // Клітка визначається так само, як у календарі: спочатку клітка самки
+    // з окролу, а якщо самка там не вказана, то клітка з батьківської злучки
+    const cages = await rabbitCages(litters.map((l) => l.actual_female_id || l.mother_id));
+
     for (const l of litters) {
-        const cage = l.rabbits?.cage_number;
+        const cage = cages.get(l.actual_female_id || l.mother_id || '') || l.matingFemaleCage;
         await sendToUser(
             l.user_id,
             '🐰 Очікуваний окріл завтра',

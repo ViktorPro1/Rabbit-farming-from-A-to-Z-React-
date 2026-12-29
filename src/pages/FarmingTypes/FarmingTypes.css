@@ -1,0 +1,257 @@
+.ft-page {
+  min-height: 100vh;
+  padding: 0 1rem 4rem;
+  overflow-x: hidden;
+  color: var(--green-dark);
+  background:
+    radial-gradient(ellipse 70% 30% at 90% 0%, color-mix(in srgb, var(--amber) 18%, transparent), transparent),
+    radial-gradient(ellipse 60% 25% at 0% 45%, color-mix(in srgb, var(--green-accent) 16%, transparent), transparent),
+    repeating-linear-gradient(135deg, transparent 0 22px, color-mix(in srgb, var(--gray-light) 35%, transparent) 22px 23px),
+    var(--cream);
+}
+
+.ft-page>* {
+  max-width: 62rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ft-page h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  color: var(--green-mid);
+}
+
+.ft-hero {
+  padding: 3.5rem 0 2rem;
+}
+
+.ft-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.ft-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  line-height: 1.1;
+  max-width: 18ch;
+  margin: 0.5rem 0 1rem;
+  color: var(--green-mid);
+}
+
+.ft-lede {
+  max-width: 40rem;
+  font-size: 1.1rem;
+}
+
+.ft-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1px;
+  background: var(--gray-light);
+  border: 1px solid var(--gray-light);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.ft-stat {
+  background: var(--cream);
+  padding: 1.25rem;
+}
+
+.ft-stat strong {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  color: var(--amber);
+}
+
+.ft-note {
+  font-size: 0.9rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1.25rem;
+  opacity: 0.85;
+}
+
+.ft-picker,
+.ft-types,
+.ft-directions,
+.ft-law,
+.ft-sources,
+.ft-related {
+  margin-top: 3rem;
+}
+
+.ft-goals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.ft-goal {
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--green-accent);
+  background: var(--cream);
+  color: var(--green-mid);
+  font-size: 0.95rem;
+}
+
+.ft-goal.is-active {
+  background: var(--green-accent);
+  color: #fff;
+}
+
+.ft-goal:focus-visible,
+.ft-page a:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.ft-hint {
+  margin-top: 0.75rem;
+}
+
+.ft-ladder {
+  list-style: none;
+  counter-reset: ft;
+  display: grid;
+  gap: 1rem;
+}
+
+.ft-card {
+  counter-increment: ft;
+  position: relative;
+  background: var(--cream);
+  border: 1px solid var(--gray-light);
+  border-left: 6px solid var(--green-accent);
+  border-radius: 4px 16px 16px 4px;
+  padding: 1.25rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ft-card::after {
+  content: counter(ft, decimal-leading-zero);
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+  color: var(--gray);
+  opacity: 0.45;
+}
+
+.ft-card.is-picked {
+  border-color: var(--amber);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--amber) 30%, transparent);
+}
+
+.ft-card h3 {
+  padding-right: 3rem;
+  margin-bottom: 0.75rem;
+  color: var(--green-mid);
+}
+
+.ft-card dl {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.4rem 1rem;
+}
+
+.ft-card dt {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--amber);
+}
+
+.ft-directions ul,
+.ft-law ul,
+.ft-sources ul {
+  list-style: none;
+}
+
+.ft-directions ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+
+.ft-directions li {
+  background: var(--green-light);
+  border-radius: 14px;
+  padding: 1.1rem;
+}
+
+.ft-examples {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.ft-law {
+  background: var(--amber-light);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.ft-law li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--amber) 35%, transparent);
+}
+
+.ft-law p {
+  margin-top: 0.75rem;
+}
+
+.ft-sources a {
+  display: inline-block;
+  padding: 0.35rem 0;
+  text-decoration: underline;
+}
+
+.ft-related div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.ft-related a {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--green-accent);
+  border-radius: 10px;
+}
+
+.ft-share {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Додано: кнопка "На головну" */
+.ft-home {
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  background: var(--green-accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .ft-card dl {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .ft-card dd {
+    margin-bottom: 0.6rem;
+  }
+}

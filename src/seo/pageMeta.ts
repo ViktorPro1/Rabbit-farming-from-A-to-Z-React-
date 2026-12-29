@@ -756,6 +756,11 @@ export const pageMeta: Record<string, PageMeta> = {
             url: `${BASE_URL}/rabbits-and-chickens`,
         },
     },
+    // Додано: сторінка "Види кролівництва"
+    "/farming-types": {
+        title: `Види кролівництва в Україні — ${SITE_NAME}`,
+        description: "Аматорське, фермерське, промислове, племінне та декоративне кролівництво: відмінності, напрями, стан галузі та правила забою і продажу.",
+    },
     "/buying-rabbit": {
         title: `Купівля кроля — ${SITE_NAME}`,
         description: "Як вибрати здорового кроля та не помилитися при покупці.",

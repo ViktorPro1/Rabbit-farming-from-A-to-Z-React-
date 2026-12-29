@@ -146,10 +146,8 @@ const cases: Case[] = [
         table: 'litters',
         filters: [{ method: 'eq', args: ['litter_expected_birth', TOMORROW] }],
         errorName: 'repeatBirths',
-        row: { user_id: 'u1', rabbits: { cage_number: '5' } },
-        push: { title: 'Очікуваний окріл завтра', body: 'Клітка 5 — завтра очікується окріл.', url: '/matings' },
-        fallbackRow: { user_id: 'u1', rabbits: null },
-        fallbackBody: 'Клітка ? — завтра очікується окріл.',
+        row: { user_id: 'u1' },
+        push: { title: 'Очікуваний окріл завтра', body: 'Клітка ? — завтра очікується окріл.', url: '/matings' },
     },
     {
         name: 'checkSlaughter (забій)',
@@ -254,6 +252,29 @@ describe.each(cases)('$name', (c) => {
             );
         });
     }
+});
+
+describe('checkRepeatBirths: номер клітки', () => {
+    const mating = { id: 'm1', is_archived: false, female_id: 'f1', female_cage: '5' };
+
+    async function bodyFor(litter: Record<string, unknown>) {
+        queueResult('litters', { data: [{ user_id: 'u1', mating_id: 'm1', ...litter }], error: null });
+        queueResult('matings', { data: [mating], error: null });
+        await checkRepeatBirths(TOMORROW);
+        return mocks.sendToUser.mock.calls[0][2];
+    }
+
+    it('бере клітку зі злучки, коли в окролі самку не вказано', async () => {
+        expect(await bodyFor({ mother_id: null, actual_female_id: null }))
+            .toBe('Клітка 5 — завтра очікується окріл.');
+    });
+
+    it('бере поточну клітку самки з окролу, коли її вказано', async () => {
+        queueResult('rabbits', { data: [], error: null }); // перевірка вибулих
+        queueResult('rabbits', { data: [{ id: 'f2', cage_number: '9' }], error: null });
+        expect(await bodyFor({ mother_id: 'f1', actual_female_id: 'f2' }))
+            .toBe('Клітка 9 — завтра очікується окріл.');
+    });
 });
 
 // ---------------------------------------------------------------------------
