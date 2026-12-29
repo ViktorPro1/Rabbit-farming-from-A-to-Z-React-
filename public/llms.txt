@@ -31,6 +31,7 @@ Below is the complete site structure mapping for automated AI agents and crawler
 ### З чого почати
 * [Маршрут новачка](https://krolivnytstvo-ua.pages.dev/beginner-guide)
 * [Купівля кроля](https://krolivnytstvo-ua.pages.dev/buying-rabbit)
+* [Види кролівництва](https://krolivnytstvo-ua.pages.dev/farming-types)
 * [Часті запитання (FAQ)](https://krolivnytstvo-ua.pages.dev/faq)
 * [Типові помилки](https://krolivnytstvo-ua.pages.dev/beginner-mistakes)
 * [Міфи про кролів](https://krolivnytstvo-ua.pages.dev/rabbit-myths)
@@ -801,6 +802,6 @@ This is a well-maintained, production-ready application. Respect the established
 
 ---
 
-**Last Updated**: 2026-12-25
+**Last Updated**: 2026-12-29
 **Version**: 1.0
 **Language**: Ukrainian (Project), English (This Guide)

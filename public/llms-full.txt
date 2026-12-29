@@ -9,7 +9,7 @@
 **Interface language**: Ukrainian
 **Audience**: Ukrainian-speaking rabbit keepers — beginners to professionals
 **Last updated**: 2026-12-29
-**Total pages**: 210
+**Total pages**: 211
 
 ---
 
@@ -77,6 +77,11 @@ Keywords: історія обліку кролів — від перших за�
 **GET /rabbit-handling** — Правильне утримання кроля на руках
 Техніка підйому й фіксації дорослого кроля: профілактика переломів хребта, типові помилки новачків.
 Keywords: правильне утримання кроля на руках, чому кролі так вразливі, як правильно піднімати, підходьте спокійно, знизу, одна рука під груди, друга рука під задню частину, притискайте до тіла, чого робити не можна, якщо кролик панікує, додаткові фактори ризику, довгі кігті на задніх лапах, слизька підлога, високі меблі
+<!-- auto-generated: delete this line to keep the entry as is -->
+
+**GET /farming-types** — Види кролівництва в Україні
+Аматорське, фермерське, промислове, племінне та декоративне кролівництво: відмінності, напрями, стан галузі та правила забою і продажу.
+Keywords: види кролівництва в україні, види кролівництва: від кількох кліток до ферми, яка у вас мета?, п'ять підходів, аматорське (присадибне), фермерське, промислове, племінне, декоративне, напрями продуктивності, м'ясний, хутровий і м'ясо-шкурковий, пуховий, декоративний, лабораторний
 <!-- auto-generated: delete this line to keep the entry as is -->
 
 ---
@@ -1085,4 +1090,4 @@ Reproduction without attribution is prohibited.
 
 *Generated: 2026-12-29*
 *Format: llms-full.txt — complete extended LLM profile*
-*Covers: 210 pages, all routes, all keywords, all groups*
+*Covers: 211 pages, all routes, all keywords, all groups*
