@@ -11,11 +11,58 @@ const WEANING_SCHEME_DAYS: Record<string, number> = {
 
 type CheckResult = { sent: number; error?: string };
 
+// Вибулі кролики (з причиною архівування) серед переданих id.
+// Якщо запит не вдався, нагадування не відсіюємо
+async function goneRabbits(ids: (string | null | undefined)[]): Promise<Set<string>> {
+    const unique = [...new Set(ids.filter((id): id is string => !!id))];
+    if (unique.length === 0) return new Set();
+
+    const { data, error } = await supabase
+        .from('rabbits')
+        .select('id, archive_reason')
+        .in('id', unique)
+        .eq('is_active', false);
+
+    if (error) {
+        console.error('[daily-reminders] goneRabbits query failed:', error);
+        return new Set();
+    }
+    return new Set((data ?? []).filter((r) => r.archive_reason).map((r) => r.id));
+}
+
+// Відсіює записи повторних злучок, де батьківська злучка в архіві або самка вибула
+async function activeRepeats<T extends {
+    mating_id: string | null;
+    mother_id: string | null;
+    actual_female_id: string | null;
+}>(litters: T[]): Promise<T[]> {
+    const matingIds = [...new Set(litters.map((l) => l.mating_id).filter(Boolean))];
+    const matingById = new Map<string, { is_archived: boolean; female_id: string | null }>();
+
+    if (matingIds.length > 0) {
+        const { data, error } = await supabase
+            .from('matings')
+            .select('id, is_archived, female_id')
+            .in('id', matingIds);
+
+        if (error) console.error('[daily-reminders] repeatMatings query failed:', error);
+        (data ?? []).forEach((m) => matingById.set(m.id, m));
+    }
+
+    const femaleOf = (l: T) =>
+        l.actual_female_id || l.mother_id || matingById.get(l.mating_id ?? '')?.female_id;
+    const gone = await goneRabbits(litters.map(femaleOf));
+
+    return litters.filter(
+        (l) => !matingById.get(l.mating_id ?? '')?.is_archived && !gone.has(femaleOf(l) ?? ''),
+    );
+}
+
 // 1. Контрольна злучка завтра (перша злучка, таблиця matings)
 export async function checkControlMatings(tomorrow: string): Promise<CheckResult> {
     const { data, error } = await supabase
         .from('matings')
-        .select('user_id, female_cage, male_cage')
+        .select('user_id, female_id, female_cage, male_cage')
         .eq('control_date', tomorrow)
         .eq('is_archived', false);
 
@@ -24,7 +71,11 @@ export async function checkControlMatings(tomorrow: string): Promise<CheckResult
         return { sent: 0, error: 'controlMatings' };
     }
 
-    for (const m of data ?? []) {
+    // Замінено: раніше нагадування йшло і про вибулу самку
+    const gone = await goneRabbits((data ?? []).map((m) => m.female_id));
+    const matings = (data ?? []).filter((m) => !gone.has(m.female_id));
+
+    for (const m of matings) {
         await sendToUser(
             m.user_id,
             '🐇 Контрольна злучка завтра',
@@ -32,14 +83,14 @@ export async function checkControlMatings(tomorrow: string): Promise<CheckResult
             '/matings'
         );
     }
-    return { sent: data?.length ?? 0 };
+    return { sent: matings.length };
 }
 
 // 2. Очікуваний окріл завтра (перша злучка, таблиця matings)
 export async function checkExpectedBirths(tomorrow: string): Promise<CheckResult> {
     const { data, error } = await supabase
         .from('matings')
-        .select('user_id, female_cage')
+        .select('user_id, female_id, female_cage')
         .eq('expected_birth', tomorrow)
         .eq('is_archived', false);
 
@@ -48,7 +99,11 @@ export async function checkExpectedBirths(tomorrow: string): Promise<CheckResult
         return { sent: 0, error: 'expectedBirths' };
     }
 
-    for (const m of data ?? []) {
+    // Замінено: раніше нагадування йшло і про вибулу самку
+    const gone = await goneRabbits((data ?? []).map((m) => m.female_id));
+    const matings = (data ?? []).filter((m) => !gone.has(m.female_id));
+
+    for (const m of matings) {
         await sendToUser(
             m.user_id,
             '🐰 Очікуваний окріл завтра',
@@ -56,14 +111,14 @@ export async function checkExpectedBirths(tomorrow: string): Promise<CheckResult
             '/matings'
         );
     }
-    return { sent: data?.length ?? 0 };
+    return { sent: matings.length };
 }
 
 // 3. Повторна контрольна злучка завтра (після попереднього окролу, таблиця litters)
 export async function checkRepeatControls(tomorrow: string): Promise<CheckResult> {
     const { data, error } = await supabase
         .from('litters')
-        .select('user_id, mother_id')
+        .select('user_id, mating_id, mother_id, actual_female_id')
         .eq('litter_control_date', tomorrow);
 
     if (error) {
@@ -71,7 +126,9 @@ export async function checkRepeatControls(tomorrow: string): Promise<CheckResult
         return { sent: 0, error: 'repeatControls' };
     }
 
-    for (const l of data ?? []) {
+    const litters = await activeRepeats(data ?? []);
+
+    for (const l of litters) {
         await sendToUser(
             l.user_id,
             '🐇 Контрольна злучка завтра',
@@ -79,23 +136,31 @@ export async function checkRepeatControls(tomorrow: string): Promise<CheckResult
             '/matings'
         );
     }
-    return { sent: data?.length ?? 0 };
+    return { sent: litters.length };
 }
 
 // 4. Повторний очікуваний окріл завтра (таблиця litters)
 export async function checkRepeatBirths(tomorrow: string): Promise<CheckResult> {
     const { data, error } = await supabase
         .from('litters')
-        .select('user_id, rabbits!litters_mother_id_fkey(cage_number)')
+        .select('user_id, mating_id, mother_id, actual_female_id, rabbits!litters_mother_id_fkey(cage_number)')
         .eq('litter_expected_birth', tomorrow)
-        .overrideTypes<{ user_id: string; rabbits: { cage_number: string | null } | null }[]>();
+        .overrideTypes<{
+            user_id: string;
+            mating_id: string | null;
+            mother_id: string | null;
+            actual_female_id: string | null;
+            rabbits: { cage_number: string | null } | null;
+        }[]>();
 
     if (error) {
         console.error('[daily-reminders] repeatBirths query failed:', error);
         return { sent: 0, error: 'repeatBirths' };
     }
 
-    for (const l of data ?? []) {
+    const litters = await activeRepeats(data ?? []);
+
+    for (const l of litters) {
         const cage = l.rabbits?.cage_number;
         await sendToUser(
             l.user_id,
@@ -104,14 +169,14 @@ export async function checkRepeatBirths(tomorrow: string): Promise<CheckResult> 
             '/matings'
         );
     }
-    return { sent: data?.length ?? 0 };
+    return { sent: litters.length };
 }
 
 // 5. Підготовка маточника завтра (litter_mating_date + 26 днів, ще не поставлений і окролу ще немає)
 export async function checkNestboxPrep(tomorrow: string): Promise<CheckResult> {
     const { data, error } = await supabase
         .from('litters')
-        .select('user_id, litter_mating_date, mating_id')
+        .select('user_id, litter_mating_date, mating_id, mother_id, actual_female_id')
         .is('birth_date', null)
         .is('nestbox_date', null)
         .not('litter_mating_date', 'is', null);
@@ -121,17 +186,18 @@ export async function checkNestboxPrep(tomorrow: string): Promise<CheckResult> {
         return { sent: 0, error: 'nestboxCandidates' };
     }
 
+    // Спочатку відбір за датою, щоб не тягнути з бази зайві злучки й кроликів
+    const due = (data ?? []).filter((l) => addDays(l.litter_mating_date, 26) === tomorrow);
+
     let sent = 0;
-    for (const l of data ?? []) {
-        if (addDays(l.litter_mating_date, 26) === tomorrow) {
-            await sendToUser(
-                l.user_id,
-                '📥 Підготувати маточник завтра',
-                'Окріл наближається — час поставити маточник.',
-                '/matings'
-            );
-            sent++;
-        }
+    for (const l of await activeRepeats(due)) {
+        await sendToUser(
+            l.user_id,
+            '📥 Підготувати маточник завтра',
+            'Окріл наближається — час поставити маточник.',
+            '/matings'
+        );
+        sent++;
     }
     return { sent };
 }

@@ -282,7 +282,7 @@ export async function loadCalendarEvents(
         supabase
             .from("matings")
             .select(
-                "id, mating_date, control_date, expected_birth, female_cage, male_cage, is_archived, breeding_scheme, nestbox_date",
+                "id, mating_date, control_date, expected_birth, female_id, female_cage, male_cage, is_archived, breeding_scheme, nestbox_date",
             )
             .eq("user_id", userId),
         supabase
@@ -347,7 +347,7 @@ export async function loadCalendarEvents(
         // у повторних злучках всередині запису окролу
         supabase
             .from("rabbits")
-            .select("id, cage_number")
+            .select("id, cage_number, is_active, archive_reason")
             .eq("user_id", userId),
     ]);
 
@@ -356,6 +356,20 @@ export async function loadCalendarEvents(
     const cageByRabbitId = new Map<string, string>();
     (allRabbitsRes.data || []).forEach((r) => {
         if (r.cage_number) cageByRabbitId.set(r.id, r.cage_number);
+    });
+
+    // Вибулі кролики (загинув, забій, продаж, інше). Карантин теж ставить
+    // is_active = false, але без archive_reason, тому сюди не потрапляє
+    const goneRabbitIds = new Set<string>();
+    (allRabbitsRes.data || []).forEach((r) => {
+        if (r.is_active === false && r.archive_reason) goneRabbitIds.add(r.id);
+    });
+
+    const archivedMatingIds = new Set<string>();
+    const femaleIdByMatingId = new Map<string, string>();
+    (matingsRes.data || []).forEach((m) => {
+        if (m.is_archived === true) archivedMatingIds.add(m.id);
+        if (m.female_id) femaleIdByMatingId.set(m.id, m.female_id);
     });
 
     const schemeByMatingId = new Map<string, string>();
@@ -378,13 +392,20 @@ export async function loadCalendarEvents(
 
     (matingsRes.data || []).forEach((m) => {
         if (m.is_archived === true) return;
+        // Замінено: раніше очікувані події показувались і для вибулої самки.
+        // Тепер для неї лишається тільки сама злучка як факт
+        const isFemaleGone = goneRabbitIds.has(m.female_id);
         const subject = `Клітка ${m.female_cage || "?"} × ${m.male_cage || "?"}`;
         [
             makeEvent(m.id, m.mating_date, "mating", subject),
-            makeEvent(m.id, m.control_date, "matingControl", subject),
-            makeEvent(m.id, m.expected_birth, "expectedBirth", subject),
+            isFemaleGone
+                ? null
+                : makeEvent(m.id, m.control_date, "matingControl", subject),
+            isFemaleGone
+                ? null
+                : makeEvent(m.id, m.expected_birth, "expectedBirth", subject),
             // Маточник готують у клітці самки, тому самець у підписі не потрібен
-            m.nestbox_date || preparedMatingIds.has(m.id)
+            isFemaleGone || m.nestbox_date || preparedMatingIds.has(m.id)
                 ? null
                 : makeEvent(
                     `${m.id}-nestbox`,
@@ -439,10 +460,17 @@ export async function loadCalendarEvents(
             ? `Клітка ${litterFemaleCage}`
             : subject;
 
+        // Очікуваних подій повторної злучки немає, якщо батьківська злучка
+        // в архіві або самка вибула
+        const femaleId = litterFemaleId || femaleIdByMatingId.get(l.mating_id);
+        const isPlanCancelled =
+            archivedMatingIds.has(l.mating_id) ||
+            (!!femaleId && goneRabbitIds.has(femaleId));
+
         // Маточник для повторної злучки конкретного окролу — тільки якщо
         // окріл ще не стався і маточник ще не позначений готовим
         const nestboxEvent =
-            !l.birth_date && !l.nestbox_date
+            !isPlanCancelled && !l.birth_date && !l.nestbox_date
                 ? makeEvent(
                     `${l.id}-nestbox`,
                     addDays(l.litter_mating_date, NESTBOX_DAYS_AFTER_MATING),
@@ -494,18 +522,22 @@ export async function loadCalendarEvents(
                 "mating",
                 matingSubject,
             ),
-            makeEvent(
-                `${l.id}-control`,
-                l.litter_control_date,
-                "matingControl",
-                matingSubject,
-            ),
-            makeEvent(
-                `${l.id}-expected`,
-                l.litter_expected_birth,
-                "expectedBirth",
-                matingSubject,
-            ),
+            isPlanCancelled
+                ? null
+                : makeEvent(
+                    `${l.id}-control`,
+                    l.litter_control_date,
+                    "matingControl",
+                    matingSubject,
+                ),
+            isPlanCancelled
+                ? null
+                : makeEvent(
+                    `${l.id}-expected`,
+                    l.litter_expected_birth,
+                    "expectedBirth",
+                    matingSubject,
+                ),
             nestboxEvent,
             nestboxRemovalEvent,
             weaningEvent,
