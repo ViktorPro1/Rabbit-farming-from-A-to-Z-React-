@@ -1,5 +1,6 @@
 // Автогенеровано скриптом scripts/generate-nav-map.ts — не редагувати вручну.
 export const PATH_TO_SECTION: Record<string, string> = {
+  "/farming-types": "З чого почати",
   "/buying-rabbit": "З чого почати",
   "/rabbit-allergy": "З чого почати",
   "/rabbit-handling": "З чого почати",
@@ -9,14 +10,13 @@ export const PATH_TO_SECTION: Record<string, string> = {
   "/glossary": "З чого почати",
   "/history": "З чого почати",
   "/faq": "З чого почати",
-  "/farming-types": "З чого почати",
   "/biology": "Знайомство з твариною",
   "/breeds": "Знайомство з твариною",
   "/breeding": "Знайомство з твариною",
   "/artificial-insemination": "Знайомство з твариною",
   "/selection": "Знайомство з твариною",
   "/genetics": "Знайомство з твариною",
-  "/color-genetics-example": "Знайомство з твариною",
+  "/color-genetics-example": "Калькулятори",
   "/rabbit-whiskers": "Знайомство з твариною",
   "/lethal-color-genes": "Знайомство з твариною",
   "/rabbits-and-children": "Порівняння та співжиття",
@@ -38,6 +38,7 @@ export const PATH_TO_SECTION: Record<string, string> = {
   "/special-feeds": "Харчування",
   "/new-food": "Харчування",
   "/compound-feed": "Харчування",
+  "/pelleting-problems": "Харчування",
   "/water": "Харчування",
   "/leaves": "Харчування",
   "/crops": "Харчування",
@@ -45,12 +46,13 @@ export const PATH_TO_SECTION: Record<string, string> = {
   "/droppings": "Харчування",
   "/weight-control": "Харчування",
   "/rabbit-obesity": "Харчування",
-  "/pelleting-problems": "Харчування",
   "/care": "Догляд",
   "/grooming": "Догляд",
   "/seasonal-molting": "Догляд",
   "/wool-block": "Догляд",
   "/disinfection": "Догляд",
+  "/disinsection": "Догляд",
+  "/deratization": "Догляд",
   "/biosecurity": "Догляд",
   "/predators": "Догляд",
   "/transport": "Догляд",
@@ -61,30 +63,30 @@ export const PATH_TO_SECTION: Record<string, string> = {
   "/pregnancy-toxemia": "Розведення",
   "/okril": "Розведення",
   "/winter-litter": "Розведення",
-  "/conveyor": "Розведення",
+  "/nest-exit": "Розведення",
+  "/conveyor": "Калькулятори",
   "/postpartum-care": "Розведення",
   "/dystocia": "Розведення",
   "/false-pregnancy": "Розведення",
   "/okril-control": "Розведення",
+  "/dates-calculator": "Калькулятори",
   "/splay-leg": "Розведення",
   "/artificial-feeding": "Розведення",
   "/fostering": "Розведення",
   "/mastitis": "Розведення",
   "/weaning": "Розведення",
   "/telegony": "Розведення",
-  "/buck-management": "Розведення",
   "/half-siblings": "Розведення",
-  "/dates-calculator": "Розведення",
-  "/nest-exit": "Розведення",
+  "/buck-management": "Розведення",
   "/verified-crosses": "Помісь",
   "/meat-crosses": "Помісь",
   "/outdoor-crosses": "Помісь",
   "/home-crosses": "Помісь",
   "/incompatible-crosses": "Помісь",
   "/breed-signs": "Помісь",
-  "/owner-experience": "Помісь",
   "/crossbreeding-schemes": "Помісь",
   "/first-cross-plan": "Помісь",
+  "/owner-experience": "Помісь",
   "/symptoms": "Здоров'я",
   "/diseases": "Здоров'я",
   "/parasites": "Здоров'я",
@@ -111,10 +113,11 @@ export const PATH_TO_SECTION: Record<string, string> = {
   "/thymoma": "Здоров'я",
   "/vaccinations": "Лікування та ветеринарна допомога",
   "/water-medication": "Лікування та ветеринарна допомога",
-  "/medicines": "Лікування та ветеринарна допомога",
+  "/medicines": "Калькулятори",
+  "/med-storage": "Лікування та ветеринарна допомога",
   "/drug-compatibility": "Лікування та ветеринарна допомога",
   "/pain-management": "Лікування та ветеринарна допомога",
-  "/dosage-calculator": "Лікування та ветеринарна допомога",
+  "/dosage-calculator": "Калькулятори",
   "/treatment": "Лікування та ветеринарна допомога",
   "/first-aid": "Лікування та ветеринарна допомога",
   "/diet-therapy": "Лікування та ветеринарна допомога",
@@ -128,7 +131,6 @@ export const PATH_TO_SECTION: Record<string, string> = {
   "/bite-wound-care": "Лікування та ветеринарна допомога",
   "/palliative-care": "Лікування та ветеринарна допомога",
   "/rhdv-strains": "Лікування та ветеринарна допомога",
-  "/med-storage": "Лікування та ветеринарна допомога",
   "/seasonal-spring": "Сезонні загрози",
   "/seasonal-summer": "Сезонні загрози",
   "/heat-stroke": "Сезонні загрози",
@@ -143,11 +145,11 @@ export const PATH_TO_SECTION: Record<string, string> = {
   "/blood-test-reference": "Ветеринарні маніпуляції",
   "/calendar": "Планування",
   "/tips": "Планування",
-  "/breeding-herd": "Планування",
-  "/calculator": "Інструменти та обладнання",
+  "/breeding-herd": "Калькулятори",
   "/equipment": "Інструменти та обладнання",
   "/tools": "Інструменти та обладнання",
   "/rabbit-identification": "Інструменти та обладнання",
+  "/profit-calculator": "Управління господарством",
   "/slaughter": "Забій та переробка",
   "/fur-processing": "Забій та переробка",
   "/recipes": "Забій та переробка",
@@ -171,13 +173,12 @@ export const PATH_TO_SECTION: Record<string, string> = {
   "/rabbit-cooperatives": "Управління господарством",
   "/import-export-rabbits": "Управління господарством",
   "/sales": "Управління господарством",
-  "/profit-calculator": "Управління господарством",
   "/culling": "Управління господарством",
   "/composting": "Управління господарством",
   "/farm-brand": "Просування господарства та репутація",
   "/animal-photo-video": "Просування господарства та репутація",
-  "/social-media": "Просування господарства та репутація",
   "/sale-listings": "Просування господарства та репутація",
+  "/social-media": "Просування господарства та репутація",
   "/breeding-stock-pricing": "Просування господарства та репутація",
   "/reviews-reputation": "Просування господарства та репутація",
   "/after-sale-support": "Просування господарства та репутація",
@@ -205,6 +206,11 @@ export interface LightCard {
 }
 
 export const LIGHT_CARDS: LightCard[] = [
+  {
+    "icon": "🏡",
+    "title": "Види кролівництва",
+    "path": "/farming-types"
+  },
   {
     "icon": "🐇",
     "title": "Купівля кроля",
@@ -391,6 +397,11 @@ export const LIGHT_CARDS: LightCard[] = [
     "path": "/compound-feed"
   },
   {
+    "icon": "⚙️",
+    "title": "Проблеми з грануляцією",
+    "path": "/pelleting-problems"
+  },
+  {
     "icon": "💧",
     "title": "Водопостачання",
     "path": "/water"
@@ -412,7 +423,7 @@ export const LIGHT_CARDS: LightCard[] = [
   },
   {
     "icon": "💩",
-    "title": "Послід: норма та відхилення",
+    "title": "Кал і цекотрофи: норма та відхилення",
     "path": "/droppings"
   },
   {
@@ -451,6 +462,16 @@ export const LIGHT_CARDS: LightCard[] = [
     "path": "/disinfection"
   },
   {
+    "icon": "🪰",
+    "title": "Дезінсекція",
+    "path": "/disinsection"
+  },
+  {
+    "icon": "🐀",
+    "title": "Дератизація",
+    "path": "/deratization"
+  },
+  {
     "icon": "🛡️",
     "title": "Біобезпека та карантин",
     "path": "/biosecurity"
@@ -487,7 +508,7 @@ export const LIGHT_CARDS: LightCard[] = [
   },
   {
     "icon": "🩺",
-    "title": "Токсикоз тільності (кетоз)",
+    "title": "Токсикоз сукрільності (кетоз)",
     "path": "/pregnancy-toxemia"
   },
   {
@@ -499,6 +520,16 @@ export const LIGHT_CARDS: LightCard[] = [
     "icon": "❄️",
     "title": "Зимовий окріл",
     "path": "/winter-litter"
+  },
+  {
+    "icon": "🚪",
+    "title": "Вихід кроленят із гнізда",
+    "path": "/nest-exit"
+  },
+  {
+    "icon": "🔄",
+    "title": "Конвеєр окролів",
+    "path": "/conveyor"
   },
   {
     "icon": "🍼",
@@ -519,6 +550,11 @@ export const LIGHT_CARDS: LightCard[] = [
     "icon": "🔍",
     "title": "Контроль дат",
     "path": "/okril-control"
+  },
+  {
+    "icon": "🗓️",
+    "title": "Калькулятор дат розведення",
+    "path": "/dates-calculator"
   },
   {
     "icon": "🦵",
@@ -551,9 +587,59 @@ export const LIGHT_CARDS: LightCard[] = [
     "path": "/telegony"
   },
   {
+    "icon": "🌳",
+    "title": "Напівсибси",
+    "path": "/half-siblings"
+  },
+  {
     "icon": "♂️",
     "title": "Утримання плідника",
     "path": "/buck-management"
+  },
+  {
+    "icon": "🧬",
+    "title": "Перевірені поєднання порід",
+    "path": "/verified-crosses"
+  },
+  {
+    "icon": "🍖",
+    "title": "Помісі для м'яса",
+    "path": "/meat-crosses"
+  },
+  {
+    "icon": "❄️",
+    "title": "Помісі для вуличного утримання",
+    "path": "/outdoor-crosses"
+  },
+  {
+    "icon": "🏠",
+    "title": "Помісі для домашнього утримання",
+    "path": "/home-crosses"
+  },
+  {
+    "icon": "🚫",
+    "title": "Несумісні поєднання",
+    "path": "/incompatible-crosses"
+  },
+  {
+    "icon": "🔍",
+    "title": "Визначення породи за зовнішніми ознаками",
+    "path": "/breed-signs"
+  },
+  {
+    "icon": "📐",
+    "title": "Схеми поєднання порід",
+    "path": "/crossbreeding-schemes"
+  },
+  {
+    "icon": "✅",
+    "title": "План першого поєднання порід",
+    "path": "/first-cross-plan"
+  },
+  {
+    "icon": "📝",
+    "title": "Досвід власників",
+    "path": "/owner-experience"
   },
   {
     "icon": "🌡️",
@@ -642,7 +728,7 @@ export const LIGHT_CARDS: LightCard[] = [
   },
   {
     "icon": "🚨",
-    "title": "Пієметра",
+    "title": "Піометра",
     "path": "/pyometra"
   },
   {
@@ -691,13 +777,18 @@ export const LIGHT_CARDS: LightCard[] = [
     "path": "/medicines"
   },
   {
+    "icon": "🧊",
+    "title": "Зберігання ліків",
+    "path": "/med-storage"
+  },
+  {
     "icon": "⚗️",
     "title": "Сумісність препаратів",
     "path": "/drug-compatibility"
   },
   {
     "icon": "😖",
-    "title": "Знеболення та аналгезія",
+    "title": "Знеболення (аналгезія)",
     "path": "/pain-management"
   },
   {
@@ -846,11 +937,6 @@ export const LIGHT_CARDS: LightCard[] = [
     "path": "/breeding-herd"
   },
   {
-    "icon": "🧮",
-    "title": "Калькулятор",
-    "path": "/calculator"
-  },
-  {
     "icon": "⚙️",
     "title": "Обладнання",
     "path": "/equipment"
@@ -864,6 +950,41 @@ export const LIGHT_CARDS: LightCard[] = [
     "icon": "🏷️",
     "title": "Ідентифікація: татуювання чи мікрочіп",
     "path": "/rabbit-identification"
+  },
+  {
+    "icon": "🗓️",
+    "title": "Калькулятор дат розведення",
+    "path": "/dates-calculator"
+  },
+  {
+    "icon": "💰",
+    "title": "Калькулятор рентабельності",
+    "path": "/profit-calculator"
+  },
+  {
+    "icon": "💊",
+    "title": "Калькулятор дозування ліків",
+    "path": "/dosage-calculator"
+  },
+  {
+    "icon": "💉",
+    "title": "Швидкий калькулятор дози",
+    "path": "/medicines"
+  },
+  {
+    "icon": "🎨",
+    "title": "Калькулятор кольору",
+    "path": "/color-genetics-example"
+  },
+  {
+    "icon": "🐇",
+    "title": "Калькулятор маточного поголів'я",
+    "path": "/breeding-herd"
+  },
+  {
+    "icon": "📅",
+    "title": "Калькулятор конвеєра окролів",
+    "path": "/conveyor"
   },
   {
     "icon": "🔪",
@@ -996,6 +1117,61 @@ export const LIGHT_CARDS: LightCard[] = [
     "path": "/composting"
   },
   {
+    "icon": "🏷️",
+    "title": "Бренд господарства",
+    "path": "/farm-brand"
+  },
+  {
+    "icon": "📸",
+    "title": "Фото і відео тварин для продажу",
+    "path": "/animal-photo-video"
+  },
+  {
+    "icon": "📝",
+    "title": "Оголошення про продаж",
+    "path": "/sale-listings"
+  },
+  {
+    "icon": "📱",
+    "title": "Соцмережі та Telegram-канал господарства",
+    "path": "/social-media"
+  },
+  {
+    "icon": "💲",
+    "title": "Ціноутворення племінних тварин",
+    "path": "/breeding-stock-pricing"
+  },
+  {
+    "icon": "⭐",
+    "title": "Відгуки, репутація і робота зі скаргами",
+    "path": "/reviews-reputation"
+  },
+  {
+    "icon": "🤝",
+    "title": "Супровід покупця після продажу",
+    "path": "/after-sale-support"
+  },
+  {
+    "icon": "🥓",
+    "title": "Крафтові м'ясні вироби з кролятини",
+    "path": "/craft-meat"
+  },
+  {
+    "icon": "🧥",
+    "title": "Вичинка шкурок і хутряні вироби",
+    "path": "/craft-fur"
+  },
+  {
+    "icon": "🧶",
+    "title": "Пух і пряжа з ангорських кролів",
+    "path": "/craft-angora"
+  },
+  {
+    "icon": "🏷️",
+    "title": "Як легально продавати крафтову продукцію",
+    "path": "/craft-selling"
+  },
+  {
     "icon": "📲",
     "title": "Автоматизація годівлі та напування",
     "path": "/feeding-automation"
@@ -1049,37 +1225,5 @@ export const LIGHT_CARDS: LightCard[] = [
     "icon": "🕰️",
     "title": "Кролик похилого віку",
     "path": "/senior-rabbit"
-  },
-  { "icon": "🐇", "title": "Перевірені поєднання порід", "path": "/verified-crosses" },
-  { "icon": "🍖", "title": "Помісі для м'яса", "path": "/meat-crosses" },
-  { "icon": "❄️", "title": "Помісі для вуличного утримання", "path": "/outdoor-crosses" },
-  { "icon": "🏠", "title": "Помісі для домашнього утримання", "path": "/home-crosses" },
-
-  { icon: "🏷️", title: "Бренд кролівничого господарства", path: "/farm-brand" },
-  { icon: "📸", title: "Фото та відео тварин", path: "/animal-photo-video" },
-  { icon: "📱", title: "Соціальні мережі господарства", path: "/social-media" },
-  { icon: "📢", title: "Оголошення про продаж", path: "/sale-listings" },
-  { icon: "💰", title: "Ціноутворення племінного поголів'я", path: "/breeding-stock-pricing" },
-  { icon: "⭐", title: "Відгуки та репутація господарства", path: "/reviews-reputation" },
-
-  {
-    icon: "🥓",
-    title: "Крафтові м'ясні вироби з кролятини",
-    path: "/craft-meat",
-  },
-  {
-    icon: "🧥",
-    title: "Вичинка шкурок і хутряні вироби",
-    path: "/craft-fur",
-  },
-  {
-    icon: "🧶",
-    title: "Пух і пряжа з ангорських кролів",
-    path: "/craft-angora",
-  },
-  {
-    icon: "🏷️",
-    title: "Як легально продавати крафтову продукцію",
-    path: "/craft-selling",
-  },
+  }
 ];

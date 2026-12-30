@@ -1,0 +1,414 @@
+.deratization-page {
+    min-height: 100vh;
+    color: var(--green-dark);
+    --acc: #00574b;
+    --acc-text: #00574b;
+    --soft: #e0f2f1;
+}
+
+[data-theme="dark"] .deratization-page {
+    --acc-text: #80cbc4;
+    --soft: rgba(255, 255, 255, 0.06);
+}
+
+.deratization-page h1,
+.deratization-page h2,
+.deratization-page h3 {
+    font-weight: 500;
+}
+
+.deratization-home {
+    background: var(--acc);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.deratization-home:hover {
+    background: #00796b;
+}
+
+.deratization-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.deratization-related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--gray-light);
+}
+
+.deratization-related>span {
+    width: 100%;
+    font-size: 1.1rem;
+    color: var(--acc-text);
+}
+
+.deratization-related a {
+    background: var(--soft);
+    color: var(--acc-text);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.deratization-related a:hover {
+    text-decoration: underline;
+}
+
+.deratization-page a:focus-visible {
+    outline: 2px solid var(--acc-text);
+    outline-offset: 2px;
+}
+
+.deratization-header {
+    background: linear-gradient(90deg, #004d40, #00695c);
+    color: #fff;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.deratization-header-inner h1 {
+    font-size: clamp(22px, 3.6vw, 36px);
+    margin: 0 0 8px;
+}
+
+.deratization-header-inner p {
+    font-size: 15px;
+    opacity: 0.9;
+    line-height: 1.6;
+    margin: 0 auto;
+    max-width: 620px;
+}
+
+.deratization-header-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.deratization-header-stats div {
+    display: flex;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    font-size: 13px;
+}
+
+.deratization-layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+}
+
+.deratization-lead h2 {
+    font-size: 18px;
+    color: var(--acc-text);
+    margin: 0 0 12px;
+}
+
+.deratization-lead>p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.deratization-fact {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: var(--soft);
+    border-left: 3px solid var(--acc-text);
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.deratization-section,
+.deratization-method-panel {
+    margin-top: 2rem;
+}
+
+.deratization-section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 8px;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--acc-text);
+}
+
+.deratization-section-head>span {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 10px;
+    background: var(--acc);
+    color: #fff;
+    font-size: 13px;
+}
+
+.deratization-section-head small {
+    display: block;
+    font-size: 12px;
+    color: var(--gray);
+}
+
+.deratization-section-head h2 {
+    font-size: 18px;
+    color: var(--acc-text);
+    margin: 0;
+}
+
+.deratization-zone-list {
+    display: grid;
+    gap: 12px;
+}
+
+.deratization-zone,
+.deratization-evidence-grid article,
+.deratization-methods article,
+.deratization-plan-row {
+    background: var(--cream);
+    border: 0.5px solid var(--gray-light);
+    border-radius: 16px;
+    padding: 1.25rem;
+}
+
+.deratization-zone,
+.deratization-plan-row {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 12px;
+}
+
+.deratization-zone-index,
+.deratization-evidence-mark {
+    color: var(--acc-text);
+    font-size: 18px;
+}
+
+.deratization-zone-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.deratization-zone-title span {
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--soft);
+    color: var(--acc-text);
+}
+
+.deratization-page h3 {
+    font-size: 15px;
+    margin: 0 0 6px;
+}
+
+.deratization-zone-content p,
+.deratization-evidence-grid p,
+.deratization-methods p,
+.deratization-plan-row p,
+.deratization-check {
+    font-size: 13px;
+    line-height: 1.65;
+    margin: 6px 0 0;
+}
+
+.deratization-check b {
+    color: var(--acc-text);
+}
+
+.deratization-evidence-grid,
+.deratization-methods {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.deratization-methods {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.deratization-plan {
+    display: grid;
+    gap: 10px;
+}
+
+.deratization-plan-track span,
+.deratization-method-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: var(--soft);
+    color: var(--acc-text);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.deratization-trap-section {
+    margin-top: 2rem;
+}
+
+.deratization-danger {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 14px;
+    margin-top: 2rem;
+    padding: 1.25rem;
+    background: #fff3e0;
+    color: #8a3a00;
+    border-left: 3px solid #8a3a00;
+    border-radius: 8px;
+}
+
+.deratization-danger-icon {
+    font-size: 24px;
+    text-align: center;
+}
+
+.deratization-danger h2 {
+    font-size: 17px;
+    margin: 0 0 8px;
+}
+
+.deratization-danger p,
+.deratization-log-intro {
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0 0 8px;
+}
+
+.deratization-log-table-wrap {
+    overflow-x: auto;
+}
+
+.deratization-log-table {
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.deratization-log-table th {
+    background: var(--acc);
+    color: #fff;
+    text-align: left;
+    font-weight: 500;
+    padding: 9px 12px;
+}
+
+.deratization-log-table td {
+    padding: 9px 12px;
+    border-bottom: 0.5px solid var(--gray-light);
+}
+
+.deratization-log-table tr:nth-child(even) td {
+    background: var(--soft);
+}
+
+.deratization-bottom {
+    background: var(--cream);
+    border: 0.5px solid var(--gray-light);
+    border-radius: 16px;
+    margin-top: 2rem;
+    padding: 1.5rem;
+}
+
+.deratization-bottom h2 {
+    font-size: 17px;
+    color: var(--acc-text);
+    margin: 0 0 8px;
+}
+
+.deratization-bottom div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 8px 0;
+    border-top: 0.5px solid var(--gray-light);
+    font-size: 13px;
+}
+
+.deratization-bottom b {
+    min-width: 110px;
+    color: var(--acc-text);
+}
+
+@media (max-width: 768px) {
+
+    .deratization-evidence-grid,
+    .deratization-methods {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 420px) {
+    .deratization-header {
+        padding: 1.5rem 1rem;
+    }
+
+    .deratization-header-stats {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .deratization-zone,
+    .deratization-evidence-grid article,
+    .deratization-methods article,
+    .deratization-plan-row,
+    .deratization-bottom {
+        padding: 1rem;
+    }
+
+    .deratization-zone,
+    .deratization-plan-row,
+    .deratization-danger {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .deratization-danger-icon {
+        text-align: left;
+    }
+
+    .deratization-section-head h2 {
+        font-size: 15px;
+    }
+
+    .deratization-log-table {
+        min-width: 0;
+    }
+
+    .deratization-log-table th,
+    .deratization-log-table td {
+        padding: 8px;
+    }
+
+    .deratization-footer {
+        flex-wrap: wrap;
+    }
+}

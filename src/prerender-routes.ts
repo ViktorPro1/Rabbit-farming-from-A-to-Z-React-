@@ -63,6 +63,9 @@ export const prerenderRoutes = [
   // Догляд
   "/care",
   "/disinfection",
+  // Додано: сторінки дезінсекції та дератизації
+  "/disinsection",
+  "/deratization",
   "/biosecurity",
   "/grooming",
   "/rabbit-behavior-problems",

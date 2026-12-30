@@ -84,6 +84,9 @@ const ROUTE_LABELS: Record<string, string> = {
   // ДОГЛЯД
   "/care": "Догляд",
   "/disinfection": "Дезінфекція",
+  // Додано: хлібні крихти для дезінсекції та дератизації
+  "/disinsection": "Дезінсекція",
+  "/deratization": "Дератизація",
   "/biosecurity": "Біобезпека",
   "/grooming": "Кігті та зуби",
   "/seasonal-molting": "Линька: норма та патологія",
