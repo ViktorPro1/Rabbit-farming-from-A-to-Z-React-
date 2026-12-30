@@ -217,6 +217,8 @@ const ROUTE_LABELS: Record<string, string> = {
   "/show-preparation": "Підготовка до виставки",
   "/show-judging": "Суддівство на виставці",
   "/breeding-evaluation": "Племінна оцінка",
+  // Додано: хлібна крихта для бонітування
+  "/bonitation": "Бонітування кролів",
   "/coat-colors-evaluation": "Оцінка забарвлення",
   "/rabbit-conformation": "Екстер'єр кроля",
   "/fur-evaluation": "Оцінка хутра",

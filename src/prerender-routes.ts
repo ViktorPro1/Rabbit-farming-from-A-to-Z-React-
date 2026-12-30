@@ -199,6 +199,8 @@ export const prerenderRoutes = [
   "/show-judging",
   "/show-preparation",
   "/breeding-evaluation",
+  // Додано: сторінка бонітування кролів
+  "/bonitation",
   "/coat-colors-evaluation",
   "/rabbit-conformation",
   "/fur-evaluation",

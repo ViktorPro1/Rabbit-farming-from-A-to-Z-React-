@@ -156,6 +156,7 @@ export const PATH_TO_SECTION: Record<string, string> = {
   "/breed-standards": "Племінна справа та виставки",
   "/rabbit-conformation": "Племінна справа та виставки",
   "/breeding-evaluation": "Племінна справа та виставки",
+  "/bonitation": "Племінна справа та виставки",
   "/coat-colors-evaluation": "Племінна справа та виставки",
   "/fur-evaluation": "Племінна справа та виставки",
   "/replacement-stock": "Племінна справа та виставки",
@@ -1015,6 +1016,11 @@ export const LIGHT_CARDS: LightCard[] = [
     "icon": "⚖️",
     "title": "Племінна оцінка",
     "path": "/breeding-evaluation"
+  },
+  {
+    "icon": "📋",
+    "title": "Бонітування кролів",
+    "path": "/bonitation"
   },
   {
     "icon": "🎨",

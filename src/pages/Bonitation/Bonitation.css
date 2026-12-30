@@ -1,0 +1,191 @@
+.bonitation-page {
+    min-height: 100vh;
+    color: var(--green-dark);
+    --acc: #5b2a6f;
+    --acc-text: #5b2a6f;
+    --soft: #f3e8f7;
+}
+[data-theme="dark"] .bonitation-page {
+    --acc-text: #d3a8e6;
+    --soft: rgba(255, 255, 255, 0.06);
+}
+.bonitation-header {
+    background: linear-gradient(90deg, #431a55, #6a3380);
+    color: #fff;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+.bonitation-header h1 {
+    font-size: clamp(22px, 3.6vw, 36px);
+    font-weight: 500;
+    margin: 0 0 8px;
+}
+.bonitation-header p {
+    font-size: 15px;
+    line-height: 1.6;
+    opacity: 0.9;
+    max-width: 620px;
+    margin: 0 auto;
+}
+.bonitation-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+}
+.bonitation-title {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--acc-text);
+    border-bottom: 2px solid var(--acc-text);
+    padding-bottom: 8px;
+    margin: 2rem 0 1rem;
+}
+.bonitation-card {
+    background: var(--cream);
+    border: 0.5px solid var(--gray-light);
+    border-radius: 16px;
+    padding: 1.25rem;
+}
+.bonitation-card h2,
+.bonitation-card h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--acc-text);
+    margin: 0 0 8px;
+}
+.bonitation-card p {
+    font-size: 13px;
+    line-height: 1.65;
+    margin: 0 0 6px;
+}
+.bonitation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+.bonitation-select {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    margin-bottom: 12px;
+    max-width: 420px;
+}
+.bonitation-select select {
+    width: 100%;
+    font: inherit;
+    padding: 8px 10px;
+    border: 1px solid var(--acc-text);
+    border-radius: 8px;
+    background: var(--cream);
+    color: var(--green-dark);
+}
+.bonitation-table-wrap {
+    overflow-x: auto;
+}
+.bonitation-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.bonitation-table th {
+    background: var(--acc);
+    color: #fff;
+    text-align: left;
+    font-weight: 500;
+    padding: 9px 12px;
+}
+.bonitation-table td {
+    padding: 9px 12px;
+    border-bottom: 0.5px solid var(--gray-light);
+}
+.bonitation-table tr:nth-child(even) td {
+    background: var(--soft);
+}
+.bonitation-steps {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style-position: inside;
+}
+.bonitation-steps li::marker {
+    color: var(--acc-text);
+}
+.bonitation-steps h3 {
+    display: inline;
+}
+.bonitation-steps p {
+    margin: 6px 0 0;
+}
+.bonitation-source {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 1.5rem;
+    line-height: 1.6;
+}
+.bonitation-related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--gray-light);
+}
+.bonitation-related > span {
+    width: 100%;
+    color: var(--acc-text);
+}
+.bonitation-related a {
+    background: var(--soft);
+    color: var(--acc-text);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    text-decoration: none;
+}
+.bonitation-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 1.5rem;
+}
+.bonitation-home {
+    background: var(--acc);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-size: 14px;
+    text-decoration: none;
+}
+.bonitation-page a:focus-visible,
+.bonitation-page select:focus-visible {
+    outline: 2px solid var(--acc-text);
+    outline-offset: 2px;
+}
+@media (max-width: 768px) {
+    .bonitation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 420px) {
+    .bonitation-header {
+        padding: 1.5rem 1rem;
+    }
+    .bonitation-grid {
+        grid-template-columns: 1fr;
+    }
+    .bonitation-card {
+        padding: 1rem;
+    }
+    .bonitation-title {
+        font-size: 15px;
+    }
+    .bonitation-table th,
+    .bonitation-table td {
+        padding: 7px 6px;
+        font-size: 12px;
+    }
+}

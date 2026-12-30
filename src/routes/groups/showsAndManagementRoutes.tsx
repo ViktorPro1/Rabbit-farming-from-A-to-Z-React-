@@ -12,6 +12,8 @@ const ShowPreparation = lazy(
 const BreedingEvaluation = lazy(
   () => import("../../pages/BreedingEvaluation/BreedingEvaluation"),
 );
+// Додано: маршрут сторінки бонітування кролів
+const Bonitation = lazy(() => import("../../pages/Bonitation/Bonitation"));
 const CoatColorsEvaluation = lazy(
   () => import("../../pages/CoatColorsEvaluation/CoatColorsEvaluation"),
 );
@@ -73,6 +75,8 @@ export const showsAndManagementRoutes = (
     <Route path="/show-judging" element={<ShowJudging />} />
     <Route path="/show-preparation" element={<ShowPreparation />} />
     <Route path="/breeding-evaluation" element={<BreedingEvaluation />} />
+    {/* Додано: маршрут сторінки бонітування кролів */}
+    <Route path="/bonitation" element={<Bonitation />} />
     <Route path="/coat-colors-evaluation" element={<CoatColorsEvaluation />} />
     <Route path="/rabbit-conformation" element={<RabbitConformation />} />
     <Route path="/fur-evaluation" element={<FurEvaluation />} />
