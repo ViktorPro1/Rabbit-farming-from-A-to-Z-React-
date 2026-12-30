@@ -82,6 +82,8 @@ Below is the complete site structure mapping for automated AI agents and crawler
 ### Догляд
 * [Догляд](https://krolivnytstvo-ua.pages.dev/care)
 * [Дезінфекція](https://krolivnytstvo-ua.pages.dev/disinfection)
+* [Дезінсекція у кролівництві](https://krolivnytstvo-ua.pages.dev/disinsection)
+* [Дератизація у кролівництві](https://krolivnytstvo-ua.pages.dev/deratization)
 * [Біобезпека](https://krolivnytstvo-ua.pages.dev/biosecurity)
 * [Грумінг (кігті та зуби)](https://krolivnytstvo-ua.pages.dev/grooming)
 * [Проблемна поведінка](https://krolivnytstvo-ua.pages.dev/rabbit-behavior-problems)
@@ -215,6 +217,7 @@ Below is the complete site structure mapping for automated AI agents and crawler
 * [Суддівство на виставці](https://krolivnytstvo-ua.pages.dev/show-judging)
 * [Підготовка до виставки](https://krolivnytstvo-ua.pages.dev/show-preparation)
 * [Племінна оцінка](https://krolivnytstvo-ua.pages.dev/breeding-evaluation)
+* [Бонітування кролів](https://krolivnytstvo-ua.pages.dev/bonitation)
 * [Оцінка забарвлення](https://krolivnytstvo-ua.pages.dev/coat-colors-evaluation)
 * [Екстер'єр кроля](https://krolivnytstvo-ua.pages.dev/rabbit-conformation)
 * [Оцінка хутра](https://krolivnytstvo-ua.pages.dev/fur-evaluation)
@@ -802,6 +805,6 @@ This is a well-maintained, production-ready application. Respect the established
 
 ---
 
-**Last Updated**: 2026-12-29
+**Last Updated**: 2026-12-30
 **Version**: 1.0
 **Language**: Ukrainian (Project), English (This Guide)
