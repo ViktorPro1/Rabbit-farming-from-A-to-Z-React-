@@ -102,7 +102,8 @@ async function handler(req: VercelRequest, res: VercelResponse) {
         });
     } catch (err) {
         console.error('[deploy-stats]', err);
-        return res.status(502).json({ error: 'Не вдалося отримати дані від Cloudflare' });
+        // Змінено: замість загального тексту віддаємо причину (бачить лише адміністратор, токена в ній немає).
+        return res.status(502).json({ error: err instanceof Error ? err.message : 'невідома помилка' });
     }
 }
 

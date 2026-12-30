@@ -35,11 +35,20 @@ import { RegisteredUsersSection } from "./components/RegisteredUsersSection";
 import { CertificateSection } from "./components/CertificateSection/CertificateSection";
 
 // Додано: іконки та стилі бічного меню адмінки
-import { Bell, LayoutDashboard, Settings, Ticket, Users } from "lucide-react";
+import {
+  Bell,
+  LayoutDashboard,
+  Rocket,
+  Settings,
+  Ticket,
+  Users,
+} from "lucide-react";
 import "./Admin.css";
 import "./AdminShell.css";
 // Додано: бакет фото — для повного видалення користувача
 import { PHOTO_BUCKET } from "../../utils/photoStorage";
+// Додано: блок деплоїв Cloudflare
+import { DeployStatsSection } from "./components/DeployStatsSection/DeployStatsSection";
 
 // Додано: розділи бічного меню адмінки
 const ADMIN_TABS = [
@@ -48,6 +57,7 @@ const ADMIN_TABS = [
   { id: "codes", label: "Коди й ліди", Icon: Ticket },
   { id: "mailings", label: "Розсилки", Icon: Bell },
   { id: "settings", label: "Налаштування", Icon: Settings },
+  { id: "deploys", label: "Деплої", Icon: Rocket },
 ] as const;
 type AdminTab = (typeof ADMIN_TABS)[number]["id"];
 
@@ -777,6 +787,12 @@ export default function Admin({ session }: Props) {
             />
             <OnlineVisitorsSection visitors={onlineVisitors} />
             <BackendStatsSection stats={stats} loading={statsLoading} />
+          </div>
+
+          <div className="admin-panel" hidden={tab !== "deploys"}>
+            {tab === "deploys" && (
+              <DeployStatsSection accessToken={session.access_token} />
+            )}
           </div>
 
           <div className="admin-panel" hidden={tab !== "users"}>
