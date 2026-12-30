@@ -2967,6 +2967,48 @@
         "п'ять підходів",
         "аматорське (присадибне)"
       ]
+    },
+    {
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:disinsection",
+      "displayName": "Дезінсекція у кролівництві",
+      "type": "text/html",
+      "url": "https://krolivnytstvo-ua.pages.dev/disinsection",
+      "description": "Контроль мух, комарів, кліщів та інших шкідливих комах у кролівницькому господарстві.",
+      "representativeQueries": [
+        "дезінсекція у кролівництві",
+        "що таке дезінсекція?",
+        "основні шкідники на кролефермі",
+        "мухи",
+        "комарі та мошки"
+      ]
+    },
+    {
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:deratization",
+      "displayName": "Дератизація у кролівництві",
+      "type": "text/html",
+      "url": "https://krolivnytstvo-ua.pages.dev/deratization",
+      "description": "Як виявляти, стримувати та контролювати мишей і щурів у кролівницькому господарстві.",
+      "representativeQueries": [
+        "дератизація у кролівництві",
+        "чому гризуни — це проблема?",
+        "зони підвищеного ризику",
+        "склад кормів",
+        "клітки та господарські споруди"
+      ]
+    },
+    {
+      "identifier": "urn:air:krolivnytstvo-ua.pages.dev:page:bonitation",
+      "displayName": "Бонітування кролів",
+      "type": "text/html",
+      "url": "https://krolivnytstvo-ua.pages.dev/bonitation",
+      "description": "Комплексна оцінка кроля за породністю, живою масою, будовою тіла, густотою хутра, забарвленням і пуховою продуктивністю.",
+      "representativeQueries": [
+        "бонітування кролів",
+        "навіщо та коли проводять",
+        "що оцінюють",
+        "породність",
+        "жива маса"
+      ]
     }
   ]
 }
