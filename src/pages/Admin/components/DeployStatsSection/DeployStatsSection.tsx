@@ -18,6 +18,9 @@ interface DeployStats {
   remaining: number;
   partial: boolean;
   recent: Deploy[];
+  // Додано: запити до функцій за сьогодні
+  dailyRequests?: { used: number; errors: number; limit: number } | null;
+  requestsError?: string;
 }
 
 interface Props {
@@ -165,6 +168,32 @@ export function DeployStatsSection({ accessToken }: Props) {
             })}
           </ul>
         </div>
+      )}
+
+      {/* Додано: запити до функцій сайту за сьогодні */}
+      {stats?.dailyRequests && (
+        <div className="deploy-stats-requests">
+          <div className="deploy-stats-requests-head">
+            <span>Запити до функцій сьогодні</span>
+            <strong>
+              {stats.dailyRequests.used.toLocaleString("uk-UA")} з{" "}
+              {stats.dailyRequests.limit.toLocaleString("uk-UA")}
+            </strong>
+          </div>
+          <progress
+            value={stats.dailyRequests.used}
+            max={stats.dailyRequests.limit}
+            aria-label="Використано добового ліміту запитів"
+          />
+          <p className="deploy-stats-note">
+            Помилок: {stats.dailyRequests.errors}. Лічильник обнуляється опівночі за UTC.
+          </p>
+        </div>
+      )}
+      {stats?.requestsError && (
+        <p className="admin-error" role="alert">
+          Статистика запитів недоступна. {stats.requestsError}
+        </p>
       )}
     </div>
   );

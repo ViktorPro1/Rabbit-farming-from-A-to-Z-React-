@@ -8,6 +8,52 @@ import { isAdminRequest } from '../../api/_lib/admin-auth.js';
 
 const MONTHLY_LIMIT = 500; // безкоштовний тариф Cloudflare Pages
 const RECENT_COUNT = 5;
+// Додано: спільний добовий ліміт запитів Pages Functions і Workers на тарифі Free
+const DAILY_REQUEST_LIMIT = 100_000;
+
+// Додано: Pages Functions і Workers мають окремі набори даних, тому запитуємо обидва.
+const REQUESTS_QUERY = `query ($accountTag: string!, $start: Time!, $end: Time!) {
+  viewer {
+    accounts(filter: { accountTag: $accountTag }) {
+      pages: pagesFunctionsInvocationsAdaptiveGroups(limit: 1000, filter: { datetime_geq: $start, datetime_leq: $end }) {
+        sum { requests errors }
+      }
+      workers: workersInvocationsAdaptive(limit: 1000, filter: { datetime_geq: $start, datetime_leq: $end }) {
+        sum { requests errors }
+      }
+    }
+  }
+}`;
+
+type Groups = { sum: { requests: number; errors: number } }[];
+
+// Додано: запити за сьогодні (доба UTC, як і обнулення ліміту в Cloudflare).
+async function todayRequests(token: string, accountId: string) {
+    const now = new Date();
+    const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+    const response = await fetch('https://api.cloudflare.com/client/v4/graphql', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            query: REQUESTS_QUERY,
+            variables: { accountTag: accountId, start: start.toISOString(), end: now.toISOString() },
+        }),
+    });
+    const data = (await response.json()) as {
+        data?: { viewer?: { accounts?: { pages: Groups; workers: Groups }[] } };
+        errors?: { message: string }[] | null;
+    };
+    const account = data.data?.viewer?.accounts?.[0];
+    if (!response.ok || data.errors?.length || !account) {
+        throw new Error(`GraphQL ${response.status}: ${data.errors?.[0]?.message ?? 'немає даних акаунта'}`);
+    }
+    const groups = [...account.pages, ...account.workers];
+    return {
+        used: groups.reduce((total, g) => total + g.sum.requests, 0),
+        errors: groups.reduce((total, g) => total + g.sum.errors, 0),
+        limit: DAILY_REQUEST_LIMIT,
+    };
+}
 // На тарифі Free одна функція може зробити не більше 50 зовнішніх запитів, залишаємо запас.
 const MAX_API_REQUESTS = 40;
 
@@ -93,7 +139,19 @@ async function handler(req: VercelRequest, res: VercelResponse) {
                 message: d.deployment_trigger?.metadata?.commit_message ?? '',
             }));
 
+        // Додано: збій статистики запитів не ховає лічильник деплоїв.
+        let dailyRequests: Awaited<ReturnType<typeof todayRequests>> | null = null;
+        let requestsError = '';
+        try {
+            dailyRequests = await todayRequests(token, accountId);
+        } catch (err) {
+            console.error('[deploy-stats] requests', err);
+            requestsError = err instanceof Error ? err.message : 'невідома помилка';
+        }
+
         return res.status(200).json({
+            dailyRequests,
+            requestsError,
             used,
             limit: MONTHLY_LIMIT,
             remaining: Math.max(0, MONTHLY_LIMIT - used),
