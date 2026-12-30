@@ -5,7 +5,13 @@ name: IndexNow Submit
 on:
   push:
     branches: [main]
+  # Додано: ручний запуск із полем для адрес, коли стару сторінку суттєво переписано.
   workflow_dispatch:
+    inputs:
+      urls:
+        description: "Адреси змінених сторінок через пробіл, напр. /biology /breeds"
+        required: false
+        default: ""
 
 jobs:
   submit-to-indexnow:
@@ -13,6 +19,8 @@ jobs:
 
     steps:
       - name: Зачекати на деплой Cloudflare
+        # Додано: при ручному запуску чекати не потрібно.
+        if: ${{ github.event_name == 'push' }}
         run: sleep 300
 
       - name: Завантажити sitemap.xml з живого сайту
@@ -73,44 +81,49 @@ jobs:
           restore-keys: |
             indexnow-state-
 
-      # Порівнюємо поточний sitemap з попереднім знімком:
-      # - URL, якого раніше не було → новий, потрібно відправити
-      # - URL є в обох, але lastmod відрізняється → змінився, відправити
-      # - якщо lastmod відсутній у sitemap взагалі (порожній рядок
-      #   з обох боків), зміни контенту такого URL ми не побачимо —
-      #   лише появу нових сторінок. Якщо потрібне й це, додайте
-      #   <lastmod> у скрипт генерації sitemap.
-      - name: Визначити нові/змінені URL
+      # Замінено порівняння за loc + lastmod на порівняння лише за loc:
+      # generate-sitemap.mjs ставить усім сторінкам нову дату під час кожної збірки,
+      # тому на IndexNow щоразу йшов увесь sitemap.
+      # Тепер відправляються тільки нові адреси та вписані вручну.
+      # Якщо збережений стан зник (GitHub стирає кеш без звернень), увесь сайт
+      # не відправляється: стан просто записується заново.
+      - name: Визначити адреси для відправки
+        env:
+          MANUAL_URLS: ${{ github.event.inputs.urls }}
         run: |
           python3 - <<'PY'
           import json, os
 
-          with open("current-sitemap.json", encoding="utf-8") as f:
-              current = json.load(f)
+          site = "https://krolivnytstvo-ua.pages.dev"
 
-          previous = []
+          with open("current-sitemap.json", encoding="utf-8") as f:
+              current = [item["loc"] for item in json.load(f)]
+
+          previous = set()
           if os.path.exists("previous-sitemap.json"):
               try:
                   with open("previous-sitemap.json", encoding="utf-8") as f:
-                      previous = json.load(f)
+                      previous = {item["loc"] for item in json.load(f)}
               except json.JSONDecodeError:
-                  previous = []
+                  previous = set()
 
-          prev_map = {item["loc"]: item.get("lastmod", "") for item in previous}
+          changed = [loc for loc in current if loc not in previous] if previous else []
+          if not previous:
+              print("Попереднього стану немає, лише записую його.")
 
-          changed = []
-          for item in current:
-              loc = item["loc"]
-              lastmod = item.get("lastmod", "")
-              if loc not in prev_map:
-                  changed.append(loc)
-              elif lastmod and lastmod != prev_map[loc]:
-                  changed.append(loc)
+          for part in os.environ.get("MANUAL_URLS", "").replace(",", " ").split():
+              url = part if part.startswith("http") else site + "/" + part.lstrip("/")
+              if url not in current:
+                  raise SystemExit(f"Такої адреси немає в sitemap: {url}")
+              if url not in changed:
+                  changed.append(url)
 
           with open("changed-urls.json", "w", encoding="utf-8") as f:
               json.dump(changed, f, ensure_ascii=False)
 
-          print(f"Нових/змінених URL: {len(changed)} з {len(current)} загалом")
+          print(f"Адрес для відправки: {len(changed)} з {len(current)}")
+          for url in changed:
+              print(url)
           PY
 
       - name: Сформувати JSON-запит для IndexNow
@@ -121,7 +134,7 @@ jobs:
           echo "changed_count=$COUNT" >> "$GITHUB_OUTPUT"
 
           if [ "$COUNT" -eq 0 ]; then
-            echo "Немає нових або змінених сторінок — запит до IndexNow не потрібен."
+            echo "Немає нових сторінок: запит до IndexNow не потрібен."
             exit 0
           fi
 
@@ -136,19 +149,17 @@ jobs:
       - name: Відправити запит на IndexNow API
         if: ${{ steps.build-payload.outputs.changed_count != '0' }}
         run: |
-          curl -i -X POST "https://api.indexnow.org/indexnow" \
+          curl --fail-with-body -i -X POST "https://api.indexnow.org/indexnow" \
             -H "Content-Type: application/json" \
             -d @payload.json
 
       # Зберігаємо поточний sitemap як стан для наступного запуску.
-      # Робимо це завжди в кінці (навіть якщо змін не було), інакше
-      # порівняння на наступному деплої буде некоректним.
+      # Замінено if: !cancelled() на звичайну умову: якщо відправка не вдалася,
+      # стан не оновлюється і нові сторінки підуть наступного разу.
       - name: Зберегти поточний стан для наступного запуску
-        if: ${{ !cancelled() }}
         run: cp current-sitemap.json previous-sitemap.json
 
       - name: Оновити кеш стану
-        if: ${{ !cancelled() }}
         uses: actions/cache/save@v4
         with:
           path: previous-sitemap.json
