@@ -1,5 +1,6 @@
 import type { Litter, MatingActions } from "../types";
 import { canMarkRemating } from "../utils";
+import { getExpectedBirth } from "../../../utils/conception";
 import MatingAttemptDates from "./MatingAttemptDates";
 import { NestboxPrepareRow } from "./NestboxRows";
 
@@ -31,6 +32,7 @@ export default function LitterMatingInfo({
           date={l.litter_mating_date}
           previousDates={l.previous_mating_dates}
           previousDate={l.previous_mating_date}
+          birthDate={l.birth_date}
         />
       )}
       {l.litter_control_date && (
@@ -77,7 +79,18 @@ export default function LitterMatingInfo({
         <span className="litter-mating-break">
           🗓 Очік. окріл:{" "}
           <strong>
-            {new Date(l.litter_expected_birth).toLocaleDateString("uk-UA")}
+            {/* Замінено: l.litter_expected_birth напряму */}
+              {new Date(
+                getExpectedBirth(
+                  {
+                    date: l.litter_mating_date,
+                    previousDates: l.previous_mating_dates,
+                    previousDate: l.previous_mating_date,
+                    birthDate: l.birth_date,
+                  },
+                  l.litter_expected_birth,
+                ),
+              ).toLocaleDateString("uk-UA")}
           </strong>
         </span>
       )}

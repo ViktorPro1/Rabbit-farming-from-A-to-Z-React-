@@ -165,6 +165,8 @@ export interface MatingRow {
   female_id: string;
   male_id: string;
   mating_date: string | null;
+  previous_mating_date?: string | null;
+  previous_mating_dates?: string[] | null;
   female_cage: string | null;
   male_cage: string | null;
   female: RabbitRef | null;
@@ -179,6 +181,8 @@ export interface LitterRow {
   alive: number | null;
   litter_mating_date: string | null;
   litter_expected_birth: string | null;
+  previous_mating_date?: string | null;
+  previous_mating_dates?: string[] | null;
   failure_type: "empty" | "lost" | null;
   actual_male_id: string | null;
   actual_female_id: string | null;

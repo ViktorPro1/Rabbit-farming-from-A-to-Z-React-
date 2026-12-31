@@ -1,6 +1,7 @@
 import type { Litter } from "../types";
 import { getLitterAge } from "../utils";
 import LitterActualParents from "./LitterActualParents";
+import { getExpectedBirth } from "../../../utils/conception";
 import MatingAttemptDates from "./MatingAttemptDates";
 import LitterStats from "./LitterStats";
 import WeanedSummary from "./WeanedSummary";
@@ -42,6 +43,7 @@ export default function ArchivedLitterBlock({
               date={l.litter_mating_date}
               previousDates={l.previous_mating_dates}
               previousDate={l.previous_mating_date}
+              birthDate={l.birth_date}
             />
           )}
           {l.litter_control_date && (
@@ -64,7 +66,18 @@ export default function ArchivedLitterBlock({
             <span>
               🗓 Очік. окріл:{" "}
               <strong>
-                {new Date(l.litter_expected_birth).toLocaleDateString("uk-UA")}
+                {/* Замінено: l.litter_expected_birth напряму */}
+              {new Date(
+                getExpectedBirth(
+                  {
+                    date: l.litter_mating_date,
+                    previousDates: l.previous_mating_dates,
+                    previousDate: l.previous_mating_date,
+                    birthDate: l.birth_date,
+                  },
+                  l.litter_expected_birth,
+                ),
+              ).toLocaleDateString("uk-UA")}
               </strong>
             </span>
           )}

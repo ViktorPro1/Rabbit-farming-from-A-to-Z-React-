@@ -1,5 +1,6 @@
 import type { Mating } from "../types";
 import { schemeLabel } from "../utils";
+import { getExpectedBirth } from "../../../utils/conception";
 import MatingAttemptDates from "./MatingAttemptDates";
 
 interface Props {
@@ -10,6 +11,10 @@ interface Props {
 
 /** Дати, клітки і схема злучки (спільний блок для активних і архівних). */
 export default function MatingDates({ mating: m, hideDates = false }: Props) {
+  // Додано: окріл саме від цієї злучки (без власної дати повторної)
+  const birthDate = m.litters?.find(
+    (l) => l.birth_date && !l.litter_mating_date,
+  )?.birth_date;
   return (
     <div className="mating-dates">
       {!hideDates && (
@@ -19,6 +24,7 @@ export default function MatingDates({ mating: m, hideDates = false }: Props) {
             date={m.mating_date}
             previousDates={m.previous_mating_dates}
             previousDate={m.previous_mating_date}
+            birthDate={birthDate}
           />
           {m.control_date && (
             <span>
@@ -32,7 +38,18 @@ export default function MatingDates({ mating: m, hideDates = false }: Props) {
             <span>
               🗓 Очік. окріл:{" "}
               <strong>
-                {new Date(m.expected_birth).toLocaleDateString("uk-UA")}
+                {/* Замінено: m.expected_birth напряму */}
+                {new Date(
+                  getExpectedBirth(
+                    {
+                      date: m.mating_date,
+                      previousDates: m.previous_mating_dates,
+                      previousDate: m.previous_mating_date,
+                      birthDate,
+                    },
+                    m.expected_birth,
+                  ),
+                ).toLocaleDateString("uk-UA")}
               </strong>
             </span>
           )}

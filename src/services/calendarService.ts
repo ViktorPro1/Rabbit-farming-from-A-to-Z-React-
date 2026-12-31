@@ -392,6 +392,20 @@ export async function loadCalendarEvents(
         }
     });
 
+    // Додано: злучки, після яких окріл уже записаний (повторна злучка могла
+    // бути зайвою, і самка окотилась від першої). Очікуваний окріл для них
+    // більше не показуємо
+    const kindledMatingIds = new Set<string>();
+    (matingsRes.data || []).forEach((m) => {
+        const hasBirth = (littersRes.data || []).some(
+            (l) =>
+                l.mating_id === m.id &&
+                l.birth_date &&
+                l.birth_date >= m.mating_date,
+        );
+        if (hasBirth) kindledMatingIds.add(m.id);
+    });
+
     (matingsRes.data || []).forEach((m) => {
         if (m.is_archived === true) return;
         // Замінено: раніше очікувані події показувались і для вибулої самки.
@@ -403,7 +417,9 @@ export async function loadCalendarEvents(
             isFemaleGone
                 ? null
                 : makeEvent(m.id, m.control_date, "matingControl", subject),
-            isFemaleGone
+            // Замінено: раніше очікуваний окріл показувався і після того,
+            // як окріл уже записаний
+            isFemaleGone || kindledMatingIds.has(m.id)
                 ? null
                 : makeEvent(m.id, m.expected_birth, "expectedBirth", subject),
             // Маточник готують у клітці самки, тому самець у підписі не потрібен
@@ -532,7 +548,9 @@ export async function loadCalendarEvents(
                     "matingControl",
                     matingSubject,
                 ),
-            isPlanCancelled
+            // Замінено: раніше перевірявся лише isPlanCancelled, тому
+            // очікуваний окріл лишався і після записаного окролу
+            isPlanCancelled || l.birth_date || l.failure_type
                 ? null
                 : makeEvent(
                     `${l.id}-expected`,

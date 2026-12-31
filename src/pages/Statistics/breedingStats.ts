@@ -1,5 +1,6 @@
 // Розрахунок статистики розведення з урахуванням ФАКТИЧНИХ батьків окролу.
 // Це чисті функції: беруть уже завантажені дані й повертають готові списки.
+import { getExpectedBirth } from "../../utils/conception";
 import type {
   CageStat,
   Delta,
@@ -330,7 +331,19 @@ export function computeAccuracyStats(
     const female = femaleOf(m, l);
     if (!female) return;
     const resolvedFemaleCage = femaleCageOf(m, female);
-    const expected = new Date(l.litter_expected_birth);
+    // Додано: якщо окріл від ранішої злучки, точність рахується від неї.
+    // Якщо власної дати злучки в окролі немає, беремо дані батьківської
+    const attempts = l.litter_mating_date ? l : m;
+    const expectedDate = getExpectedBirth(
+      {
+        date: l.litter_mating_date || m.mating_date,
+        previousDates: attempts.previous_mating_dates,
+        previousDate: attempts.previous_mating_date,
+        birthDate: l.birth_date,
+      },
+      l.litter_expected_birth,
+    );
+    const expected = new Date(expectedDate);
     const actual = new Date(l.birth_date);
     const diffDays = Math.round(
       (actual.getTime() - expected.getTime()) / (1000 * 60 * 60 * 24),
@@ -358,7 +371,7 @@ export function computeAccuracyStats(
       femaleName: female.name,
       femaleBreed: female.breed,
       femaleCage: resolvedFemaleCage,
-      expectedDate: l.litter_expected_birth,
+      expectedDate,
       actualDate: l.birth_date,
       diffDays,
     });
