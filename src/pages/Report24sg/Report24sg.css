@@ -1,0 +1,191 @@
+.report24-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.report24-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #27500a, #4c7a1f);
+    color: #fff;
+}
+
+.report24-header h1 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.8rem;
+}
+
+.report24-header p {
+    margin: 0.25rem 0 0;
+    opacity: 0.85;
+}
+
+.report24-back {
+    padding: 0.6rem 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+}
+
+.report24-back:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.report24-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.report24-controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+    color: var(--gray);
+}
+
+.report24-controls select {
+    min-width: 160px;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #c8a96e;
+    border-radius: 10px;
+    background: #fff;
+    color: #222;
+    font-size: 1rem;
+}
+
+.report24-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.report24-card {
+    padding: 1.1rem 1.25rem;
+    border-radius: 16px;
+    border-top: 4px solid #c8a96e;
+    background: var(--cream);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+}
+
+.report24-card-wide {
+    grid-column: 1 / -1;
+}
+
+.report24-card h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+    color: var(--green-dark);
+}
+
+.report24-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px dashed rgba(128, 128, 128, 0.35);
+}
+
+.report24-row:last-child {
+    border-bottom: none;
+}
+
+.report24-label {
+    display: block;
+    color: var(--gray);
+}
+
+.report24-note {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--gray);
+    opacity: 0.8;
+}
+
+.report24-value {
+    font-size: 1.35rem;
+    color: var(--green-dark);
+    white-space: nowrap;
+}
+
+.report24-alert {
+    margin: 0;
+    color: #b71c1c;
+}
+
+.report24-empty,
+.report24-footnote {
+    margin: 0;
+    color: var(--gray);
+}
+
+.report24-footnote {
+    font-size: 0.8rem;
+}
+
+[data-theme="dark"] .report24-controls select {
+    background: #222a1c;
+    color: #eee;
+}
+
+[data-theme="dark"] .report24-card {
+    background: #1f2619;
+}
+
+[data-theme="dark"] .report24-card h2,
+[data-theme="dark"] .report24-value {
+    color: #a9d67f;
+}
+
+[data-theme="dark"] .report24-alert {
+    color: #ff8a80;
+}
+
+@media (max-width: 960px) {
+    .report24-page {
+        padding: 1.5rem 1rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .report24-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report24-controls label {
+        flex: 1;
+    }
+
+    .report24-controls select {
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .report24-header {
+        padding: 1.1rem;
+    }
+
+    .report24-header h1 {
+        font-size: 1.45rem;
+    }
+
+    .report24-value {
+        font-size: 1.15rem;
+    }
+}

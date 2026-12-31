@@ -1,0 +1,268 @@
+.grading-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.grading-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #27500a, #4c7a1f);
+    color: #fff;
+}
+
+.grading-header h1 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.8rem;
+}
+
+.grading-header p {
+    margin: 0.25rem 0 0;
+}
+
+.grading-header a {
+    color: #ffe7b0;
+}
+
+.grading-back {
+    padding: 0.6rem 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+}
+
+.grading-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.25rem;
+    border-radius: 16px;
+    border-top: 4px solid #c8a96e;
+    background: var(--cream);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+}
+
+.grading-card h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--green-dark);
+}
+
+.grading-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.grading-card label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.85rem;
+    color: var(--gray);
+}
+
+.grading-card select,
+.grading-card input[type="date"],
+.grading-card input[type="number"],
+.grading-card input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #c8a96e;
+    border-radius: 10px;
+    background: #fff;
+    color: #222;
+    font-size: 1rem;
+}
+
+.grading-card .grading-check {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.grading-result {
+    padding: 1rem;
+    border-radius: 14px;
+    border: 2px solid currentColor;
+    color: var(--green-dark);
+}
+
+.grading-result > span {
+    display: block;
+    font-size: 0.8rem;
+}
+
+.grading-result strong {
+    font-size: 1.8rem;
+}
+
+.grading-result ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.1rem;
+    color: var(--gray);
+}
+
+.grading-result p {
+    margin: 0.5rem 0 0;
+    color: var(--gray);
+}
+
+.grading-save {
+    align-self: flex-start;
+    padding: 0.7rem 1.6rem;
+    border: none;
+    border-radius: 999px;
+    background: #27500a;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.grading-save:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.grading-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px dashed rgba(128, 128, 128, 0.35);
+}
+
+.grading-row:last-child {
+    border-bottom: none;
+}
+
+.grading-row div span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--gray);
+}
+
+.grading-badge {
+    padding: 0.3rem 0.7rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--green-dark);
+}
+
+.grading-result.grading-second,
+.grading-badge.grading-second,
+.grading-result.grading-third,
+.grading-badge.grading-third {
+    color: #8a5a00;
+}
+
+.grading-result.grading-none,
+.grading-badge.grading-none,
+.grading-result.grading-cull,
+.grading-badge.grading-cull {
+    color: #b71c1c;
+}
+
+.grading-delete {
+    border: none;
+    background: transparent;
+    color: #b71c1c;
+    cursor: pointer;
+}
+
+.grading-alert {
+    margin: 0;
+    color: #b71c1c;
+}
+
+.grading-success {
+    margin: 0;
+    color: var(--green-dark);
+}
+
+.grading-info {
+    margin: 0;
+    color: var(--gray);
+}
+
+[data-theme="dark"] .grading-card {
+    background: #1f2619;
+}
+
+[data-theme="dark"] .grading-card select,
+[data-theme="dark"] .grading-card input {
+    background: #222a1c;
+    color: #eee;
+}
+
+[data-theme="dark"] .grading-card h2,
+[data-theme="dark"] .grading-success,
+[data-theme="dark"] .grading-result,
+[data-theme="dark"] .grading-badge {
+    color: #a9d67f;
+}
+
+[data-theme="dark"] .grading-result.grading-second,
+[data-theme="dark"] .grading-badge.grading-second,
+[data-theme="dark"] .grading-result.grading-third,
+[data-theme="dark"] .grading-badge.grading-third {
+    color: #ffcc66;
+}
+
+[data-theme="dark"] .grading-result.grading-none,
+[data-theme="dark"] .grading-badge.grading-none,
+[data-theme="dark"] .grading-result.grading-cull,
+[data-theme="dark"] .grading-badge.grading-cull,
+[data-theme="dark"] .grading-delete,
+[data-theme="dark"] .grading-alert {
+    color: #ff8a80;
+}
+
+@media (max-width: 960px) {
+    .grading-page {
+        padding: 1.5rem 1rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .grading-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .grading-save {
+        align-self: stretch;
+    }
+
+    .grading-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .grading-delete {
+        grid-column: 1 / -1;
+        justify-self: end;
+    }
+}
+
+@media (max-width: 420px) {
+    .grading-header {
+        padding: 1.1rem;
+    }
+
+    .grading-header h1 {
+        font-size: 1.45rem;
+    }
+}

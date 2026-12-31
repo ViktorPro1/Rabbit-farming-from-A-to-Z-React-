@@ -48,6 +48,10 @@ const AptechkaPage = lazy(
 const CostAnalysis = lazy(
   () => import("../../pages/CostAnalysis/CostAnalysis"),
 );
+// Додано: зведення 24-сг
+const Report24sg = lazy(() => import("../../pages/Report24sg/Report24sg"));
+// Додано: бонітування кролів
+const MyGrading = lazy(() => import("../../pages/MyGrading/MyGrading"));
 const FeedStockPage = lazy(
   () => import("../../pages/FeedStockPage/FeedStockPage"),
 );
@@ -348,6 +352,31 @@ export function getCabinetRoutes(session: Session | null) {
             withCabinetBoundary(
               "CostAnalysis",
               <CostAnalysis session={session} />,
+            )
+          ) : (
+            <Auth />
+          )
+        }
+      />
+      {/* Додано: бонітування кролів */}
+      <Route
+        path="/my-grading"
+        element={
+          session ? (
+            withCabinetBoundary("MyGrading", <MyGrading session={session} />)
+          ) : (
+            <Auth />
+          )
+        }
+      />
+      {/* Додано: зведення 24-сг */}
+      <Route
+        path="/report-24sg"
+        element={
+          session ? (
+            withCabinetBoundary(
+              "Report24sg",
+              <Report24sg session={session} />,
             )
           ) : (
             <Auth />

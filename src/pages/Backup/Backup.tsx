@@ -30,8 +30,10 @@ const TABLE_LABELS: Record<string, string> = {
   vaccinations: "Вакцинації",
   treatments: "Лікування",
   cage_disinfections: "Дезінфекція",
+  fattening_deaths: "Падіж у відгодівлі", // Додано
   grain_recipes: "Раціони",
   other_income: "Інші доходи",
+  rabbit_gradings: "Бонітування", // Додано
 };
 
 function CountsList({ counts }: { counts: Record<string, number> }) {

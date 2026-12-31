@@ -290,6 +290,8 @@ const ROUTE_LABELS: Record<string, string> = {
   "/finances": "Фінанси",
   "/aptechka": "Аптечка",
   "/cost-analysis": "Аналіз собівартості",
+  "/report-24sg": "Зведення 24-сг", // Додано
+  "/my-grading": "Бонітування", // Додано
   "/feed-stock": "Запаси кормів",
   "/breeding-plan": "План підбору",
   "/numbering": "Нумерація",

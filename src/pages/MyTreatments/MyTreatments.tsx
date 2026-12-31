@@ -9,6 +9,8 @@ import {
   resumeRepeatDate,
   repeatLabel,
 } from "../../utils/treatmentRepeat";
+// Додано: розрахунок дати, з якої дозволено забій (каренція)
+import { slaughterAllowedFrom } from "../../utils/withdrawal";
 import "./MyTreatments.css";
 
 interface Props {
@@ -30,6 +32,8 @@ interface TreatmentRecord {
   repeat_enabled: boolean;
   repeat_every_days: number | null;
   repeat_until: string | null;
+  // Додано: каренція в днях (вводить господар з інструкції препарату)
+  withdrawal_days: number | null;
 }
 
 // Додано: фактичний прийом ("Дав"), таблиця treatment_doses
@@ -345,6 +349,8 @@ const emptyForm = {
   // Додано: повтор вимкнений за замовчуванням, вмикає господар
   repeat_enabled: false,
   repeat_until: "",
+  // Додано: каренція, днів (порожньо = не вказано)
+  withdrawal_days: "",
 };
 
 // Змінено: сьогодні за Києвом і календарна арифметика через kyivDate
@@ -556,6 +562,8 @@ export default function MyTreatments({ session }: Props) {
         date: editRecord.date,
         next_date: editRecord.next_date || null,
         notes: editRecord.notes || null,
+        // Додано: каренція
+        withdrawal_days: editRecord.withdrawal_days ?? null,
         // Додано: налаштування повтору (інтервал = "Через скільки днів повтор")
         repeat_enabled: editRecord.repeat_enabled,
         repeat_every_days: editRecord.repeat_enabled
@@ -665,6 +673,8 @@ export default function MyTreatments({ session }: Props) {
           ? ""
           : String(drug.course_days),
       next_date: "",
+      // Додано: у кожного препарату свій строк, старий не переносимо
+      withdrawal_days: "",
     };
     if (updated.date && key !== "custom" && drug.interval_days > 0) {
       updated.next_date = addDays(updated.date, drug.interval_days);
@@ -692,6 +702,11 @@ export default function MyTreatments({ session }: Props) {
       next_date: form.next_date || null,
       notes: form.notes || null,
       user_id: session.user.id,
+      // Додано: каренція (0 зберігається як 0, порожнє поле як null)
+      withdrawal_days:
+        form.withdrawal_days === ""
+          ? null
+          : parseInt(form.withdrawal_days, 10),
       // Додано: повтор лише для йоду (інтервал = "Через скільки днів повтор")
       repeat_enabled: form.repeat_enabled,
       repeat_every_days: form.repeat_enabled
@@ -840,6 +855,38 @@ export default function MyTreatments({ session }: Props) {
       return;
     }
     loadData();
+  }
+
+  // Додано: підпис про каренцію на картці запису
+  function renderWithdrawal(r: TreatmentRecord) {
+    if (r.withdrawal_days == null) {
+      return <p className="mytreat-date">Каренцію не вказано</p>;
+    }
+    if (r.withdrawal_days === 0) {
+      return <p className="mytreat-date">Без каренції</p>;
+    }
+    // Поки повтор триває, кінцевої дати ще немає
+    if (r.repeat_enabled && r.next_date) {
+      return (
+        <p className="mytreat-next text-overdue">
+          Каренція {r.withdrawal_days} дн.: лікування ще повторюється
+        </p>
+      );
+    }
+    const from = slaughterAllowedFrom(
+      r.date,
+      r.duration_days,
+      lastGivenDate(r.id),
+      r.withdrawal_days,
+    );
+    if (!from) return null;
+    const waiting = todayStr() < from;
+    return (
+      <p className={waiting ? "mytreat-next text-overdue" : "mytreat-date"}>
+        {waiting ? "Забій дозволено з: " : "Каренція минула, забій з: "}
+        {new Date(from).toLocaleDateString("uk-UA")}
+      </p>
+    );
   }
 
   // Додано: які записи вже відмічені "Дав" сьогодні та історія по кожному
@@ -1195,6 +1242,25 @@ export default function MyTreatments({ session }: Props) {
               />
             </div>
 
+            {/* Додано: каренція */}
+            <div className="mytreat-field-wrap">
+              <label htmlFor="mytreat-withdrawal">
+                Каренція, днів (з інструкції)
+              </label>
+              <input
+                id="mytreat-withdrawal"
+                type="number"
+                min="0"
+                max="365"
+                step="1"
+                placeholder="Не вказано"
+                value={form.withdrawal_days}
+                onChange={(e) =>
+                  setForm({ ...form, withdrawal_days: e.target.value })
+                }
+              />
+            </div>
+
             <input
               id="mytreat-notes"
               placeholder="Нотатки"
@@ -1308,6 +1374,8 @@ export default function MyTreatments({ session }: Props) {
                       {new Date(r.next_date).toLocaleDateString("uk-UA")}
                     </p>
                   )}
+                  {/* Додано: каренція і дата, з якої дозволено забій */}
+                  {renderWithdrawal(r)}
                   {info?.dose && (
                     <p className="mytreat-dose-hint">&#128202; {info.dose}</p>
                   )}
@@ -1566,6 +1634,29 @@ export default function MyTreatments({ session }: Props) {
                   )}
                 </div>
               )}
+              {/* Додано: каренція */}
+              <div className="mytreat-field-wrap">
+                <label htmlFor="mytreat-edit-withdrawal">
+                  Каренція, днів (з інструкції)
+                </label>
+                <input
+                  id="mytreat-edit-withdrawal"
+                  type="number"
+                  min="0"
+                  max="365"
+                  step="1"
+                  placeholder="Не вказано"
+                  value={editRecord.withdrawal_days ?? ""}
+                  onChange={(e) =>
+                    setEditRecord({
+                      ...editRecord,
+                      withdrawal_days: e.target.value
+                        ? parseInt(e.target.value, 10)
+                        : null,
+                    })
+                  }
+                />
+              </div>
               <input
                 id="mytreat-edit-notes"
                 placeholder="Нотатки"

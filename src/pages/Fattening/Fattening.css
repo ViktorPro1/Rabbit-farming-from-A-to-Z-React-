@@ -115,7 +115,9 @@
     margin-bottom: 1rem;
 }
 
-.fattening-form-grid input {
+/* Додано .fattening-form-field input поруч із .fattening-form-grid input, щоб поля поза сіткою (зокрема «Причина» у вікні падежу) не лишалися зі стандартною рамкою браузера. */
+.fattening-form-grid input,
+.fattening-form-field input {
     padding: 0.65rem 0.9rem;
     border: 1px solid var(--gray-light);
     border-radius: 8px;
@@ -126,7 +128,8 @@
     color: var(--green-dark);
 }
 
-.fattening-form-grid input:focus {
+.fattening-form-grid input:focus,
+.fattening-form-field input:focus {
     border-color: var(--green-dark);
 }
 
@@ -291,7 +294,8 @@
 
 /* ЗНОСКА */
 .fattening-note {
-    margin: 24px 16px 32px;
+    /* Замінено margin: 24px 16px 32px на 0 16px: у flex-колонці .fattening-page вертикальні margin не згорталися і давали 72px відступу між блоками замість gap: 1rem (16px). */
+    margin: 0 16px;
     background: var(--cream);
     border-radius: 16px;
     padding: 18px;

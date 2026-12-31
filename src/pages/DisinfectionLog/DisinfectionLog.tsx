@@ -3,6 +3,12 @@ import { useNavigate, Link } from "react-router-dom";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "../../lib/supabase";
 import { todayKyiv } from "../../utils/kyivDate";
+// Додано: типи обробки (дезінфекція, дезінсекція, дератизація)
+import {
+  SANITARY_LABELS,
+  sanitaryLabel,
+  type SanitaryKind,
+} from "../../utils/sanitaryKind";
 import "./DisinfectionLog.css";
 
 interface Props {
@@ -15,9 +21,11 @@ interface DisinfectionRecord {
   disinfection_date: string;
   product: string;
   notes: string;
+  kind: SanitaryKind; // Додано: тип обробки
 }
 
 const emptyForm = {
+  kind: "disinfection" as SanitaryKind, // Додано
   cage_number: "",
   disinfection_date: "",
   product: "",
@@ -64,6 +72,7 @@ export default function DisinfectionLog({ session }: Props) {
     setError("");
     const { error } = await supabase.from("cage_disinfections").insert({
       user_id: session.user.id,
+      kind: form.kind, // Додано
       cage_number: form.cage_number,
       disinfection_date: form.disinfection_date || todayIso(),
       product: form.product || null,
@@ -86,6 +95,7 @@ export default function DisinfectionLog({ session }: Props) {
     const { error } = await supabase
       .from("cage_disinfections")
       .update({
+        kind: editingRecord.kind, // Додано
         cage_number: editingRecord.cage_number,
         disinfection_date: editingRecord.disinfection_date,
         product: editingRecord.product || null,
@@ -102,7 +112,7 @@ export default function DisinfectionLog({ session }: Props) {
   }
 
   async function handleDelete(id: string) {
-    if (!confirm("Видалити запис про дезінфекцію?")) return;
+    if (!confirm("Видалити запис про обробку?")) return;
     await supabase.from("cage_disinfections").delete().eq("id", id);
     fetchRecords();
   }
@@ -111,6 +121,7 @@ export default function DisinfectionLog({ session }: Props) {
     // Швидко фіксуємо повторну дезінфекцію тієї ж клітки сьогодні
     await supabase.from("cage_disinfections").insert({
       user_id: session.user.id,
+      kind: record.kind, // Додано: повтор того самого типу
       cage_number: record.cage_number,
       disinfection_date: todayIso(),
       product: record.product || null,
@@ -123,7 +134,8 @@ export default function DisinfectionLog({ session }: Props) {
     <div className="disinfection-log-page">
       <div className="disinfection-log-content">
         <div className="disinfection-log-header">
-          <h1>🧴 Дезінфекція</h1>
+          {/* Змінено: було "Дезінфекція", тепер журнал має три типи */}
+          <h1>🧴 Санітарні обробки</h1>
           <button
             className="disinfection-log-back-btn"
             onClick={() => navigate("/registry")}
@@ -138,7 +150,7 @@ export default function DisinfectionLog({ session }: Props) {
               {new Set(records.map((r) => r.cage_number)).size}
             </span>
             <span className="disinfection-log-stat-label">
-              Кліток обліковано
+              Кліток і місць
             </span>
           </div>
           <div className="disinfection-log-stat">
@@ -160,10 +172,27 @@ export default function DisinfectionLog({ session }: Props) {
         {showForm && (
           <div className="disinfection-log-form">
             <div className="disinfection-log-form-grid">
+              {/* Додано: тип обробки */}
+              <div className="disinfection-log-form-field disinfection-log-form-full">
+                <label htmlFor="disinfection-kind">Тип обробки</label>
+                <select
+                  id="disinfection-kind"
+                  value={form.kind}
+                  onChange={(e) =>
+                    setForm({ ...form, kind: e.target.value as SanitaryKind })
+                  }
+                >
+                  {Object.entries(SANITARY_LABELS).map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </div>
               <input
                 id="disinfection-cage-number"
                 name="cage_number"
-                placeholder="Номер клітки *"
+                placeholder="Клітка або місце *"
                 value={form.cage_number}
                 onChange={(e) =>
                   setForm({ ...form, cage_number: e.target.value })
@@ -172,12 +201,12 @@ export default function DisinfectionLog({ session }: Props) {
               <input
                 id="disinfection-product"
                 name="product"
-                placeholder="Засіб (напр. Віркон С)"
+                placeholder="Засіб"
                 value={form.product}
                 onChange={(e) => setForm({ ...form, product: e.target.value })}
               />
               <div className="disinfection-log-form-field">
-                <label htmlFor="disinfection-date">Дата дезінфекції</label>
+                <label htmlFor="disinfection-date">Дата обробки</label>
                 <input
                   id="disinfection-date"
                   name="disinfection_date"
@@ -212,12 +241,32 @@ export default function DisinfectionLog({ session }: Props) {
         {/* ── Форма редагування ── */}
         {editingRecord && (
           <div className="disinfection-log-form disinfection-log-edit-form">
-            <h3>✏️ Редагування — клітка {editingRecord.cage_number}</h3>
+            <h3>✏️ Редагування: {editingRecord.cage_number}</h3>
             <div className="disinfection-log-form-grid">
+              {/* Додано: тип обробки */}
+              <div className="disinfection-log-form-field disinfection-log-form-full">
+                <label htmlFor="disinfection-edit-kind">Тип обробки</label>
+                <select
+                  id="disinfection-edit-kind"
+                  value={editingRecord.kind}
+                  onChange={(e) =>
+                    setEditingRecord({
+                      ...editingRecord,
+                      kind: e.target.value as SanitaryKind,
+                    })
+                  }
+                >
+                  {Object.entries(SANITARY_LABELS).map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </div>
               <input
                 id="disinfection-edit-cage-number"
                 name="cage_number"
-                placeholder="Номер клітки *"
+                placeholder="Клітка або місце *"
                 value={editingRecord.cage_number}
                 onChange={(e) =>
                   setEditingRecord({
@@ -239,7 +288,7 @@ export default function DisinfectionLog({ session }: Props) {
                 }
               />
               <div className="disinfection-log-form-field">
-                <label htmlFor="disinfection-edit-date">Дата дезінфекції</label>
+                <label htmlFor="disinfection-edit-date">Дата обробки</label>
                 <input
                   id="disinfection-edit-date"
                   name="disinfection_date"
@@ -291,11 +340,11 @@ export default function DisinfectionLog({ session }: Props) {
           <div className="disinfection-log-empty-state">
             <div className="disinfection-log-empty-illustration">🧴</div>
             <h3 className="disinfection-log-empty-title">
-              Записів про дезінфекцію ще немає
+              Записів про обробки ще немає
             </h3>
             <p className="disinfection-log-empty-desc">
-              Додайте першу дезінфекцію клітки — просто журнал фактів, без
-              нагадувань. Фіксуй кожну обробку разом з засобом.
+              Додайте першу обробку: дезінфекцію, дезінсекцію чи дератизацію.
+              Це журнал фактів, без нагадувань.
             </p>
           </div>
         ) : (
@@ -304,7 +353,8 @@ export default function DisinfectionLog({ session }: Props) {
               <div key={r.id} className="disinfection-log-card">
                 <div className="disinfection-log-card-top">
                   <span className="disinfection-log-cage-num">
-                    Клітка {r.cage_number}
+                    {/* Змінено: тип обробки та місце (було "Клітка N") */}
+                    {sanitaryLabel(r.kind)}: {r.cage_number}
                   </span>
                   <div className="disinfection-log-card-btns">
                     <button

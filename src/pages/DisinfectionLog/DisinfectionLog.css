@@ -140,7 +140,8 @@
     margin-bottom: 1rem;
 }
 
-.disinfection-log-form-grid input {
+.disinfection-log-form-grid input,
+.disinfection-log-form-grid select {
     padding: 0.65rem 0.85rem;
     border: 1px solid var(--gray-light);
     border-radius: 8px;
@@ -149,7 +150,8 @@
     color: var(--green-dark);
 }
 
-.disinfection-log-form-grid input:focus {
+.disinfection-log-form-grid input:focus,
+.disinfection-log-form-grid select:focus {
     outline: none;
     border-color: var(--green-dark);
 }

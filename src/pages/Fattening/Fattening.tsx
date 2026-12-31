@@ -4,6 +4,12 @@ import type { Session } from "@supabase/supabase-js";
 import { QRCodeCanvas } from "qrcode.react";
 import { supabase } from "../../lib/supabase";
 import { todayKyiv, addDaysISO } from "../../utils/kyivDate";
+// Додано: попередження про каренцію у вікні забою
+import {
+  getWithdrawalWarnings,
+  type WithdrawalTreatment,
+  type WithdrawalDose,
+} from "../../utils/withdrawal";
 import "./Fattening.css";
 
 interface Props {
@@ -21,6 +27,18 @@ interface FatteningCage {
   birth_date: string;
   slaughter_date: string;
   notes: string;
+}
+
+// Додано: запис журналу падежу
+interface DeathRecord {
+  id: string;
+  cage_number: string;
+  males: number;
+  females: number;
+  unknown: number;
+  died_at: string;
+  weight_kg: number | null;
+  cause: string | null;
 }
 
 const emptyForm = {
@@ -64,6 +82,12 @@ export default function Fattening({ session }: Props) {
   const [slaughterDate, setSlaughterDate] = useState(todayIso());
   const [slaughterSaving, setSlaughterSaving] = useState(false);
   const [slaughterError, setSlaughterError] = useState("");
+  // Додано: лікування для перевірки каренції. null = ще завантажуються
+  const [withdrawalData, setWithdrawalData] = useState<{
+    treatments: WithdrawalTreatment[];
+    doses: WithdrawalDose[];
+  } | null>(null);
+  const [withdrawalFailed, setWithdrawalFailed] = useState(false);
   // Змінено: забій тепер можна відмітити по штуках. Раніше модалка забою
   // деактивувала всю клітку, і одиночний забій відмітити було неможливо.
   // Поля заповнюються поточним складом клітки (повний забій — як і раніше
@@ -76,6 +100,26 @@ export default function Fattening({ session }: Props) {
   // (завантаження, видалення, часткове збереження продажу чи переведення).
   // Раніше такі помилки ігнорувались, і користувач бачив хибний стан.
   const [pageError, setPageError] = useState("");
+
+  // Додано: жива маса забитих (разом), кг
+  const [slaughterWeight, setSlaughterWeight] = useState("");
+
+  // Додано: падіж
+  const [deathCage, setDeathCage] = useState<FatteningCage | null>(null);
+  const [deathForm, setDeathForm] = useState({
+    males: "",
+    females: "",
+    unknown: "",
+    date: "",
+    weight: "",
+    cause: "",
+  });
+  const [deathSaving, setDeathSaving] = useState(false);
+  const [deathError, setDeathError] = useState("");
+  const [deaths, setDeaths] = useState<DeathRecord[]>([]);
+  const [deathsError, setDeathsError] = useState("");
+  const [showDeaths, setShowDeaths] = useState(false);
+  const [showDeathNote, setShowDeathNote] = useState(false); // Додано
 
   // Модалка продажу
   const [sellCage, setSellCage] = useState<FatteningCage | null>(null);
@@ -95,6 +139,28 @@ export default function Fattening({ session }: Props) {
   const [breedGender, setBreedGender] = useState<"male" | "female">("female");
 
   const navigate = useNavigate();
+
+  // Додано: журнал падежу. Помилка тут не заважає роботі з клітками
+  async function fetchDeaths() {
+    try {
+      const { data, error } = await supabase
+        .from("fattening_deaths")
+        .select("*")
+        .eq("user_id", session.user.id)
+        .order("died_at", { ascending: false });
+      if (error) throw error;
+      setDeaths(data || []);
+      setDeathsError("");
+    } catch (err) {
+      console.error("Не вдалося завантажити журнал падежу:", err);
+      setDeathsError("Не вдалося завантажити журнал падежу");
+    }
+  }
+
+  useEffect(() => {
+    fetchDeaths();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session.user.id]);
 
   useEffect(() => {
     supabase
@@ -212,9 +278,70 @@ export default function Fattening({ session }: Props) {
     fetchCages();
   }
 
+  // Додано: дані беруться щоразу при відкритті вікна, щоб були свіжі
+  async function loadWithdrawalData() {
+    setWithdrawalData(null);
+    setWithdrawalFailed(false);
+    try {
+      const [treatments, doses] = await Promise.all([
+        supabase
+          .from("treatments")
+          .select(
+            "id, cage_number, drug_name, date, duration_days, next_date, repeat_enabled, withdrawal_days",
+          )
+          .eq("user_id", session.user.id),
+        supabase
+          .from("treatment_doses")
+          .select("treatment_id, given_date")
+          .eq("user_id", session.user.id),
+      ]);
+      if (treatments.error || doses.error) {
+        throw treatments.error || doses.error;
+      }
+      setWithdrawalData({
+        treatments: treatments.data || [],
+        doses: doses.data || [],
+      });
+    } catch (err) {
+      console.error("Не вдалося перевірити каренцію:", err);
+      setWithdrawalFailed(true);
+    }
+  }
+
+  // Додано: текст про каренцію для клітки на вибрану дату забою
+  function renderWithdrawalWarning(cageNumber: string) {
+    if (withdrawalFailed) {
+      return (
+        <p className="fattening-error" role="alert">
+          Не вдалося перевірити каренцію. Перегляньте журнал лікувань.
+        </p>
+      );
+    }
+    if (!withdrawalData) {
+      return <p>Перевіряю каренцію...</p>;
+    }
+    const warnings = getWithdrawalWarnings(
+      withdrawalData.treatments,
+      withdrawalData.doses,
+      cageNumber,
+      slaughterDate || todayIso(),
+    );
+    if (warnings.length === 0) return null;
+    return (
+      <div className="fattening-error" role="alert">
+        <strong>Увага, каренція:</strong>
+        {warnings.map((w, i) => (
+          <div key={i}>{w}</div>
+        ))}
+      </div>
+    );
+  }
+
   function openSlaughterModal(cage: FatteningCage) {
     setSlaughterCage(cage);
+    loadWithdrawalData(); // Додано
     setSlaughterDate(todayIso());
+    setSlaughterWeight(""); // Додано
     setSlaughterError("");
     // Змінено: початкові значення — увесь склад клітки (поведінка "забити
     // всю клітку" збережена за замовчуванням)
@@ -331,6 +458,16 @@ export default function Fattening({ session }: Props) {
       return;
     }
 
+    // Додано: жива маса необов'язкова
+    const liveWeight = slaughterWeight === "" ? null : Number(slaughterWeight);
+    if (liveWeight !== null && !(liveWeight > 0)) {
+      setSlaughterError("Жива маса має бути більшою за 0");
+      return;
+    }
+    // Колонку передаємо лише коли масу вказано
+    const weightPatch =
+      liveWeight === null ? {} : { live_weight_kg: liveWeight };
+
     setSlaughterSaving(true);
     setSlaughterError("");
 
@@ -343,7 +480,11 @@ export default function Fattening({ session }: Props) {
       // Забито всіх, хто лишився: поведінка як і раніше (одним оновленням)
       const { error } = await supabase
         .from("fattening")
-        .update({ is_active: false, slaughtered_at: slaughterDate })
+        .update({
+          is_active: false,
+          slaughtered_at: slaughterDate,
+          ...weightPatch,
+        })
         .eq("id", slaughterCage.id);
       if (error) {
         // Змінено: раніше модалка закривалась навіть при помилці збереження
@@ -368,6 +509,7 @@ export default function Fattening({ session }: Props) {
         notes: slaughterCage.notes || null,
         is_active: false,
         slaughtered_at: slaughterDate,
+        ...weightPatch,
       });
       if (splitError) {
         console.error("Не вдалося записати забій:", splitError);
@@ -394,6 +536,109 @@ export default function Fattening({ session }: Props) {
     setSlaughterCage(null);
     setSlaughterSaving(false);
     fetchCages();
+  }
+
+  // Додано: падіж
+  function openDeathModal(cage: FatteningCage) {
+    setDeathCage(cage);
+    setDeathForm({
+      males: "",
+      females: "",
+      unknown: "",
+      date: todayIso(),
+      weight: "",
+      cause: "",
+    });
+    setDeathError("");
+    setPageError("");
+  }
+
+  async function handleDeath() {
+    if (!deathCage) return;
+    const m = Number(deathForm.males) || 0;
+    const f = Number(deathForm.females) || 0;
+    const u = Number(deathForm.unknown) || 0;
+    const weight = deathForm.weight === "" ? null : Number(deathForm.weight);
+
+    if ([m, f, u].some((n) => n < 0 || !Number.isInteger(n))) {
+      setDeathError("Кількість має бути цілим числом, не менше 0");
+      return;
+    }
+    if (m + f + u === 0) {
+      setDeathError("Вкажіть кількість загиблих");
+      return;
+    }
+    if (m > deathCage.males || f > deathCage.females || u > deathCage.unknown) {
+      setDeathError("Більше, ніж є в клітці");
+      return;
+    }
+    if (weight !== null && !(weight > 0)) {
+      setDeathError("Маса має бути більшою за 0");
+      return;
+    }
+
+    setDeathSaving(true);
+    setDeathError("");
+
+    // 1. Спочатку запис у журнал: якщо не вдалося, нічого не змінено
+    const { error } = await supabase.from("fattening_deaths").insert({
+      user_id: session.user.id,
+      cage_number: deathCage.cage_number,
+      males: m,
+      females: f,
+      unknown: u,
+      died_at: deathForm.date || todayIso(),
+      weight_kg: weight,
+      cause: deathForm.cause.trim() || null,
+    });
+    if (error) {
+      console.error("Не вдалося записати падіж:", error);
+      setDeathError("Помилка збереження. Спробуйте ще раз");
+      setDeathSaving(false);
+      return;
+    }
+
+    // 2. Зменшуємо залишок. Якщо не лишилось нікого, клітка деактивується
+    const males = deathCage.males - m;
+    const females = deathCage.females - f;
+    const unknown = deathCage.unknown - u;
+    const { error: cageError } = await supabase
+      .from("fattening")
+      .update(
+        males + females + unknown === 0
+          ? { is_active: false }
+          : { males, females, unknown },
+      )
+      .eq("id", deathCage.id);
+    if (cageError) {
+      console.error("Не вдалося оновити залишок у клітці:", cageError);
+      setPageError(
+        "Падіж записано, але залишок у клітці не оновлено. Відредагуйте клітку вручну",
+      );
+    }
+
+    setDeathCage(null);
+    setDeathSaving(false);
+    fetchCages();
+    fetchDeaths();
+  }
+
+  async function handleDeleteDeath(id: string) {
+    if (
+      !confirm("Видалити запис про падіж? Кількість у клітці не відновиться.")
+    ) {
+      return;
+    }
+    const { error } = await supabase
+      .from("fattening_deaths")
+      .delete()
+      .eq("id", id);
+    if (error) {
+      console.error("Не вдалося видалити запис падежу:", error);
+      setDeathsError("Не вдалося видалити запис");
+      return;
+    }
+    fetchDeaths();
   }
 
   function openBreedModal(cage: FatteningCage) {
@@ -503,6 +748,159 @@ export default function Fattening({ session }: Props) {
 
       {pageError && <p className="fattening-error">{pageError}</p>}
 
+      {/* Додано: журнал падежу */}
+      {deathsError && <p className="fattening-error">{deathsError}</p>}
+      {deaths.length > 0 && (
+        <div style={{ marginBottom: 16 }}>
+          <button
+            type="button"
+            className="fattening-cancel-btn"
+            onClick={() => setShowDeaths(!showDeaths)}
+          >
+            Падіж: записів {deaths.length} {showDeaths ? "▲" : "▼"}
+          </button>
+          {showDeaths &&
+            deaths.map((d) => (
+              <p key={d.id} style={{ margin: "8px 0" }}>
+                {new Date(d.died_at).toLocaleDateString("uk-UA")} · клітка{" "}
+                {d.cage_number} · {d.males + d.females + d.unknown} гол.
+                {d.weight_kg ? ` · ${d.weight_kg} кг` : ""}
+                {d.cause ? ` · ${d.cause}` : ""}{" "}
+                <button
+                  type="button"
+                  className="fattening-delete-btn"
+                  onClick={() => handleDeleteDeath(d.id)}
+                >
+                  Видалити
+                </button>
+              </p>
+            ))}
+        </div>
+      )}
+
+      {/* Додано: МОДАЛКА ПАДЕЖУ */}
+      {deathCage && (
+        <div
+          className="help-overlay"
+          onClick={() => setDeathCage(null)}
+          role="presentation"
+        >
+          <div
+            className="help-modal"
+            style={{ maxWidth: 380 }}
+            onClick={(e) => e.stopPropagation()}
+            role="presentation"
+          >
+            {/* Змінено: прибрано зайвий padding із глобального .help-modal-header (RabbitRegistry.css), щоб заголовок і хрестик не мали подвійних відступів усередині .help-modal. */}
+            <div className="help-modal-header" style={{ padding: "0 0 0.75rem" }}>
+              <h2>Падіж</h2>
+              <button className="help-close" onClick={() => setDeathCage(null)}>
+                ✕
+              </button>
+            </div>
+            <p style={{ margin: "12px 0" }}>
+              Клітка <strong>№ {deathCage.cage_number}</strong> · ♂{" "}
+              {deathCage.males} · ♀ {deathCage.females}
+              {deathCage.unknown > 0 ? ` · ? ${deathCage.unknown}` : ""}
+            </p>
+            <div
+              className="fattening-form-grid"
+              style={{ gridTemplateColumns: "1fr 1fr", marginBottom: 16 }}
+            >
+              {(
+                [
+                  ["males", "Самців", deathCage.males],
+                  ["females", "Самиць", deathCage.females],
+                  ["unknown", "Стать невід.", deathCage.unknown],
+                ] as const
+              )
+                .filter(([, , max]) => max > 0)
+                .map(([key, label, max]) => (
+                  <div className="fattening-form-field" key={key}>
+                    <label htmlFor={`fattening-death-${key}`}>{label}</label>
+                    <input
+                      id={`fattening-death-${key}`}
+                      type="number"
+                      min={0}
+                      max={max}
+                      value={deathForm[key]}
+                      onChange={(e) =>
+                        setDeathForm({ ...deathForm, [key]: e.target.value })
+                      }
+                    />
+                  </div>
+                ))}
+              <div className="fattening-form-field">
+                <label htmlFor="fattening-death-date">Дата</label>
+                <input
+                  id="fattening-death-date"
+                  type="date"
+                  value={deathForm.date}
+                  onChange={(e) =>
+                    setDeathForm({ ...deathForm, date: e.target.value })
+                  }
+                />
+              </div>
+              {/* Змінено: додано fattening-form-full для непарної кількості статей, щоб «Маса разом, кг» не лишалася сама в лівій колонці. */}
+              <div
+                className={
+                  [deathCage.males, deathCage.females, deathCage.unknown].filter(
+                    (max) => max > 0,
+                  ).length %
+                    2 ===
+                  1
+                    ? "fattening-form-field fattening-form-full"
+                    : "fattening-form-field"
+                }
+              >
+                <label htmlFor="fattening-death-weight">Маса разом, кг</label>
+                <input
+                  id="fattening-death-weight"
+                  type="number"
+                  min="0"
+                  step="0.001"
+                  value={deathForm.weight}
+                  onChange={(e) =>
+                    setDeathForm({ ...deathForm, weight: e.target.value })
+                  }
+                />
+              </div>
+              {/* Змінено: поле «Причина» перенесено всередину сітки з fattening-form-full для рівного оформлення. */}
+              <div className="fattening-form-field fattening-form-full">
+                <label htmlFor="fattening-death-cause">Причина</label>
+                <input
+                  id="fattening-death-cause"
+                  type="text"
+                  value={deathForm.cause}
+                  onChange={(e) =>
+                    setDeathForm({ ...deathForm, cause: e.target.value })
+                  }
+                />
+              </div>
+            </div>
+            {deathError && <p className="fattening-error">{deathError}</p>}
+            {/* Змінено: кнопки розтягнуто рівномірно на ширину модалки (flex: 1). */}
+            <div className="fattening-edit-actions">
+              <button
+                className="fattening-cancel-btn"
+                style={{ flex: 1 }}
+                onClick={() => setDeathCage(null)}
+              >
+                Скасувати
+              </button>
+              <button
+                className="fattening-save-btn"
+                style={{ flex: 1 }}
+                onClick={handleDeath}
+                disabled={deathSaving}
+              >
+                {deathSaving ? "Збереження..." : "Зберегти"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* МОДАЛКА ЗАБОЮ */}
       {slaughterCage && (
         // Клік по фону закриває модалку — role="presentation" знімає
@@ -600,6 +998,22 @@ export default function Fattening({ session }: Props) {
                 onChange={(e) => setSlaughterDate(e.target.value)}
               />
             </div>
+            {/* Додано: жива маса забитих */}
+            <div className="fattening-form-field" style={{ marginBottom: 16 }}>
+              <label htmlFor="fattening-slaughter-weight">
+                Жива маса забитих разом, кг (необов&apos;язково)
+              </label>
+              <input
+                id="fattening-slaughter-weight"
+                type="number"
+                min="0"
+                step="0.001"
+                value={slaughterWeight}
+                onChange={(e) => setSlaughterWeight(e.target.value)}
+              />
+            </div>
+            {/* Додано: попередження про каренцію. Забій не блокується */}
+            {renderWithdrawalWarning(slaughterCage.cage_number)}
             {slaughterError && (
               <p className="fattening-error">{slaughterError}</p>
             )}
@@ -1214,6 +1628,13 @@ export default function Fattening({ session }: Props) {
                     >
                       Забій
                     </button>
+                    {/* Додано: падіж */}
+                    <button
+                      className="fattening-sell-btn"
+                      onClick={() => openDeathModal(cage)}
+                    >
+                      Падіж
+                    </button>
                     <button
                       className="fattening-delete-btn"
                       onClick={() => handleDelete(cage.id)}
@@ -1278,6 +1699,46 @@ export default function Fattening({ session }: Props) {
           })}
         </div>
       )}
+
+      {/* Додано: пояснення про падіж */}
+      <div className="fattening-note">
+        <button
+          className="fattening-note-toggle"
+          onClick={() => setShowDeathNote(!showDeathNote)}
+        >
+          <span>📋 Як записувати падіж</span>
+          <span>{showDeathNote ? "▲" : "▼"}</span>
+        </button>
+
+        {showDeathNote && (
+          <>
+            <p>
+              <strong>Падіж</strong> — це тварини, які загинули самі (хвороба,
+              травма, спека, невідома причина). Забій і продаж сюди не
+              записуються: для них є окремі кнопки.
+            </p>
+            <p>
+              <strong>Як записати:</strong> натисніть «Падіж» на картці клітки,
+              вкажіть кількість і дату. Маса та причина необов&apos;язкові. Маса
+              вказується загальна для всіх загиблих, у кілограмах.
+            </p>
+            <p>
+              <strong>Що станеться:</strong> кількість у клітці зменшиться, а
+              запис з&apos;явиться в журналі «Падіж» на цій сторінці. Якщо в
+              клітці не лишиться жодної тварини, картка зникне зі списку.
+            </p>
+            <p>
+              <strong>Якщо помилилися:</strong> видаліть запис у журналі й
+              виправте кількість через «Редагувати». Сама вона не відновиться.
+              Якщо картка вже зникла, клітку доведеться додати знову.
+            </p>
+            <p>
+              Якщо за короткий час гине кілька тварин або причина невідома,
+              зверніться до ветеринара.
+            </p>
+          </>
+        )}
+      </div>
 
       {/* ── Зноска ── */}
       <div className="fattening-note">

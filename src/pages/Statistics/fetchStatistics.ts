@@ -1,7 +1,8 @@
 import { supabase } from "../../lib/supabase";
 import { PAGE_END } from "./constants";
 
-// Сім незалежних запитів, які йдуть паралельно (Promise.all), кожен з
+// Замінено «Сім» на «Вісім»: додано журнал падежу відгодівлі.
+// Вісім незалежних запитів, які йдуть паралельно (Promise.all), кожен з
 // явним .range(0, PAGE_END): за замовчуванням PostgREST повертає не більше
 // 1000 рядків, тож на великому господарстві старіші записи тихо випадали б.
 export function fetchIndependentStats(userId: string) {
@@ -73,6 +74,14 @@ export function fetchIndependentStats(userId: string) {
     supabase
       .from("rabbits")
       .select("id, name, breed, cage_number, is_active")
+      .eq("user_id", userId)
+      .range(0, PAGE_END),
+
+    // Додано: падіж у відгодівлі (без нього «Загинуло всього» було занижене,
+    // а «Баланс поголів'я» завищений)
+    supabase
+      .from("fattening_deaths")
+      .select("males, females, unknown")
       .eq("user_id", userId)
       .range(0, PAGE_END),
   ]);

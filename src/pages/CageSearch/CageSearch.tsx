@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "../../lib/supabase";
+// Додано: назва типу санітарної обробки
+import { sanitaryLabel } from "../../utils/sanitaryKind";
 import "./CageSearch.css";
 
 interface Props {
@@ -170,11 +172,11 @@ export default function CageSearch({ session }: Props) {
       .forEach((d) => {
         list.push({
           date: d.disinfection_date,
-          type: "Дезінфекція",
+          type: sanitaryLabel(d.kind), // Змінено: було лише "Дезінфекція"
           icon: "🧴",
           description: d.product
             ? `Засіб: ${d.product}`
-            : "Проведена дезінфекція",
+            : "Проведена обробка",
         });
       });
 

@@ -68,6 +68,7 @@ export function useStatisticsData(userId: string, locationKey: string) {
         quarantineDiedRes,
         matingsRes,
         rabbitsRes,
+        fatteningDeathsRes, // Додано
       ] = await fetchIndependentStats(userId);
 
       if (cancelled) return;
@@ -80,6 +81,7 @@ export function useStatisticsData(userId: string, locationKey: string) {
         quarantineDiedRes,
         matingsRes,
         rabbitsRes,
+        fatteningDeathsRes, // Додано
       ].find((r) => r.error);
       if (failedQuery?.error) {
         logError("Statistics.loadStats", failedQuery.error);
@@ -107,7 +109,16 @@ export function useStatisticsData(userId: string, locationKey: string) {
         registryExits,
       );
 
-      setQuarantineDeaths(registryDied + (quarantineDied || []).length);
+      // Додано: голови з журналу падежу відгодівлі
+      const fatteningDied = (fatteningDeathsRes.data || []).reduce(
+        (sum, d) => sum + (d.males || 0) + (d.females || 0) + (d.unknown || 0),
+        0,
+      );
+
+      // Замінено: раніше лише реєстр і карантин, тепер і відгодівля
+      setQuarantineDeaths(
+        registryDied + (quarantineDied || []).length + fatteningDied,
+      );
 
       if (!matingsData || matingsData.length === 0) {
         setMonthlyStats(sortedMonthly(monthlyMap));

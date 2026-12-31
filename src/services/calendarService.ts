@@ -1,4 +1,6 @@
 import { supabase } from "../lib/supabase";
+// Додано: назва типу санітарної обробки
+import { sanitaryLabel } from "../utils/sanitaryKind";
 
 export type CalendarEventType =
     | "mating"
@@ -309,7 +311,7 @@ export async function loadCalendarEvents(
             .eq("user_id", userId),
         supabase
             .from("cage_disinfections")
-            .select("id, disinfection_date, next_date, cage_number, product")
+            .select("id, disinfection_date, next_date, cage_number, product, kind")
             .eq("user_id", userId),
         supabase
             .from("fattening")
@@ -591,7 +593,14 @@ export async function loadCalendarEvents(
         [
             makeEvent(d.id, d.disinfection_date, "disinfection", subject),
             makeEvent(`${d.id}-next`, d.next_date, "disinfectionNext", subject),
-        ].forEach((e) => e && inRange(e.date) && events.push(e));
+        ].forEach((e) => {
+            if (!e || !inRange(e.date)) return;
+            // Додано: для дезінсекції та дератизації своя назва події
+            if (d.kind && d.kind !== "disinfection") {
+                e.title = sanitaryLabel(d.kind);
+            }
+            events.push(e);
+        });
     });
 
     (fatteningRes.data || []).forEach((f) => {

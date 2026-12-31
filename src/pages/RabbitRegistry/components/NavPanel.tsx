@@ -16,6 +16,8 @@ const navSections: NavSection[] = [
     title: "🐰 Утримання",
     items: [
       { label: "🧬 Родовід", path: "/pedigree" },
+      // Додано: бонітування кролів
+      { label: "🏅 Бонітування", path: "/my-grading" },
       { label: "💞 Парування", path: "/matings" },
       { label: "🗓 План підбору", path: "/breeding-plan" },
       { label: "🏠 Вольєр", path: "/paddocks" },
@@ -48,6 +50,8 @@ const navSections: NavSection[] = [
       { label: "💰 Фінанси", path: "/finances" },
       { label: "🏷️ Собівартість", path: "/cost-analysis" },
       { label: "📉 Статистика", path: "/statistics" },
+      // Додано: зведення показників для форми 24-сг
+      { label: "📋 Зведення 24-сг", path: "/report-24sg" },
       { label: "🔍 Історія клітки", path: "/cage-search" },
     ],
   },

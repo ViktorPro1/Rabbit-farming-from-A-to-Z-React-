@@ -8,7 +8,7 @@
 **Content language**: Ukrainian (Українська)
 **Interface language**: Ukrainian
 **Audience**: Ukrainian-speaking rabbit keepers — beginners to professionals
-**Last updated**: 2026-12-30
+**Last updated**: 2026-12-31
 **Total pages**: 214
 
 ---
@@ -1103,6 +1103,6 @@ Reproduction without attribution is prohibited.
 
 ---
 
-*Generated: 2026-12-30*
+*Generated: 2026-12-31*
 *Format: llms-full.txt — complete extended LLM profile*
 *Covers: 214 pages, all routes, all keywords, all groups*

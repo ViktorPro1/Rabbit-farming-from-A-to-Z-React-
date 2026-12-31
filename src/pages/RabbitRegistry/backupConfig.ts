@@ -72,10 +72,14 @@ export const BACKUP_TABLES: BackupTable[] = [
   { name: "vaccinations" },
   { name: "treatments" },
   { name: "cage_disinfections" },
+  // Додано: журнал падежу у відгодівлі
+  { name: "fattening_deaths" },
   // ДОДАНО: журнал переміщень між клітками
   { name: "cage_moves", refs: { rabbit_id: "rabbits" } },
   { name: "grain_recipes" },
   { name: "other_income" },
+  // Додано: оцінки бонітування
+  { name: "rabbit_gradings", refs: { rabbit_id: "rabbits" } },
 ];
 
 // Навмисно НЕ входять у копію (службові або чужі дані):
