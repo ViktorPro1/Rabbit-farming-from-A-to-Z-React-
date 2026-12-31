@@ -17,6 +17,7 @@ interface Props {
 }
 
 interface FatteningCage {
+  created_at: string;
   id: string;
   cage_number: string;
   males: number;
@@ -497,6 +498,7 @@ export default function Fattening({ session }: Props) {
       // 1. Окремий неактивний рядок для забитих — його побачить Statistics.
       // Робимо першим: якщо не вдалося, нічого не змінено і повтор безпечний.
       const { error: splitError } = await supabase.from("fattening").insert({
+        created_at: slaughterCage.created_at,
         user_id: session.user.id,
         cage_number: slaughterCage.cage_number,
         males: m,
@@ -792,7 +794,10 @@ export default function Fattening({ session }: Props) {
             role="presentation"
           >
             {/* Змінено: прибрано зайвий padding із глобального .help-modal-header (RabbitRegistry.css), щоб заголовок і хрестик не мали подвійних відступів усередині .help-modal. */}
-            <div className="help-modal-header" style={{ padding: "0 0 0.75rem" }}>
+            <div
+              className="help-modal-header"
+              style={{ padding: "0 0 0.75rem" }}
+            >
               <h2>Падіж</h2>
               <button className="help-close" onClick={() => setDeathCage(null)}>
                 ✕
@@ -844,9 +849,11 @@ export default function Fattening({ session }: Props) {
               {/* Змінено: додано fattening-form-full для непарної кількості статей, щоб «Маса разом, кг» не лишалася сама в лівій колонці. */}
               <div
                 className={
-                  [deathCage.males, deathCage.females, deathCage.unknown].filter(
-                    (max) => max > 0,
-                  ).length %
+                  [
+                    deathCage.males,
+                    deathCage.females,
+                    deathCage.unknown,
+                  ].filter((max) => max > 0).length %
                     2 ===
                   1
                     ? "fattening-form-field fattening-form-full"
