@@ -21,7 +21,7 @@ export const scoreLabel = (score: number) => RESULT_LABELS[BY_SCORE[score]];
 export const BREED_GROUPS: Record<BreedGroup, string> = {
   white: "Білий велетень",
   chinchilla: "Шиншила, чорно-бурий, сірий велетень, сріблястий",
-  vienna: "Віденський голубий, радянський мардер",
+  vienna: "Віденський голубий, мардер",
   newzealand: "Новозеландська біла, каліфорнійська",
   down: "Біла пухова",
 };
