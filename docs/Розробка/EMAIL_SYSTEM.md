@@ -26,6 +26,8 @@ api/
 │   ├── push.ts                  # supabase-клієнт (service_role) + sendToUser()
 │   ├── dates.ts                 # addDays(), tomorrowDate()
 │   └── reminders.ts             # усі щоденні перевірки (push + email), ALL_CHECKS
+├── notify-trial-started.ts             # викликається з Admin.tsx при переході на пробний період
+├── notify-payment-receipt.ts           # квитанція про оплату з Admin.tsx
 ├── send-email.ts                       # низькорівневий ендпоінт: {to, subject, html}
 ├── send-notification.ts                # push-сповіщення (аналогічний принцип)
 ├── daily-reminders.ts                  # запускає всі перевірки з ALL_CHECKS
@@ -62,6 +64,7 @@ scripts/
 | 12  | `checkTrialEndedToday`      | `access_until` сьогодні, `plan_type = 'trial'`             | `lyst-probnyi_period_zaversheno_pidpyska.html`  |
 | 13  | `checkTrialFeedbackRequest` | `access_until` було 2 дні тому, `plan_type` досі `'trial'` | `lyst-vidguk_pislya_probnogo.html`              |
 | 14  | `checkInactiveReactivation` | 14 днів без входу (`auth.users.last_sign_in_at`)           | `lyst-reaktyvatsiya_neaktyvnykh.html`           |
+| 15  | `checkHerdLimit`            | поголів'я платного користувача підходить до 100 голів або перевищує його | `lyst-limit-nablyzhennya.html`, `lyst-limit-perevyshcheno.html` |
 
 Усі перевірки на основі дати порівнюють діапазон доби (`gte`/`lt`), а не рівність рядка, бо `access_until` — `timestamptz`.
 
@@ -74,8 +77,10 @@ scripts/
 | Вітання після реєстрації | `INSERT` у `profiles`                                                  | Supabase Database Webhook → `welcome-email.ts`                   |
 | Підписку активовано      | Адмін ставить тип "Платний"                                            | Прямий виклик з `Admin.tsx` → `notify-subscription-activated.ts` |
 | Підписку скасовано       | Адмін повертає тип на "Пробний" (з попереднього "Платний"/"Засновник") | Прямий виклик з `Admin.tsx` → `notify-subscription-cancelled.ts` |
+| Пробний період розпочато | Адмін переводить користувача на пробний період                         | `Admin.tsx` → `notify-trial-started.ts`                          |
+| Квитанція про оплату     | Дія адміна, сума залежить від тарифу                                   | `Admin.tsx` → `notify-payment-receipt.ts`                        |
 
-Обидва ендпоінти для дій адміна перевіряють, що запит справді від адміна — через `supabase.auth.getUser(token)` + перевірку таблиці `admins`, а не просто секретний заголовок.
+Ендпоінти для дій адміна перевіряють, що запит справді від адміна — через `supabase.auth.getUser(token)` + перевірку таблиці `admins`, а не просто секретний заголовок.
 
 ---
 
@@ -95,11 +100,10 @@ SEND_EMAIL_SECRET=... node scripts/announce-feature.mjs "опис нової ф�
 
 Потребує підключення реальної платіжної системи (LiqPay/Stripe/інше) — наразі її немає:
 
-- Квитанція про оплату (`lyst-kvytantsiya_pro_oplatu.html`)
 - Невдала оплата (`lyst-nevdala_oplata.html`)
 - Нагадування про автопродовження (`lyst-nagaduvannya_pro_avtoprodovzhennya.html`)
 
-Скидання пароля не потребує окремого коду — налаштовується через Supabase Dashboard → Settings → Auth → SMTP Settings + Email Templates, використовуючи ті самі `GMAIL_USER`/`GMAIL_APP_PASSWORD`.
+Відновлення пароля: запит із форми входу (`supabase.auth.resetPasswordForEmail`), новий пароль задається на сторінці `/reset-password`. Лист надсилає Supabase Auth через SMTP, налаштований у Supabase Dashboard.
 
 ---
 
@@ -112,3 +116,5 @@ SEND_EMAIL_SECRET=... node scripts/announce-feature.mjs "опис нової ф�
 5. Повернути тестові дані назад до оригінальних значень
 
 <!-- Зміни 2026-12-29: згадки про хостинг Vercel і стару адресу замінено на Cloudflare Pages. Деталі: docs/Деплой/CLOUDFLARE_MIGRATION.md -->
+
+<!-- Зміни 2026-12-31: документацію звірено з кодом (цифри, переліки файлів і маршрутів) або додано правило про слово «радянський». -->

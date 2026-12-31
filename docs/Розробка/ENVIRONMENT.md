@@ -63,6 +63,8 @@ VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
 | `GMAIL_APP_PASSWORD`        | `api/_lib/email.ts`                                     | App Password Gmail-акаунта (не звичайний пароль)                                                      |
 | `SUBSCRIPTION_PRICE`        | `api/notify-payment-receipt.ts`                         | Сума в квитанції для базового тарифу                                                                  |
 | `SUBSCRIPTION_PRICE_LARGE`  | `api/notify-payment-receipt.ts`                         | Сума в квитанції для тарифу `large`. Якщо не задано, у листі буде текст «уточнюйте у адміністратора»  |
+| `CF_API_TOKEN` | `functions/api/deploy-stats.ts` | Токен Cloudflare (Pages: Read) для вкладки «Деплої» в адмінці |
+| `CF_ACCOUNT_ID` | `functions/api/deploy-stats.ts` | ID акаунта Cloudflare |
 
 Докладніше про листи — у [EMAIL_SYSTEM.md](./EMAIL_SYSTEM.md), про push — у [PUSH_NOTIFICATIONS.md](../Можливості/PUSH_NOTIFICATIONS.md).
 
@@ -109,3 +111,5 @@ VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
 - Якщо додаєш бекенд-секрети, зберігай їх у серверних змінних оточення.
 
 <!-- Зміни 2026-12-29: згадки про хостинг Vercel і стару адресу замінено на Cloudflare Pages. Деталі: docs/Деплой/CLOUDFLARE_MIGRATION.md -->
+
+<!-- Зміни 2026-12-31: документацію звірено з кодом (цифри, переліки файлів і маршрутів) або додано правило про слово «радянський». -->

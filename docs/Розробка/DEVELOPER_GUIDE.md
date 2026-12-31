@@ -65,26 +65,28 @@ VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
 - `npm run lint:fix` — запускає ESLint з автоматичним виправленням.
 - `npm test` — виконує всі існуючі тести через Vitest.
 - `npm run test:coverage` — виконує тести зі звітом покриття (`coverage/`).
-- `npm run build` — генерує sitemap, компілює TypeScript, виконує Vite build та пререндеринг.
+- `npm run build` — генерує sitemap і `llms.txt`, перевіряє типи, виконує Vite build з пререндерингом; після збірки (`postbuild`) оновлює `llms-full.txt` і AI-каталог.
 
 ## 4. CI-процес
 
 ### 4.1 Що перевіряє CI
 
-CI складається з чотирьох окремих jobs, що запускаються при push у `main`/`feature/**` та при PR у `main`:
+CI складається з п’яти окремих jobs, що запускаються при push у `main`/`feature/**` та при PR у `main`:
 
 1. **Lint** — `npm run lint`
 2. **Typecheck** — `npx tsc -b --noEmit` (окремий job, не чекає build)
 3. **Tests** — `npm run test -- --coverage`, звіт покриття вивантажується як артефакт `coverage-report` (14 днів)
 4. **Build** — запускається лише якщо lint, typecheck і test пройшли успішно (`needs`); вантажить `dist/` як артефакт (7 днів)
 
+5. **E2E** — Playwright, лише для pull request
+
 Паралельні запуски одного workflow (напр. кілька push у PR) скасовують попередній через `concurrency`.
 
 ### 4.2 Реальний конфіг
 
-Актуальний файл — `.github/workflows/ci.yml`. Основна структура: чотири jobs (`lint`, `typecheck`, `test`, `build`), кожен зі своїм checkout/setup-node/npm ci.
+Актуальний файл — `.github/workflows/ci.yml`. Основна структура: п’ять jobs (`lint`, `typecheck`, `test`, `build`, `e2e`), кожен зі своїм checkout/setup-node/npm ci.
 
-> Секрети `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` потрібні лише для job `build` (пререндер звертається до Supabase).
+> Секрети `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` потрібні для збірки (jobs `build` та E2E); job `test` використовує тестові заглушки.
 
 ## 5. Релізний процес
 
@@ -133,7 +135,7 @@ CI складається з чотирьох окремих jobs, що запу
 
 - Файли компонентів: `PascalCase`, наприклад `Header.tsx`.
 - Хуки: `camelCase`, наприклад `usePublicPresence.ts`.
-- CSS: `kebab-case`, наприклад `AssistantPromo.css`.
+- CSS: така сама назва, як у компонента (`Name/Name.tsx` + `Name/Name.css`), в окремій папці.
 
 ### 6.2 Розмір та складність
 
@@ -168,10 +170,10 @@ CI складається з чотирьох окремих jobs, що запу
 - Стежте за розмірами файлів у `dist/` після великих змін.
 - Додайте коментарі до нетривіальних рішень при необхідності.
 - Скористайтеся наявними документами:
-  - `docs/STYLE_GUIDE.md`
-  - `docs/ENVIRONMENT.md`
-  - `docs/DEPLOYMENT.md`
-  - `docs/STRUCTURE.md`
+  - `docs/Розробка/STYLE_GUIDE.md`
+  - `docs/Розробка/ENVIRONMENT.md`
+  - `docs/Деплой/DEPLOYMENT.md`
+  - `docs/Архітектура/STRUCTURE.md`
 
 ## 8. Додаткова інформація
 
@@ -191,3 +193,5 @@ CI складається з чотирьох окремих jobs, що запу
 - Документація повинна зростати разом з кодом.
 
 <!-- Зміни 2026-12-29: згадки про хостинг Vercel і стару адресу замінено на Cloudflare Pages. Деталі: docs/Деплой/CLOUDFLARE_MIGRATION.md -->
+
+<!-- Зміни 2026-12-31: документацію звірено з кодом (цифри, переліки файлів і маршрутів) або додано правило про слово «радянський». -->

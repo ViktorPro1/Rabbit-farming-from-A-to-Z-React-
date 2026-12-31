@@ -22,7 +22,7 @@
 
 **Довідник**
 
-- 200 тем і 12 статей у 24 тематичних розділах
+- 205 тем і 12 статей у 24 тематичних розділах
 - Симптоматичний пошук і довідник хвороб
 - Практичні рекомендації та калькулятори
 - Блоки «Просування господарства та репутація» (7 сторінок) і «Крафтове виробництво» (4 сторінки)
@@ -30,6 +30,7 @@
 **Облік господарства**
 
 - Реєстр кролів, злучки, окроли, статистика
+- Каренція після лікування, санітарні обробки, падіж відгодівлі, бонітування, зведення 24-сг, історія переміщень між клітками
 - Автогенерація номерів кролів (модуль «Нумерація»), «План підбору самок»
 - Облік залишків кормів і партій
 - [Фінансовий облік](docs/Можливості/FINANCES.md): доходи, витрати, прибуток по місяцях
@@ -84,9 +85,9 @@
 | Lighthouse (Perf / A11y / BP / SEO) | 100 / 96 / 92 / 100 |
 | GTmetrix                            |       Grade A (87%) |
 | Security headers                    |            Rating A |
-| Unit-тести                          |    1105 у 68 файлах |
-| Покриття (statements / branches)    |     64.71% / 54.60% |
-| E2E-сценарії (Playwright)           |                  16 |
+| Unit-тести                          |    1132 у 73 файлах |
+| Покриття (statements / branches)    |     64.24% / 53.13% |
+| E2E-сценарії (Playwright)           |                  18 |
 
 Кожна зміна проходить ESLint, TypeScript, unit-тести з покриттям і production-збірку в GitHub Actions; E2E (Playwright) запускається на кожен pull request. Звіти з графіками — у [документації якості](docs/Тестування/QUALITY_REPORTS.md).
 
@@ -158,7 +159,7 @@ Production-збірка: `npm run build`. Тести: `npm test`. Змінні �
 
 **Rabbit Farming From A to Z** is a Ukrainian-language rabbit farming knowledge base and farm management platform built with React, TypeScript, Vite and Supabase.
 
-The platform includes **200 knowledge-base topics and 12 articles** in 24 sections, and a private farm management dashboard for registered users.
+The platform includes **205 knowledge-base topics and 12 articles** in 24 sections, and a private farm management dashboard for registered users.
 
 The primary audience is Ukrainian rabbit farmers.
 
@@ -184,3 +185,5 @@ https://krolivnytstvo-ua.pages.dev/
 Це прохання, а не додаткова умова ліцензії.
 
 <!-- Зміни 2026-12-29: згадки про хостинг Vercel і стару адресу замінено на Cloudflare Pages. Деталі: docs/Деплой/CLOUDFLARE_MIGRATION.md -->
+
+<!-- Зміни 2026-12-31: документацію звірено з кодом (цифри, переліки файлів і маршрутів) або додано правило про слово «радянський». -->

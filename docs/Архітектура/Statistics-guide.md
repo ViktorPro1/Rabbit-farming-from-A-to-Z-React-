@@ -33,3 +33,33 @@
 - TypeScript (tsc) без помилок, Prettier без зауважень.
 - Окремий порівняльний тест (тимчасовий, у проєкт не входить): старий і новий код з однаковими даними, усі 10 вкладок, 6 сценаріїв (повні дані, порожньо, без злучок, помилка sales, помилка litters, помилка weighings). HTML і список запитів до бази збігаються символ у символ. Навмисна поломка назви місяця цей тест помітив.
 - Вигляд у браузері окремо не перевіряв: CSS не змінювався, а HTML ідентичний.
+
+## Доповнення 2026-12-31
+
+Файли в `src/pages/Statistics/`, не згадані вище:
+
+- `components/AccuracyCard.tsx`
+- `components/BarChart.tsx`
+- `components/BreedingCards.tsx`
+- `components/CageCard.tsx`
+- `components/EmptyState.tsx`
+- `components/FailureCard.tsx`
+- `components/FailuresTab.tsx`
+- `components/FeedCyclesView/FeedCyclesView.tsx`
+- `components/FeedTab.tsx`
+- `components/MiniBar.tsx`
+- `components/OverviewChart.tsx`
+- `components/OverviewTab.tsx`
+- `components/PairCard.tsx`
+- `components/RabbitCard.tsx`
+- `components/SalesTab.tsx`
+- `components/SlaughterTab.tsx`
+- `components/SummaryCards.tsx`
+- `components/TabBar.tsx`
+- `components/TabCharts.tsx`
+- `components/WeighingTab.tsx`
+- `feedCalc.ts`
+- `feedCycles.ts`
+- `useFeedData.ts`
+
+<!-- Зміни 2026-12-31: документацію звірено з кодом (цифри, переліки файлів і маршрутів) або додано правило про слово «радянський». -->

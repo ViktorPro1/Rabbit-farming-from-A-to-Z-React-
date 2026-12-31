@@ -49,3 +49,25 @@
 
 - Під час перевірки тест знайшов різницю, яку я виправив: розгорнутий стан архіву пам'ятається між перемиканнями "Відгодівля / Племінне". Тому цей стан лишився в `Weighing.tsx`, а не в компоненті.
 - ESLint я перевіряв без плагіна `jsx-a11y` (його немає в моєму середовищі). Коментарі `eslint-disable-next-line jsx-a11y/no-autofocus` перенесені разом з кодом у `ReminderBadge.tsx` і `ReminderPrompt.tsx`.
+
+## Доповнення 2026-12-31
+
+Файли в `src/pages/Weighing/`, не згадані вище:
+
+- `components/AddForm.tsx`
+- `components/Archive.tsx`
+- `components/BatchWeights.tsx`
+- `components/BreedingRecordCard.tsx`
+- `components/ComparisonTable.tsx`
+- `components/CycleBody.tsx`
+- `components/EditForm.tsx`
+- `components/EmptyState.tsx`
+- `components/FatteningRecordCard.tsx`
+- `components/GaugeCard.tsx`
+- `components/GroupBlock.tsx`
+- `components/InfoPanel.tsx`
+- `components/RecordStatusBadge.tsx`
+- `components/TypeSpecificFields.tsx`
+- `components/WeighingGauge.tsx`
+
+<!-- Зміни 2026-12-31: документацію звірено з кодом (цифри, переліки файлів і маршрутів) або додано правило про слово «радянський». -->

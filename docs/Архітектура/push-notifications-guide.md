@@ -1,5 +1,7 @@
 > Цей гайд написано до переїзду. Зараз сайт на Cloudflare Pages, а відправка push працює через `functions/_lib/push-setup.ts`. Див. [переїзд](../Деплой/CLOUDFLARE_MIGRATION.md).
 
+> **Увага (31.12.2026):** це історичний покроковий гайд. Сайт тепер працює на Cloudflare Pages, а замість `api/send-push.ts` використовується `api/send-notification.ts`. Актуальний опис: [PUSH_NOTIFICATIONS.md](../Можливості/PUSH_NOTIFICATIONS.md) і [CLOUDFLARE_MIGRATION.md](../Деплой/CLOUDFLARE_MIGRATION.md).
+
 # Push-сповіщення для "Кролівництво від А до Я" — з нуля, гілка `feature/push-notifications`
 
 Підхід: **self-hosted Web Push через VAPID**. Без сторонніх сервісів, без лімітів і без "скидання на 0" — воно просто завжди безкоштовне, бо ти сам відправляєш повідомлення напряму в push-сервіси браузерів (Google/Mozilla/Microsoft), а вони роблять це безкоштовно для будь-якого власника сайту.

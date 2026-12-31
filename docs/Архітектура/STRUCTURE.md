@@ -322,3 +322,160 @@
 - `CHANGELOG.md`
 - `LICENSE`
 - `LICENSE.uk.md`
+
+## Доповнення 2026-12-31
+
+Елементи, яких не було в переліку вище.
+
+### Сторінки (`src/pages`)
+
+- `AfterSaleSupport`
+- `AnimalPhotoVideo`
+- `AptechkaPage`
+- `Backup`
+- `BiteWoundCare`
+- `BloodTestReference`
+- `Bonitation`
+- `BreedSigns`
+- `BreedingPlan`
+- `BreedingStockPricing`
+- `Cabinet`
+- `CalendarPage`
+- `Chat`
+- `ChronicKidneyDisease`
+- `ColorGeneticsExample`
+- `Conveyor`
+- `CostAnalysis`
+- `CraftAngora`
+- `CraftFur`
+- `CraftMeat`
+- `CraftSelling`
+- `CrossbreedingSchemes`
+- `Cryptorchidism`
+- `Deratization`
+- `Disinsection`
+- `DnaTesting`
+- `Dystocia`
+- `EarFrostbite`
+- `EncephalitozoonCuniculi`
+- `FarmBrand`
+- `FarmingTypes`
+- `FeedStockPage`
+- `FinancesPage`
+- `FirstCrossPlan`
+- `Fostering`
+- `GiftCertificate`
+- `HalfSiblings`
+- `HeartDisease`
+- `History`
+- `HomeCrosses`
+- `HowAccountingWorks`
+- `ImportExportRabbits`
+- `IncompatibleCrosses`
+- `International`
+- `LethalColorGenes`
+- `Market`
+- `Mastitis`
+- `MeatCrosses`
+- `MedStorage`
+- `Megaesophagus`
+- `MyGrading`
+- `NestExit`
+- `NpsSurvey`
+- `NumberingPage`
+- `OtitisMediaInterna`
+- `OutdoorCrosses`
+- `OwnerExperience`
+- `PalliativeCare`
+- `Partnership`
+- `Pedigree`
+- `PelletingProblems`
+- `Platforms`
+- `PostpartumCare`
+- `PregnancyToxemia`
+- `Pyoderma`
+- `Pyometra`
+- `RabbitAbscesses`
+- `RabbitCooperatives`
+- `RabbitEyeDiseases`
+- `RabbitHandling`
+- `RabbitIdentification`
+- `RabbitObesity`
+- `RabbitUrolithiasis`
+- `Report24sg`
+- `ResetPassword`
+- `Reviews`
+- `ReviewsReputation`
+- `RhdvStrains`
+- `Ringworm`
+- `SaleListings`
+- `SecondaryHyperparathyroidism`
+- `SeniorSensoryLoss`
+- `SocialMedia`
+- `SplayLeg`
+- `SunProtection`
+- `Thymoma`
+- `Treponematosis`
+- `UmbilicalHernia`
+- `UrineScald`
+- `UterineAdenocarcinoma`
+- `VaccineReactions`
+- `VerifiedCrosses`
+- `Vizytka`
+- `WoolBlock`
+
+### Компоненти (`src/components`)
+
+- `AccessGuard`
+- `BottomNav`
+- `CabinetPromo`
+- `ChatUnreadBadge`
+- `DonationPopup`
+- `FestiveEffects`
+- `GreetingTicker`
+- `GroupIcon`
+- `HomeTiles`
+- `LeadMagnet`
+- `MetaPixelTracker`
+- `MinuteOfSilence`
+- `PageLayout`
+- `RequireOnline`
+- `RouteScrollReset`
+- `SiteSearch`
+- `WebMCPRegistrar`
+
+### Хуки (`src/hooks`)
+
+- `useFarmReminders.ts`
+
+### Утиліти (`src/utils`)
+
+- `calcAge.ts`
+- `carcassYield.ts`
+- `conception.ts`
+- `imageCompress.ts`
+- `kyivDate.ts`
+- `photoStorage.ts`
+- `promoSettings.ts`
+- `pushNotifications.ts`
+- `rabbitAge.ts`
+- `sanitaryKind.ts`
+- `treatmentRepeat.ts`
+- `webmcp.ts`
+- `webmcpCards.ts`
+- `withdrawal.ts`
+
+### Інші папки
+
+- `src/features/font-size/` — масштаб шрифту
+- `src/services/calendarService.ts` — події календаря
+- `src/test/setup.ts` — налаштування тестів
+- `api/` — обробники серверних запитів
+- `functions/` — Cloudflare Pages Functions
+- `supabase/migrations/` — міграції бази
+- `scripts/` — скрипти збірки та перевірок
+- `e2e/` — тести Playwright
+- `wrangler.toml` — налаштування Cloudflare Pages
+- `public/_headers` — заголовки безпеки й кешу
+
+<!-- Зміни 2026-12-31: документацію звірено з кодом (цифри, переліки файлів і маршрутів) або додано правило про слово «радянський». -->
