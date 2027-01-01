@@ -1,6 +1,8 @@
 import type { LitterFormState, Mating, Rabbit } from "../types";
 import FailureChecks from "./FailureChecks";
 import RabbitOptions from "./RabbitOptions";
+// Додано: перевірка спорідненості пари
+import KinshipNote from "./KinshipNote/KinshipNote";
 
 /** Поля окролу у формі злучки (показуються, коли в злучки ще немає окролів). */
 export interface MatingEditLitterProps {
@@ -68,6 +70,7 @@ export default function MatingEditForm({
             <RabbitOptions rabbits={females} />
           </select>
         </div>
+        <KinshipNote maleId={data.male_id} femaleId={data.female_id} />
         <div className="matings-form-field">
           <label htmlFor={`${id}-male-cage`}>Клітка кроля</label>
           <input

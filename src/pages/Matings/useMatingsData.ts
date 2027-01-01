@@ -35,7 +35,9 @@ export function useMatingsData(userId: string) {
 
     supabase
       .from("rabbits")
-      .select("id, name, breed, gender, cage_number, is_active")
+      .select(
+        "id, name, breed, gender, cage_number, is_active, mother_id, father_id",
+      )
       .eq("user_id", userId)
       .then(
         ({ data, error }) => {

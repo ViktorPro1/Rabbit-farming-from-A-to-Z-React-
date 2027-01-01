@@ -1,5 +1,7 @@
 import type { MatingFormState, Rabbit } from "../types";
 import RabbitOptions from "./RabbitOptions";
+// Додано: перевірка спорідненості пари
+import KinshipNote from "./KinshipNote/KinshipNote";
 
 interface Props {
   form: MatingFormState;
@@ -48,6 +50,7 @@ export default function MatingAddForm({
             <RabbitOptions rabbits={females} />
           </select>
         </div>
+        <KinshipNote maleId={form.male_id} femaleId={form.female_id} />
         <div className="matings-form-field">
           <label htmlFor="mating-add-male-cage">Клітка кролика</label>
           <input

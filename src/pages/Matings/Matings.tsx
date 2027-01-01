@@ -9,6 +9,7 @@ import MatingAddForm from "./components/MatingAddForm";
 import MatingCard from "./components/MatingCard";
 import MatingsArchive from "./components/MatingsArchive";
 import BreedingInfo from "./components/BreedingInfo";
+import { KinshipContext } from "./components/KinshipNote/KinshipContext";
 import SortBar from "./components/SortBar";
 import {
   FATTENING_NOT_SAVED_MESSAGE,
@@ -383,129 +384,137 @@ export default function Matings({ session }: Props) {
   }
 
   return (
-    <div className="matings-page">
-      <div className="matings-header">
-        <h1>🐰 Парування</h1>
+    // Додано: кролики для перевірки спорідненості у формах
+    <KinshipContext.Provider value={allRabbits}>
+      <div className="matings-page">
+        <div className="matings-header">
+          <h1>🐰 Парування</h1>
+          <button
+            className="matings-back-btn"
+            onClick={() => navigate("/registry")}
+          >
+            {"⬅"} Мої кролики
+          </button>
+        </div>
+
+        {loadError && <p className="matings-error">{loadError}</p>}
+        {pageError && <p className="matings-error">{pageError}</p>}
+
         <button
-          className="matings-back-btn"
-          onClick={() => navigate("/registry")}
+          className="matings-add-btn"
+          onClick={() => setShowMatingForm(!showMatingForm)}
         >
-          {"⬅"} Мої кролики
+          {showMatingForm ? "✕ Скасувати" : "+ Додати злучку"}
         </button>
-      </div>
 
-      {loadError && <p className="matings-error">{loadError}</p>}
-      {pageError && <p className="matings-error">{pageError}</p>}
-
-      <button
-        className="matings-add-btn"
-        onClick={() => setShowMatingForm(!showMatingForm)}
-      >
-        {showMatingForm ? "✕ Скасувати" : "+ Додати злучку"}
-      </button>
-
-      {showMatingForm && (
-        <MatingAddForm
-          form={matingForm}
-          males={males}
-          females={females}
-          saving={saving}
-          error={error}
-          onChange={(patch) => setMatingForm((prev) => ({ ...prev, ...patch }))}
-          onDateChange={handleMatingDateChange}
-          onSave={handleAddMating}
-        />
-      )}
-
-      <SortBar sortType={sortType} onChange={setSortType} />
-
-      <div className="matings-list">
-        {/* Змінено: при помилці завантаження не показуємо "злучок ще немає" */}
-        {sortedMatings.length === 0 && !loadError ? (
-          <EmptyState />
-        ) : (
-          sortedMatings.map((m) => (
-            <MatingCard
-              key={m.id}
-              mating={m}
-              males={males}
-              females={females}
-              getRabbitName={rabbitName}
-              isExpanded={!!expandedMatings[m.id]}
-              onToggleExpanded={() => toggleExpanded(m.id)}
-              saving={saving}
-              error={error}
-              actions={actions}
-              matingEdit={{
-                isEditing: editingMatingId === m.id,
-                data: editingMatingData,
-                litterForm: matingLitterForm,
-                splitMale: matingSplitMale,
-                splitFemale: matingSplitFemale,
-                onToggle: () => toggleMatingEdit(m),
-                onChange: (patch) =>
-                  setEditingMatingData((prev) =>
-                    prev ? { ...prev, ...patch } : prev,
-                  ),
-                onLitterFieldChange: (field, value) =>
-                  setMatingLitterForm((prev) => ({ ...prev, [field]: value })),
-                onLitterMatingDateChange: (date) =>
-                  setMatingLitterForm((prev) => ({
-                    ...prev,
-                    ...matingDatePatch(date),
-                  })),
-                onSplitMale: () => setMatingSplitMale(true),
-                onSplitFemale: () => setMatingSplitFemale(true),
-                onCancel: cancelMatingEdit,
-                onSave: handleEditMating,
-              }}
-              litterEdit={{
-                editingId: editingLitterId,
-                data: editingLitterData,
-                splitMale: editSplitMale,
-                splitFemale: editSplitFemale,
-                onToggle: toggleLitterEdit,
-                onChange: (patch) =>
-                  setEditingLitterData((prev) =>
-                    prev ? { ...prev, ...patch } : prev,
-                  ),
-                onSplitMale: () => setEditSplitMale(true),
-                onSplitFemale: () => setEditSplitFemale(true),
-                onCancel: cancelLitterEdit,
-                onSave: () => handleEditLitter(m),
-              }}
-              litterAdd={{
-                isOpen: !!showLitterForm[m.id],
-                form: litterForms[m.id] || emptyLitterForm,
-                splitMale: !!showSplitMale[m.id],
-                splitFemale: !!showSplitFemale[m.id],
-                onToggleOpen: () =>
-                  setShowLitterForm((prev) => ({
-                    ...prev,
-                    [m.id]: !prev[m.id],
-                  })),
-                onFieldChange: (field, value) =>
-                  updateLitterForm(m.id, { [field]: value }),
-                onMatingDateChange: (date) =>
-                  handleLitterMatingDateChange(m.id, date),
-                onSplitMale: () =>
-                  setShowSplitMale((prev) => ({ ...prev, [m.id]: true })),
-                onSplitFemale: () =>
-                  setShowSplitFemale((prev) => ({ ...prev, [m.id]: true })),
-                onSave: () => handleAddLitter(m.id, m),
-              }}
-            />
-          ))
+        {showMatingForm && (
+          <MatingAddForm
+            form={matingForm}
+            males={males}
+            females={females}
+            saving={saving}
+            error={error}
+            onChange={(patch) =>
+              setMatingForm((prev) => ({ ...prev, ...patch }))
+            }
+            onDateChange={handleMatingDateChange}
+            onSave={handleAddMating}
+          />
         )}
+
+        <SortBar sortType={sortType} onChange={setSortType} />
+
+        <div className="matings-list">
+          {/* Змінено: при помилці завантаження не показуємо "злучок ще немає" */}
+          {sortedMatings.length === 0 && !loadError ? (
+            <EmptyState />
+          ) : (
+            sortedMatings.map((m) => (
+              <MatingCard
+                key={m.id}
+                mating={m}
+                males={males}
+                females={females}
+                getRabbitName={rabbitName}
+                isExpanded={!!expandedMatings[m.id]}
+                onToggleExpanded={() => toggleExpanded(m.id)}
+                saving={saving}
+                error={error}
+                actions={actions}
+                matingEdit={{
+                  isEditing: editingMatingId === m.id,
+                  data: editingMatingData,
+                  litterForm: matingLitterForm,
+                  splitMale: matingSplitMale,
+                  splitFemale: matingSplitFemale,
+                  onToggle: () => toggleMatingEdit(m),
+                  onChange: (patch) =>
+                    setEditingMatingData((prev) =>
+                      prev ? { ...prev, ...patch } : prev,
+                    ),
+                  onLitterFieldChange: (field, value) =>
+                    setMatingLitterForm((prev) => ({
+                      ...prev,
+                      [field]: value,
+                    })),
+                  onLitterMatingDateChange: (date) =>
+                    setMatingLitterForm((prev) => ({
+                      ...prev,
+                      ...matingDatePatch(date),
+                    })),
+                  onSplitMale: () => setMatingSplitMale(true),
+                  onSplitFemale: () => setMatingSplitFemale(true),
+                  onCancel: cancelMatingEdit,
+                  onSave: handleEditMating,
+                }}
+                litterEdit={{
+                  editingId: editingLitterId,
+                  data: editingLitterData,
+                  splitMale: editSplitMale,
+                  splitFemale: editSplitFemale,
+                  onToggle: toggleLitterEdit,
+                  onChange: (patch) =>
+                    setEditingLitterData((prev) =>
+                      prev ? { ...prev, ...patch } : prev,
+                    ),
+                  onSplitMale: () => setEditSplitMale(true),
+                  onSplitFemale: () => setEditSplitFemale(true),
+                  onCancel: cancelLitterEdit,
+                  onSave: () => handleEditLitter(m),
+                }}
+                litterAdd={{
+                  isOpen: !!showLitterForm[m.id],
+                  form: litterForms[m.id] || emptyLitterForm,
+                  splitMale: !!showSplitMale[m.id],
+                  splitFemale: !!showSplitFemale[m.id],
+                  onToggleOpen: () =>
+                    setShowLitterForm((prev) => ({
+                      ...prev,
+                      [m.id]: !prev[m.id],
+                    })),
+                  onFieldChange: (field, value) =>
+                    updateLitterForm(m.id, { [field]: value }),
+                  onMatingDateChange: (date) =>
+                    handleLitterMatingDateChange(m.id, date),
+                  onSplitMale: () =>
+                    setShowSplitMale((prev) => ({ ...prev, [m.id]: true })),
+                  onSplitFemale: () =>
+                    setShowSplitFemale((prev) => ({ ...prev, [m.id]: true })),
+                  onSave: () => handleAddLitter(m.id, m),
+                }}
+              />
+            ))
+          )}
+        </div>
+
+        <MatingsArchive
+          matings={archivedMatings}
+          getRabbitName={rabbitName}
+          onUnarchive={actions.unarchiveMating}
+        />
+
+        <BreedingInfo />
       </div>
-
-      <MatingsArchive
-        matings={archivedMatings}
-        getRabbitName={rabbitName}
-        onUnarchive={actions.unarchiveMating}
-      />
-
-      <BreedingInfo />
-    </div>
+    </KinshipContext.Provider>
   );
 }

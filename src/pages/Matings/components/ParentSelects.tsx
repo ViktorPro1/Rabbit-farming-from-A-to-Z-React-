@@ -1,5 +1,7 @@
 import type { Mating, Rabbit } from "../types";
 import RabbitOptions from "./RabbitOptions";
+// Додано: перевірка спорідненості пари
+import KinshipNote from "./KinshipNote/KinshipNote";
 
 interface Props {
   maleValue: string;
@@ -55,6 +57,11 @@ export default function ParentSelects({
           <RabbitOptions rabbits={females} />
         </select>
       </div>
+      {/* Порожнє значення означає батьків із самої злучки */}
+      <KinshipNote
+        maleId={maleValue || mating.male_id}
+        femaleId={femaleValue || mating.female_id}
+      />
     </>
   );
 }

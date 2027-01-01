@@ -1,0 +1,25 @@
+.kinship-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid;
+  border-left-width: 5px;
+  border-radius: 8px;
+  line-height: 1.45;
+}
+.kinship-note-ok {
+  border-color: #2e7d32;
+  background: rgba(46, 125, 50, 0.1);
+}
+.kinship-note-unknown {
+  border-color: #8a8f98;
+  background: rgba(138, 143, 152, 0.12);
+}
+.kinship-note-warn {
+  border-color: #c77700;
+  background: rgba(199, 119, 0, 0.14);
+}
+.kinship-note-danger {
+  border-color: #c62828;
+  background: rgba(198, 40, 40, 0.14);
+}

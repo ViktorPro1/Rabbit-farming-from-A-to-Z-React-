@@ -8,6 +8,15 @@ import type {
 import { PEDIGREE_GENERATIONS, PAIR_ORDER, MALE_ANCESTOR } from "./constants";
 import { daysBetween } from "./dateUtils";
 
+// Додано: для перевірки потрібні лише ці поля, тому функцією може
+// користуватись і форма злучки на сторінці «Парування».
+export type KinRabbit = {
+  id: string;
+  name: string;
+  mother_id?: string | null;
+  father_id?: string | null;
+};
+
 /**
  * Усі предки тварини до PEDIGREE_GENERATIONS поколінь.
  * Повертає: id предка → найближче покоління (1 = батько чи мати).
@@ -15,7 +24,7 @@ import { daysBetween } from "./dateUtils";
  */
 export function ancestorsOf(
   id: string,
-  byId: Map<string, RabbitRow>,
+  byId: Map<string, KinRabbit>, // Змінено: було Map<string, RabbitRow>
 ): Map<string, number> {
   const result = new Map<string, number>();
   let current: string[] = [id];
@@ -44,9 +53,9 @@ export function ancestorsOf(
  *           тому на відсутність спорідненості покладатися не можна.
  */
 export function assessPair(
-  female: RabbitRow,
-  male: RabbitRow,
-  byId: Map<string, RabbitRow>,
+  female: KinRabbit, // Змінено: було RabbitRow
+  male: KinRabbit,
+  byId: Map<string, KinRabbit>,
 ): PairAssessment {
   const femaleAnc = ancestorsOf(female.id, byId);
   const maleAnc = ancestorsOf(male.id, byId);

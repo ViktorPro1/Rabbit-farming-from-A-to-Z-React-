@@ -5,6 +5,9 @@ export interface Rabbit {
   gender: "male" | "female";
   cage_number: string;
   is_active: boolean;
+  // Додано: батьки з родоводу, для перевірки спорідненості
+  mother_id?: string | null;
+  father_id?: string | null;
 }
 
 export type FailureType = "empty" | "lost";
