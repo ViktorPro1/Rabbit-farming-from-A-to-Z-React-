@@ -10,6 +10,7 @@ import {
   type FatteningInput,
   type RabbitInput,
   type WeighingInput,
+  type SaleInput,
 } from "./costAnalysis";
 import "./CostAnalysis.css";
 
@@ -215,13 +216,15 @@ export default function CostAnalysis({ session }: Props) {
   const [fattening, setFattening] = useState<FatteningInput[]>([]);
   const [rabbits, setRabbits] = useState<RabbitInput[]>([]);
   const [weighings, setWeighings] = useState<WeighingInput[]>([]);
+  // Додано: продажі з відгодівлі
+  const [sales, setSales] = useState<SaleInput[]>([]);
 
   useEffect(() => {
     let cancelled = false;
 
     async function load() {
       try {
-        const [expensesRes, fatteningRes, rabbitsRes, weighingsRes] =
+        const [expensesRes, fatteningRes, rabbitsRes, weighingsRes, salesRes] =
           await Promise.all([
             supabase
               .from("expenses")
@@ -243,13 +246,18 @@ export default function CostAnalysis({ session }: Props) {
               .from("weighings")
               .select("fattening_id, rabbit_id, weighing_date, weight_g")
               .eq("user_id", session.user.id),
+            supabase
+              .from("sales")
+              .select("fattening_id, males, females, unknown, sold_at")
+              .eq("user_id", session.user.id),
           ]);
         if (cancelled) return;
         const firstError =
           expensesRes.error ||
           fatteningRes.error ||
           rabbitsRes.error ||
-          weighingsRes.error;
+          weighingsRes.error ||
+          salesRes.error;
         if (firstError) {
           setLoadError("Не вдалося завантажити дані. Спробуйте пізніше.");
         } else {
@@ -257,6 +265,7 @@ export default function CostAnalysis({ session }: Props) {
           setFattening((fatteningRes.data || []) as FatteningInput[]);
           setRabbits((rabbitsRes.data || []) as RabbitInput[]);
           setWeighings((weighingsRes.data || []) as WeighingInput[]);
+          setSales((salesRes.data || []) as SaleInput[]);
         }
       } catch {
         if (!cancelled) {
@@ -275,6 +284,7 @@ export default function CostAnalysis({ session }: Props) {
 
   const analysis = buildCostAnalysis(expenses, fattening, rabbits, weighings, {
     includeEquipment,
+    sales,
     today: localToday(),
   });
 

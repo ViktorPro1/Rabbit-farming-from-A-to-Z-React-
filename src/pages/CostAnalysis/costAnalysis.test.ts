@@ -188,3 +188,37 @@ describe("buildCostAnalysis", () => {
     expect(live.days).toBe(19);
   });
 });
+
+// Додано: продані голови беруть свою частку витрат
+describe("продажі з відгодівлі", () => {
+  const expenses: ExpenseInput[] = [
+    { category: "feed", amount: 2000, expense_date: "2026-08-01" },
+  ];
+  const open = { males: 10, is_active: true, slaughtered_at: null };
+  const sale = (males: number) => ({
+    fattening_id: "a",
+    males,
+    females: 0,
+    unknown: 0,
+    sold_at: "2026-09-19",
+  });
+  const run = (first: Partial<FatteningInput>, sold: number) =>
+    buildCostAnalysis(
+      expenses,
+      [batch({ ...open, ...first, id: "a" }), batch({ ...open, id: "b" })],
+      [],
+      [],
+      { ...OPTIONS, sales: [sale(sold)] },
+    ).batches;
+
+  it("повний продаж не переносить витрати на іншу партію", () => {
+    const r = run({ is_active: false }, 10);
+    expect(r).toHaveLength(2);
+    expect(r.map((b) => b.totalCost)).toEqual([1000, 1000]);
+  });
+
+  it("частковий продаж ділить витрати за головами", () => {
+    const r = run({ males: 5 }, 5);
+    expect(r.map((b) => b.totalCost)).toEqual([500, 1000, 500]);
+  });
+});

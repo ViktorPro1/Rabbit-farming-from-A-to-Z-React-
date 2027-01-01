@@ -80,7 +80,18 @@ export interface CostAnalysisResult {
   groups: GroupSummary[];
 }
 
+// Додано: продаж із відгодівлі (таблиця sales).
+export interface SaleInput {
+  fattening_id: string | null;
+  males: number | null;
+  females: number | null;
+  unknown: number | null;
+  sold_at: string;
+}
+
 export interface CostOptions {
+  // Додано: продані голови теж їли корм, тому беруть свою частку витрат.
+  sales?: SaleInput[];
   includeEquipment: boolean;
   // Сьогоднішня дата у форматі YYYY-MM-DD (передається ззовні для тестів).
   today: string;
@@ -95,6 +106,8 @@ interface Entity {
   end: string | null;
   isActive: boolean;
   carcassKgPerHead: number | null;
+  // Додано: id клітки, за яким шукати зважування проданих голів.
+  weighingId?: string;
 }
 
 const MS_PER_DAY = 86400000;
@@ -163,7 +176,13 @@ export function buildCostAnalysis(
   // ── 1. Сутності: партії відгодівлі та кролі реєстру ──
   const entities: Entity[] = [];
 
+  const sales = options.sales ?? [];
+  const soldFrom = new Set(sales.map((s) => s.fattening_id));
+
   fattening.forEach((f) => {
+    // Додано: клітку продано повністю. У її записі лишається кількість
+    // останнього продажу, тому всі голови рахуємо лише за продажами.
+    if (f.is_active !== true && !f.slaughtered_at && soldFrom.has(f.id)) return;
     const heads =
       toNumber(f.males) + toNumber(f.females) + toNumber(f.unknown);
     const isActive = f.is_active === true;
@@ -181,6 +200,24 @@ export function buildCostAnalysis(
         f.carcass_weight_kg && toNumber(f.carcass_weight_kg) > 0
           ? toNumber(f.carcass_weight_kg)
           : null,
+    });
+  });
+
+  // Додано: кожен продаж як окрема завершена партія.
+  sales.forEach((s, i) => {
+    const f = fattening.find((row) => row.id === s.fattening_id);
+    if (!f) return;
+    entities.push({
+      kind: "batch",
+      id: `sale-${i}-${f.id}`,
+      label: `Клітка ${f.cage_number} (продаж)`,
+      heads:
+        toNumber(s.males) + toNumber(s.females) + toNumber(s.unknown),
+      start: f.created_at ? f.created_at.slice(0, 10) : null,
+      end: s.sold_at.slice(0, 10),
+      isActive: false,
+      carcassKgPerHead: null,
+      weighingId: f.id,
     });
   });
 
@@ -284,7 +321,13 @@ export function buildCostAnalysis(
     let weightBasis: WeightBasis | null = null;
     if (e.kind === "batch") {
       const avg = latestAverageKg(
-        weighings.filter((w) => w.fattening_id === e.id),
+        // Змінено: для продажу беремо зважування клітки не пізніші за продаж.
+        weighings.filter((w) =>
+          e.weighingId
+            ? w.fattening_id === e.weighingId &&
+              w.weighing_date.slice(0, 10) <= (e.end as string)
+            : w.fattening_id === e.id,
+        ),
       );
       if (avg !== null && e.heads > 0) {
         weightKg = avg * e.heads;
